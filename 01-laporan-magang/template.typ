@@ -182,8 +182,13 @@ $endif$
   par[]
 }
 #show table.header: set text(weight: "bold")
+#show table.cell: set block(breakable: false)
 #show figure.where(kind: table): set block(breakable: true)
 #show figure.where(kind: table): set figure.caption(position: top)
+#show figure.where(kind: table): it => {
+  show figure.caption: c => block(sticky: true, c)
+  it
+}
 #set figure.caption(position: bottom)
 
 #let doc-authors = (
