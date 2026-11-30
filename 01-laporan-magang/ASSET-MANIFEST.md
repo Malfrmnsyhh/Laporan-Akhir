@@ -28,8 +28,8 @@ Dokumen ini memetakan seluruh aset gambar yang sudah tersedia (`READY`, tersimpa
 | `PROF-01B` | `gambar/01-profil/logo-jtv.png` (vektor: `logo-jtv.svg`) | PT JTV (pembaruan identitas 1 April 2022) | Bab 2.1 (Sejarah Perusahaan) | Logo resmi PT Jawa Pos Media Televisi (JTV) resolusi tinggi (salinan raster `.png` dari `logo-jtv.svg`) | `READY` |
 | `PROF-02` | `gambar/01-profil/struktur-organisasi-jtv-direksi.png` | PT JTV | Bab 2.2 (Struktur Organisasi) | Bagan struktur organisasi jajaran direksi PT Jawa Pos Media Televisi (JTV) | `READY` |
 | `PROF-03` | `gambar/01-profil/struktur-organisasi-jtv-teknik.png` | PT JTV | Bab 2.2 (Struktur Organisasi) | Bagan struktur Direktorat Teknik dan Unit TI beserta posisi tim magang MSDC ERP | `READY` |
-| `PROF-04` | `gambar/01-profil/loa-jtv.png` | PT JTV | Lampiran 2 | Pindaian resmi *Letter of Acceptance* (LOA) pelaksanaan magang di JTV | `READY` |
-| `PROF-05` | `gambar/01-profil/moa-pks-jtv.png` | FIK UPN & PT JTV | Lampiran 2 (Pendukung) | Pindaian dokumen Perjanjian Kerja Sama (PKS No. `015/UN63.7/PKS/2024` / `006/PKS/JTV/II/2024`) | `READY` |
+| `PROF-04` | `gambar/LOA.png` (salinan arsip: `gambar/01-profil/loa-jtv.png`) | PT JTV | Lampiran 2 | Pindaian resmi *Letter of Acceptance* (LOA) bertanggal 20 Agustus 2026 dari Umum & HRD PT JTV (`606x898`) | `READY` |
+| `PROF-05` | `gambar/01-profil/moa-pks-jtv.png` | FIK UPN & PT JTV | Arsip Pendukung PKS | Pindaian dokumen Perjanjian Kerja Sama (PKS No. `015/UN63.7/PKS/2024` / `006/PKS/JTV/II/2024`, opsional di luar 4 lampiran utama) | `READY` |
 
 ### B. Perancangan UI/UX Figma & Design System Global (`gambar/02-uiux-figma/`)
 
@@ -45,8 +45,8 @@ Dokumen ini memetakan seluruh aset gambar yang sudah tersedia (`READY`, tersimpa
 | ID | Path File | Sumber / Pemilik | Target Sub-Bab | Deskripsi Visual | Status |
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | `DC-00A` | `gambar/03-dc-ops/00-dfd-konteks-dc-ops.png` | Penulis | Bab 3.2.3 (Perancangan Sistem) | Diagram Alir Data (*DFD Konteks*) modul *Data Center Operations* beserta aktor operasional internal dan subsistem eksternal (`2352x729`) | `READY` |
-| `DC-00B` | `gambar/03-dc-ops/00-physical-erd-dc-ops.png` | Penulis | Bab 3.2.3 (Perancangan Sistem) | *Physical Entity-Relationship Diagram* (ERD) 11 tabel inti *DataCenterOps* beserta relasi kunci asing dan kunci unik (`2352x4206`) | `READY` |
-| `DC-K1A` | `gambar/03-dc-ops/k1-arsitektur-fasilitas-fisik.png` | Penulis | Bab 4.4.1 (Klaster 1) | Diagram arsitektur *fullstack* Klaster 1 (Hirarki Fasilitas Fisik: *Site*, *Room*, *Rack*) | `READY` |
+| `DC-00B` | `gambar/03-dc-ops/00-physical-erd-dc-ops.png` | Penulis | Bab 3.2.3 (Perancangan Sistem) | *Physical Entity-Relationship Diagram* (ERD) 12 tabel inti *DataCenterOps* beserta relasi kunci asing dan kunci unik (`2352x4206`) | `READY` |
+| `DC-K1A` | `gambar/03-dc-ops/k1-arsitektur-fasilitas-fisik.png` | Penulis | Bab 4.4.1 (Klaster 1) | Diagram arsitektur *fullstack* Klaster 1 (Hierarki Fasilitas Fisik: *Site*, *Room*, *Rack*) | `READY` |
 | `DC-K1B` | `gambar/03-dc-ops/k1-site-room-detail.png` | Penulis | Bab 4.4.1 (Klaster 1) | Antarmuka halaman manajemen *Site* dan detail ruangan (*Room Manager*) | `READY` |
 | `DC-K1C` | `gambar/03-dc-ops/k1-rack-detail.png` | Penulis | Bab 4.4.1 (Klaster 1) | Antarmuka rincian kapasitas daya, spesifikasi, dan status sewa lemari rak | `READY` |
 | `DC-K1D` | `gambar/03-dc-ops/k1-rack-visual-42u.png` | Penulis | Bab 4.4.1 (Klaster 1) | Visualisasi elevasi rak 42U interaktif (*front/rear view*) beserta alokasi unit perangkat | `READY` |
