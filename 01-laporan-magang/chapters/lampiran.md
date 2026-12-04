@@ -68,7 +68,7 @@ Laporan PKL ini disusun dalam mode individu sebagai bagian dari kolaborasi penge
 
 | Komponen Peran | Uraian Lingkup Kerja |
 | :------------------------ | :------------------------------------------------------------------ |
-| Nama & NPM | Muhammad Akmal Firmansyah (24081010291), Mode Individu |
+| Nama & NPM | Muhammad Akmal Firmansyah (24081010291) |
 | Posisi & Tim | *Fullstack Developer* (Tim 3 *Data Center Operations*) & Penyusun *Design System* Global |
 | Lokasi & Periode PKL | Lingkungan Unit IT PT Jawa Pos Media Televisi (JTV) Surabaya, 10 Agustus sampai 23 Desember 2026 |
 | Perancangan *UI/UX* & Navigasi Global | Menyusun panduan *Design System* bersama di *Figma* mulai dari warna korporat JTV, tujuh palet status, tipografi *Inter* dan *Poppins*, hingga komponen pakai ulang. Hasil desain kemudian diterapkan ke *Tailwind CSS* dan navigasi *2-Tier Sidebar* agar keenam modul aktif ERP tampil seragam serta mudah dipelajari pengguna. |
