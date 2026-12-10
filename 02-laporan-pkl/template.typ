@@ -234,7 +234,14 @@ $endif$
     if (not orphan) and w-two <= size.width {
       two
     } else {
-      balance-split(t, 3)
+      let three = balance-split(t, 3)
+      let w-three = three.map(l => measure(text(l, size: 14pt, weight: "bold")).width)
+        .fold(0pt, calc.max)
+      if w-three <= size.width {
+        three
+      } else {
+        (t,)
+      }
     }
   }
   let out = ()
