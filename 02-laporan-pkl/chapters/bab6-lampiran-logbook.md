@@ -29,6 +29,8 @@ Ringkasan catatan aktivitas mingguan selama 20 minggu pelaksanaan Praktik Lapang
 
 : Rekapitulasi Log Activity Pelaksanaan Praktik Lapangan Kerja (Minggu 1 hingga Minggu 20)
 
-## Lampiran B. Berkas Pendukung Kelulusan (Transkrip Nilai dan Sertifikat Magang)
+## Lampiran B. Berkas Pendukung Kelulusan (Daftar Nilai PKL dan Kelengkapan Magang)
 
-Sesuai ketentuan administratif Seminar Hasil Merdeka Belajar I (*IF221379*) pada Program Studi Informatika Universitas Pembangunan Nasional "Veteran" Jawa Timur, berkas fisik tambahan berupa **Transkrip Nilai Akademik Terbaru**, **Lembar Penilaian Kinerja Mahasiswa dari Mitra Industri (PT Jawa Pos Media Televisi)**, serta **Sertifikat Penyelesaian Magang Mandiri** dilampirkan secara terpisah pada jilid cetak akhir setelah diterbitkan secara resmi pada akhir periode magang (23 Desember 2026).
+Sebagai bukti evaluasi kinerja dari mitra industri untuk memenuhi ketentuan administratif Seminar Hasil Merdeka Belajar I (*IF221379*) pada Program Studi Informatika Universitas Pembangunan Nasional "Veteran" Jawa Timur, bagian ini melampirkan pindaian resmi **Daftar Nilai Pelaksanaan Seminar Hasil PKL (Divisi IT)** yang diterbitkan oleh PT Jawa Pos Media Televisi (JTV) Surabaya pada 10 Desember 2026. Dokumen penilaian atas nama Muhammad Akmal Firmansyah (NPM 24081010291) tersebut merinci capaian tiga mata kuliah teknis pada paket konversi *MG220*, yakni Analisis Kebutuhan (93), Pemrograman Framework (93), dan Pemrograman API (93), dengan nilai rata-rata 93 serta predikat huruf mutu A. Lembar penilaian tersebut disahkan dengan tanda tangan basah dan stempel resmi perusahaan oleh Pembimbing Lapangan, Bapak M. Triman Prasodjo (NIP. 11250203), sebagaimana ditampilkan pada Gambar 6.1. Adapun berkas pelengkap cetak lainnya berupa Transkrip Nilai Akademik Universitas terbaru dan Sertifikat Penyelesaian Magang Mandiri disertakan pada jilid cetak akhir setelah diterbitkan resmi pada penutupan periode magang (23 Desember 2026).
+
+![Daftar Nilai Pelaksanaan Seminar Hasil PKL Divisi IT PT Jawa Pos Media Televisi (JTV)](gambar/berkas-bab4/Transkrip-nilai.jpeg){width=65%}
