@@ -5,13 +5,14 @@ MSDC Enterprise ERP — PT Jawa Pos Media Televisi (JTV) Surabaya
 Pemilik: Muhammad Akmal Firmansyah (NPM 24081010291)
 
 Gaya visual: Minimalis bersih mengacu TEMPLATE-ANALYSIS.md (tanpa ornamen setengah lingkaran/kubah).
-Gelombang 1: Slide 01 s.d. Slide 05 (modular, siap ditambah Slide 06-13 pada Gelombang 2).
+Gelombang 1: Slide 01-06; Gelombang 2A: Slide 07-11 (Gelombang 2B: Slide 12-14 menyusul).
 Kanvas: 13.333 x 7.500 in (16:9 standar).
 """
 
 from __future__ import annotations
 
 import argparse
+import io
 from pathlib import Path
 from typing import Any
 
@@ -67,10 +68,25 @@ C = {
 ASSETS = {
     "PPT-ID-01": "../01-laporan-magang/gambar/01-profil/logo-upn.png",
     "PPT-ID-02": "../01-laporan-magang/gambar/01-profil/logo-jtv.png",
+    "PPT-ID-04": "../01-laporan-magang/gambar/01-profil/Logo-Tut-Wuri-Handayani-PNG-Warna.webp",
+    "PPT-ID-05": "../01-laporan-magang/gambar/01-profil/logo-BLU-Speed.png",
+    "PPT-ID-06": "../01-laporan-magang/gambar/01-profil/Primary_Horizontal-Logo.png",
     "PPT-FIG-02": "../01-laporan-magang/gambar/02-uiux-figma/FIG-02.png",
     "PPT-FIG-03": "../01-laporan-magang/gambar/02-uiux-figma/FIG-03.png",
     "PPT-FIG-04": "../01-laporan-magang/gambar/02-uiux-figma/FIG-04.png",
     "PPT-SYS-01": "../01-laporan-magang/gambar/03-dc-ops/00-dfd-konteks-dc-ops.png",
+    "PPT-K1-03": "../01-laporan-magang/gambar/03-dc-ops/k1-rack-visual-42u.png",
+    "PPT-K2-02": "../01-laporan-magang/gambar/03-dc-ops/k2-cross-connect-ipam.png",
+    "PPT-K3-01": "../01-laporan-magang/gambar/03-dc-ops/k3-dashboard-telemetri.png",
+    "PPT-K3-03": "../01-laporan-magang/gambar/03-dc-ops/k3-cctv-hls-modal.png",
+    "PPT-K4-01": "../01-laporan-magang/gambar/03-dc-ops/k4-work-order-ticket.png",
+    "PPT-K4-02": "../01-laporan-magang/gambar/03-dc-ops/k4-usage-surat-dc.png",
+    "PPT-K5-02": "../01-laporan-magang/gambar/03-dc-ops/k5-ebadge-lifecycle-komposit.png",
+    "PPT-K5-03": "../01-laporan-magang/gambar/03-dc-ops/k5-scanner-antireplay-komposit.png",
+    "PPT-INT-01": "../01-laporan-magang/gambar/04-integrasi-tim/INT-UI-01.png",
+    "PPT-INT-02": "../01-laporan-magang/gambar/04-integrasi-tim/INT-UI-02.png",
+    "PPT-INT-03": "../01-laporan-magang/gambar/04-integrasi-tim/INT-UI-03.png",
+    "PPT-INT-04": "../01-laporan-magang/gambar/04-integrasi-tim/INT-UI-04.png",
 }
 
 
@@ -208,6 +224,14 @@ def add_picture_fit(
     bx, by, bw, bh = x + pad, y + pad, w - 2 * pad, h - 2 * pad
     with Image.open(img_path) as im:
         iw, ih = im.size
+        needs_png_stream = img_path.suffix.lower() in {".webp"} or im.mode == "P"
+        img_source: str | io.BytesIO = str(img_path)
+        if needs_png_stream:
+            buf = io.BytesIO()
+            im.convert("RGBA").save(buf, format="PNG")
+            buf.seek(0)
+            img_source = buf
+
     img_ratio = iw / ih
     box_ratio = bw / bh
     if img_ratio > box_ratio:
@@ -219,7 +243,7 @@ def add_picture_fit(
 
     dx = bx + (bw - dw) / 2.0
     dy = by + (bh - dh) / 2.0
-    pic = slide.shapes.add_picture(str(img_path), Inches(dx), Inches(dy), Inches(dw), Inches(dh))
+    pic = slide.shapes.add_picture(img_source, Inches(dx), Inches(dy), Inches(dw), Inches(dh))
     if border_color and pad == 0:
         pic.line.color.rgb = rgb(border_color)
         pic.line.width = Pt(border_pt)
@@ -356,19 +380,19 @@ def build_slide_01(prs: Presentation, total_slides: int) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, C["navy"])
 
-    # Kicker oranye kiri atas
+    # Kicker oranye kiri atas (sejajar sumbu vertikal dengan deretan logo kanan atas)
     add_textbox(
         slide,
         0.75,
-        0.58,
-        9.20,
+        0.63,
+        6.95,
         0.28,
         [
             {
                 "runs": [
                     {
                         "text": 'SEMINAR HASIL / SIDANG PKL KONVERSI  •  INFORMATIKA UPN "VETERAN" JAWA TIMUR',
-                        "size": 11.0,
+                        "size": 10.2,
                         "bold": True,
                         "color": C["orange"],
                     }
@@ -379,42 +403,46 @@ def build_slide_01(prs: Presentation, total_slides: int) -> None:
         margin=(0, 0, 0, 0),
     )
 
-    # Lencana putih minimalis kanan atas untuk Logo UPN & Logo JTV (tanpa lingkaran raksasa)
-    logo_box_x, logo_box_y, logo_box_w, logo_box_h = 10.68, 0.44, 1.90, 0.72
+    # Satu pill putih elegan tipis di pojok kanan atas memuat 5 logo resmi sejajar horizontal:
+    # UPN "Veteran" Jawa Timur -> Tut Wuri Handayani -> BLU Speed -> Diktisaintek Berdampak | JTV
+    pill_w, pill_h = 4.62, 0.70
+    pill_x = SLIDE_W - 0.75 - pill_w  # right edge 12.583, left edge 7.963 (jarak aman >1.1 in dari kicker)
+    pill_y = 0.42
     add_rect(
         slide,
-        logo_box_x,
-        logo_box_y,
-        logo_box_w,
-        logo_box_h,
+        pill_x,
+        pill_y,
+        pill_w,
+        pill_h,
         fill=C["white"],
         rounded=True,
-        radius=0.16,
+        radius=0.22,
     )
-    add_picture_fit(
-        slide,
-        asset_path("PPT-ID-01"),
-        logo_box_x + 0.14,
-        logo_box_y + 0.08,
-        0.72,
-        0.56,
-        alt_text="Logo resmi UPN Veteran Jawa Timur",
-    )
-    add_rect(
-        slide,
-        logo_box_x + 0.94,
-        logo_box_y + 0.14,
-        0.015,
-        0.44,
-        fill=C["border"],
-    )
+
+    logo_slots = [
+        ("PPT-ID-01", 0.48, 0.48, "Logo resmi UPN Veteran Jawa Timur"),
+        ("PPT-ID-04", 0.46, 0.48, "Logo resmi Tut Wuri Handayani"),
+        ("PPT-ID-05", 0.46, 0.46, "Logo resmi BLU Speed"),
+        ("PPT-ID-06", 1.48, 0.44, "Logo resmi Diktisaintek Berdampak"),
+    ]
+    cur_x = pill_x + 0.18
+    for aid, sw, sh, alt in logo_slots:
+        ly = pill_y + (pill_h - sh) / 2.0
+        add_picture_fit(slide, asset_path(aid), cur_x, ly, sw, sh, alt_text=alt)
+        cur_x += sw + 0.15
+
+    # Garis pemisah tipis antara logo akademik/kementerian dan logo mitra industri JTV
+    add_rect(slide, cur_x + 0.01, pill_y + 0.15, 0.015, pill_h - 0.30, fill=C["img_border"])
+    cur_x += 0.17
+
+    jtv_w, jtv_h = 0.56, 0.48
     add_picture_fit(
         slide,
         asset_path("PPT-ID-02"),
-        logo_box_x + 1.04,
-        logo_box_y + 0.08,
-        0.74,
-        0.56,
+        cur_x,
+        pill_y + (pill_h - jtv_h) / 2.0,
+        jtv_w,
+        jtv_h,
         alt_text="Logo resmi PT Jawa Pos Media Televisi (JTV)",
     )
 
@@ -445,7 +473,7 @@ def build_slide_01(prs: Presentation, total_slides: int) -> None:
         margin=(0, 0, 0, 0),
     )
 
-    # Subjudul institusi mitra & PKS
+    # Subjudul institusi mitra (bersih tanpa No. PKS)
     add_textbox(
         slide,
         0.75,
@@ -456,16 +484,10 @@ def build_slide_01(prs: Presentation, total_slides: int) -> None:
             {
                 "runs": [
                     {
-                        "text": "Pada PT Jawa Pos Media Televisi (JTV) Surabaya   •   ",
-                        "size": 15.0,
+                        "text": "Pada PT Jawa Pos Media Televisi (JTV) Surabaya",
+                        "size": 15.5,
                         "color": C["ink_light_sub"],
-                    },
-                    {
-                        "text": "No. PKS: 015/UN63.7/PKS/2024",
-                        "size": 14.0,
-                        "font": FONT_MONO,
-                        "color": C["ink_light_soft"],
-                    },
+                    }
                 ]
             }
         ],
@@ -566,15 +588,15 @@ def build_slide_01(prs: Presentation, total_slides: int) -> None:
 
 
 # ==============================================================================
-# SLIDE 02 — Grid 2x2: Profil Mitra & Batas Peran Proyek (bg: #FFFFFF)
+# SLIDE 02 — Grid 2x2: Visi–Misi PT JTV & Mengapa Proyek MSDC ERP Dibangun
 # ==============================================================================
 def build_slide_02(prs: Presentation, total_slides: int) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, C["white"])
     add_content_header(
         slide,
-        "Konteks Penempatan & Ruang Lingkup",
-        "Profil Mitra & Batas Peran Proyek",
+        "Profil Mitra & Latar Proyek",
+        "Visi–Misi PT JTV & Mengapa Proyek MSDC ERP Dibangun",
         2,
         total_slides,
     )
@@ -582,29 +604,31 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
     cards = [
         {
             "x": 0.667,
-            "y": 1.88,
+            "y": 1.80,
             "fill": C["slate50"],
-            "badge": "JTV",
-            "badge_fill": C["orange"],
-            "title": "Mitra JTV & Pembangunan Sistem Baru",
+            "border": C["border"],
+            "top_accent": None,
+            "badge": "VISI",
+            "badge_fill": C["navy"],
+            "title": "Visi PT JTV (Penyiaran & Infrastruktur TI)",
             "title_color": C["navy"],
             "paragraphs": [
                 {
                     "runs": [
                         {
-                            "text": "Unit IT Direktorat Teknik PT JTV (Graha Pena) — ",
-                            "size": 12.6,
+                            "text": "Menjadi perusahaan media penyiaran regional pertama di Indonesia (Jawa Pos Group, 2001) sekaligus ",
+                            "size": 12.2,
                             "color": C["ink_body"],
                         },
                         {
-                            "text": "membangun sistem baru terpadu (ERP MSDC)",
-                            "size": 12.6,
+                            "text": "penyedia infrastruktur TI terkemuka",
+                            "size": 12.2,
                             "bold": True,
                             "color": C["ink_dark"],
                         },
                         {
-                            "text": " dari nol untuk menggantikan pencatatan manual ruang peladen yang terpisah.",
-                            "size": 12.6,
+                            "text": " yang adaptif, profesional, inovatif, dan berdaya saing di era transformasi digital.",
+                            "size": 12.2,
                             "color": C["ink_body"],
                         },
                     ],
@@ -614,77 +638,101 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
         },
         {
             "x": 6.854,
-            "y": 1.88,
-            "fill": C["soft_blue"],
-            "badge": "3MK",
+            "y": 1.80,
+            "fill": C["slate50"],
+            "border": C["border"],
+            "top_accent": None,
+            "badge": "MISI",
             "badge_fill": C["navy"],
-            "title": "Fokus Utama (Konversi 3 MK Teknis)",
+            "title": "Misi & Peran Strategis Mitra",
             "title_color": C["navy"],
             "paragraphs": [
                 {
                     "runs": [
-                        {"text": "▪ Analisis Kebutuhan: ", "size": 12.0, "bold": True, "color": C["navy"]},
-                        {"text": "5 klaster DC Ops, DFD Konteks, & 12 tabel.", "size": 12.0, "color": C["ink_dark"]},
+                        {
+                            "text": "Menghadirkan penyiaran serta konten digital berkearifan lokal Jawa Timur, sekaligus ",
+                            "size": 12.2,
+                            "color": C["ink_body"],
+                        },
+                        {
+                            "text": "menyediakan fasilitas pusat data komersial",
+                            "size": 12.2,
+                            "bold": True,
+                            "color": C["ink_dark"],
+                        },
+                        {
+                            "text": " yang andal, aman, berstandar internasional, dan bertata kelola transparan.",
+                            "size": 12.2,
+                            "color": C["ink_body"],
+                        },
                     ],
-                    "space_after": 3,
-                    "line_spacing": 1.15,
-                },
-                {
-                    "runs": [
-                        {"text": "▪ Pemrograman Framework: ", "size": 12.0, "bold": True, "color": C["navy"]},
-                        {"text": "Laravel 12 modular, React 18/TS 5.6, & Figma.", "size": 12.0, "color": C["ink_dark"]},
-                    ],
-                    "space_after": 3,
-                    "line_spacing": 1.15,
-                },
-                {
-                    "runs": [
-                        {"text": "▪ Pemrograman API: ", "size": 12.0, "bold": True, "color": C["navy"]},
-                        {"text": "Kontrak RESTful JSON, OAuth2, & testing API.", "size": 12.0, "color": C["ink_dark"]},
-                    ],
-                    "line_spacing": 1.15,
-                },
+                    "line_spacing": 1.24,
+                }
             ],
         },
         {
             "x": 0.667,
             "y": 4.24,
-            "fill": C["slate50"],
-            "badge": "HYB",
+            "fill": C["warm_tint"],
+            "border": "#FED7AA",
+            "top_accent": C["orange"],
+            "badge": "MSDC",
             "badge_fill": C["orange"],
-            "title": "Skema Hibrida (Senin – Jumat)",
-            "title_color": C["navy"],
+            "title": "Alasan Proyek Diberikan (Rintisan Bisnis MSDC)",
+            "title_color": C["warm_ink"],
             "paragraphs": [
                 {
                     "runs": [
-                        {"text": "Pelaksanaan hingga ", "size": 12.6, "color": C["ink_body"]},
-                        {"text": "Senin, 14 Desember 2026", "size": 12.6, "bold": True, "color": C["navy"]},
                         {
-                            "text": " dengan hari kerja Senin–Jumat secara hibrida (kombinasi WFO di Graha Pena Surabaya dan WFA).",
-                            "size": 12.6,
+                            "text": "Merespons ",
+                            "size": 12.0,
+                            "color": C["ink_body"],
+                        },
+                        {
+                            "text": "Revolusi Industri 4.0 & diversifikasi usaha",
+                            "size": 12.0,
+                            "bold": True,
+                            "color": C["warm_ink"],
+                        },
+                        {
+                            "text": ", JTV merintis unit bisnis baru (startup internal) kolokasi Micro Scale Data Center (MSDC) di Graha Pena sehingga membutuhkan ekosistem ERP pusat data yang dibangun dari awal (greenfield).",
+                            "size": 12.0,
                             "color": C["ink_body"],
                         },
                     ],
-                    "line_spacing": 1.24,
+                    "line_spacing": 1.22,
                 }
             ],
         },
         {
             "x": 6.854,
             "y": 4.24,
-            "fill": C["warm_tint"],
-            "badge": "API",
-            "badge_fill": C["orange"],
-            "title": "Lingkup Fullstack & Batas Kolaborasi",
-            "title_color": C["warm_ink"],
+            "fill": C["soft_blue"],
+            "border": "#CBD5E1",
+            "top_accent": None,
+            "badge": "TIM3",
+            "badge_fill": C["navy"],
+            "title": "Lingkup Penugasan & Batas Peran (Tim 3)",
+            "title_color": C["navy"],
             "paragraphs": [
                 {
                     "runs": [
                         {
-                            "text": "Membangun penuh modul DC Ops (Laravel 12 + React 18), kontrak & testing API (PHPUnit 11 suite, Postman 200/422/409), serta integrasi 4 modul mitra; modul tim lain di luar cakupan.",
-                            "size": 12.4,
-                            "color": C["ink_body"],
-                        }
+                            "text": "Hibrida Unit IT Direktorat Teknik (Senin–Jumat hingga 14 Des 2026) sebagai ",
+                            "size": 12.0,
+                            "color": C["ink_dark"],
+                        },
+                        {
+                            "text": "Fullstack Developer",
+                            "size": 12.0,
+                            "bold": True,
+                            "color": C["navy"],
+                        },
+                        {
+                            "text": ": membangun Design System global, 5 klaster DC Ops (Laravel 12 + React 18), uji PHPUnit/Postman, dan kontrak API 4 modul mitra (selaras 3 MK teknis konversi).",
+                            "size": 12.0,
+                            "color": C["ink_dark"],
+                        },
                     ],
                     "line_spacing": 1.22,
                 }
@@ -692,24 +740,38 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
         },
     ]
 
-    cw, ch = 5.812, 2.08
+    cw, ch = 5.812, 2.22
     for c in cards:
-        add_rect(slide, c["x"], c["y"], cw, ch, fill=c["fill"], rounded=True, radius=0.09)
+        add_rect(
+            slide,
+            c["x"],
+            c["y"],
+            cw,
+            ch,
+            fill=c["fill"],
+            line=c["border"],
+            line_pt=0.8,
+            rounded=True,
+            radius=0.09,
+        )
+        if c["top_accent"]:
+            add_rect(slide, c["x"] + 0.24, c["y"] + 0.01, cw - 0.48, 0.055, fill=c["top_accent"])
+
         add_icon_badge(
-            slide, c["x"] + 0.28, c["y"] + 0.26, 0.36, c["badge"], c["badge_fill"], font_size=9.2
+            slide, c["x"] + 0.28, c["y"] + 0.26, 0.40, c["badge"], c["badge_fill"], font_size=9.0
         )
         add_textbox(
             slide,
-            c["x"] + 0.76,
+            c["x"] + 0.80,
             c["y"] + 0.25,
-            cw - 1.02,
-            0.38,
+            cw - 1.06,
+            0.40,
             [
                 {
                     "runs": [
                         {
                             "text": c["title"],
-                            "size": 15.2,
+                            "size": 14.8,
                             "bold": True,
                             "color": c["title_color"],
                         }
@@ -722,9 +784,9 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
         add_textbox(
             slide,
             c["x"] + 0.28,
-            c["y"] + 0.74,
-            cw - 0.54,
-            1.22,
+            c["y"] + 0.78,
+            cw - 0.56,
+            1.30,
             c["paragraphs"],
             valign=MSO_ANCHOR.TOP,
             margin=(0, 0, 0, 0),
@@ -732,25 +794,27 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
 
     add_speaker_notes(
         slide,
-        "Saya ditempatkan di Unit IT Direktorat Teknik PT JTV Graha Pena Surabaya hingga Senin, "
-        "14 Desember 2026 dengan hari kerja Senin sampai Jumat secara hibrida, bergantian antara WFO "
-        "di kantor dan WFA. Kebutuhan proyek di sini adalah membangun sistem ERP MSDC baru dari awal "
-        "guna menggantikan pencatatan manual ruang peladen yang terpisah. Peran fullstack saya selaras "
-        "dengan tiga mata kuliah teknis konversi: Analisis Kebutuhan pada 5 klaster DC Ops, Pemrograman "
-        "Framework menggunakan Laravel 12 modular dan React 18 TypeScript beserta Design System Figma, "
-        "serta Pemrograman API mencakup perancangan kontrak RESTful JSON, pengujian PHPUnit dan Postman, "
-        "serta integrasi lintas 4 modul mitra.",
+        "PT Jawa Pos Media Televisi atau JTV dikenal sebagai stasiun televisi swasta regional pertama "
+        "di Indonesia di bawah Jawa Pos Group yang berdiri sejak 2001 dengan karakter lokal Jawa Timur. "
+        "Sejalan dengan visi dan misinya di tengah percepatan transformasi digital serta Revolusi Industri 4.0, "
+        "JTV melakukan diversifikasi usaha di luar penyiaran dengan merintis unit bisnis baru—layaknya "
+        "startup internal—berupa layanan kolokasi Micro Scale Data Center (MSDC) di Graha Pena Surabaya. "
+        "Karena fasilitas ini merupakan lini bisnis baru, JTV menugaskan tim magang membangun ekosistem ERP "
+        "pusat data dari awal. Dalam penugasan hibrida Senin sampai Jumat hingga 14 Desember 2026 di Unit IT "
+        "Direktorat Teknik, saya berperan sebagai Fullstack Developer Tim 3 yang membangun Design System "
+        "global, 5 klaster Data Center Operations berbasis Laravel 12 dan React 18, pengujian PHPUnit dan "
+        "Postman, serta integrasi kontrak API lintas 4 modul mitra—selaras dengan tiga mata kuliah teknis konversi.",
     )
 
 
 # ==============================================================================
-# SLIDE 03 — Grid 3-Atas + 2-Bawah Terpusat: 5 Persoalan Eksisting -> Solusi
+# SLIDE 03 — Grid 3-Atas + 2-Bawah Terpusat: 5 Kendala Awal -> Solusi
 # ==============================================================================
 def build_slide_03(prs: Presentation, total_slides: int) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, C["slate50"])
 
-    # Header minimalis konsisten (judul aksi 21.5 pt agar tegas 1 baris + subjudul 1 baris)
+    # Header minimalis konsisten (judul aksi tegas 1 baris + subjudul tenang 1 baris)
     add_rect(slide, MARGIN_X, 0.52, 0.30, 0.045, fill=C["orange"])
     add_textbox(
         slide,
@@ -762,7 +826,7 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
             {
                 "runs": [
                     {
-                        "text": "LATAR BELAKANG & AKAR MASALAH",
+                        "text": "LATAR BELAKANG MASALAH",
                         "size": 10.5,
                         "bold": True,
                         "color": C["ink_dark"],
@@ -806,8 +870,8 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
             {
                 "runs": [
                     {
-                        "text": "5 Persoalan Operasional Eksisting yang Mendorong Pembangunan MSDC ERP dari Awal",
-                        "size": 21.0,
+                        "text": "5 Kendala Operasional Awal yang Mendorong Pembangunan MSDC ERP",
+                        "size": 22.5,
                         "bold": True,
                         "color": C["navy"],
                     }
@@ -827,7 +891,7 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
             {
                 "runs": [
                     {
-                        "text": "Menggantikan pencatatan manual terpisah menuju sistem terintegrasi yang efisien, akurat, dan siap audit.",
+                        "text": "Menjawab kebutuhan sistem terintegrasi dari awal agar operasional ruang peladen lebih akurat, efisien, dan aman.",
                         "size": 12.0,
                         "color": C["ink_muted"],
                     }
@@ -839,8 +903,8 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
     )
 
     # Baris Atas (3 kartu sama lebar) + Baris Bawah (2 kartu terpusat simetris)
-    top_w, top_gap, card_h = 3.82, 0.27, 2.58
-    top_y = 1.66
+    top_w, top_gap, card_h = 3.82, 0.27, 2.62
+    top_y = 1.64
     bot_w, bot_gap = 4.95, 0.36
     bot_start_x = MARGIN_X + (CONTENT_W - (2 * bot_w + bot_gap)) / 2.0
     bot_y = 4.48
@@ -851,51 +915,50 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
             "y": top_y,
             "w": top_w,
             "num": "01",
-            "title": "Konflik Kapasitas Rak 42U",
-            "problem": "Lembar kerja lepas rawan double-booking slot U1–U42 & hapus aset terikat kontrak.",
-            "solution": "Peta elevasi 42U, kunci atomik lockForUpdate(), & Delete Guard HTTP 409.",
+            "title": "Risiko Bentrok Ruang Rak 42U",
+            "problem": "Slot rak masih dicatat terpisah sehingga rawan dipesan ganda atau terhapus saat kontrak masih aktif.",
+            "solution": "Peta visual rak 42U dengan penguncian alokasi otomatis dan pengaman penghapusan aset.",
         },
         {
             "x": MARGIN_X + (top_w + top_gap),
             "y": top_y,
             "w": top_w,
             "num": "02",
-            "title": "Fragmentasi Kabel & IPAM",
-            "problem": "Catatan perangkat, Cross-Connect, OTB, & IP terpisah memicu ghost cables.",
-            "solution": "Katalog 5 entitas terpadu, validasi MAC/IP, & Allocation Guard HTTP 409.",
+            "title": "Pelacakan Kabel & Alamat IP Lambat",
+            "problem": "Catatan perangkat, kabel jaringan, OTB, dan alamat IP tersebar sehingga menyulitkan pelacakan saat gangguan.",
+            "solution": "Katalog konektivitas dan manajemen IP (IPAM) terpusat dengan validasi otomatis.",
         },
         {
             "x": MARGIN_X + 2 * (top_w + top_gap),
             "y": top_y,
             "w": top_w,
             "num": "03",
-            "title": "Blind Spot Termal & CCTV",
-            "problem": "Cek suhu manual tanpa batas bawah & tayangan CCTV terpisah dari NOC.",
-            "solution": "Dasbor dual-bounds ASHRAE TC 9.9 & pemutar CCTV HLS Anti-SSRF.",
+            "title": "Pantauan Suhu & CCTV Terpisah",
+            "problem": "Pengecekan suhu ruangan masih manual dan tayangan CCTV berdiri sendiri di luar layar operator NOC.",
+            "solution": "Dasbor pemantauan suhu otomatis (batas aman atas–bawah) terintegrasi siaran CCTV langsung.",
         },
         {
             "x": bot_start_x,
             "y": bot_y,
             "w": bot_w,
             "num": "04",
-            "title": "Selisih Tagihan & Administrasi",
-            "problem": "Durasi Remote Hands luput tercatat & berita acara kertas rawan tercecer.",
-            "solution": "Tiket SLA, Work Order terhubung CRM, Usage Billing ke Finance, & Surat DC QR.",
+            "title": "Selisih Tagihan & Berkas Manual",
+            "problem": "Durasi bantuan teknisi (Remote Hands) kerap luput tercatat untuk tagihan, sedangkan berita acara kertas rawan tercecer.",
+            "solution": "Tiket layanan, perintah kerja terhubung kontrak, rekap tagihan otomatis, dan surat digital ber-QR.",
         },
         {
             "x": bot_start_x + bot_w + bot_gap,
             "y": bot_y,
             "w": bot_w,
             "num": "05",
-            "title": "Celah Akses Fisik & UI Tak Seragam",
-            "problem": "Buku tamu/QR statis rentan replay attack & 6 modul ERP belum seragam.",
-            "solution": "Visitor Pass ISO 27001 6 lapis anti-replay, Design System, & 2-Tier Sidebar.",
+            "title": "Akses Tamu Rentan & Tampilan Tak Seragam",
+            "problem": "Buku tamu atau QR statis mudah digandakan, sementara modul ERP lintas tim belum punya standar tampilan bersama.",
+            "solution": "Izin kunjungan QR sekali pakai (anti-replay), pemindai pos jaga, serta Design System bersama.",
         },
     ]
 
     for c in cards:
         cx, cy, cw = c["x"], c["y"], c["w"]
-        # Kartu putih bersih berbingkai halus #E2E8F0
         add_rect(
             slide,
             cx,
@@ -908,47 +971,53 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
             rounded=True,
             radius=0.08,
         )
-        # Lencana nomor oranye + judul masalah Navy
-        add_icon_badge(slide, cx + 0.22, cy + 0.20, 0.34, c["num"], C["orange"], font_size=10.5)
+        add_icon_badge(slide, cx + 0.20, cy + 0.18, 0.34, c["num"], C["orange"], font_size=10.5)
         add_textbox(
             slide,
-            cx + 0.66,
-            cy + 0.17,
-            cw - 0.84,
-            0.40,
+            cx + 0.62,
+            cy + 0.14,
+            cw - 0.78,
+            0.44,
             [
                 {
                     "runs": [
                         {
                             "text": c["title"],
-                            "size": 13.8,
+                            "size": 13.0,
                             "bold": True,
                             "color": C["navy"],
                         }
-                    ]
+                    ],
+                    "line_spacing": 1.10,
                 }
             ],
             valign=MSO_ANCHOR.MIDDLE,
             margin=(0, 0, 0, 0),
         )
 
-        # Kondisi awal (masalah sebelum sistem dibangun)
+        # Baris Kendala
         add_textbox(
             slide,
-            cx + 0.22,
-            cy + 0.66,
-            cw - 0.44,
-            0.76,
+            cx + 0.20,
+            cy + 0.64,
+            cw - 0.40,
+            0.84,
             [
                 {
                     "runs": [
                         {
+                            "text": "Kendala: ",
+                            "size": 11.2,
+                            "bold": True,
+                            "color": C["ink_dark"],
+                        },
+                        {
                             "text": c["problem"],
-                            "size": 11.8,
+                            "size": 11.2,
                             "color": C["ink_body"],
-                        }
+                        },
                     ],
-                    "line_spacing": 1.18,
+                    "line_spacing": 1.16,
                 }
             ],
             valign=MSO_ANCHOR.TOP,
@@ -956,40 +1025,40 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
         )
 
         # Pemisah tipis + strip solusi lembut #F0F4F8
-        add_rect(slide, cx + 0.22, cy + 1.48, cw - 0.44, 0.015, fill=C["border"])
+        add_rect(slide, cx + 0.20, cy + 1.52, cw - 0.40, 0.015, fill=C["border"])
         add_rect(
             slide,
-            cx + 0.20,
-            cy + 1.58,
-            cw - 0.40,
-            0.84,
+            cx + 0.18,
+            cy + 1.60,
+            cw - 0.36,
+            0.88,
             fill=C["soft_blue"],
             rounded=True,
             radius=0.14,
         )
         add_textbox(
             slide,
-            cx + 0.32,
-            cy + 1.63,
-            cw - 0.64,
-            0.74,
+            cx + 0.30,
+            cy + 1.64,
+            cw - 0.60,
+            0.80,
             [
                 {
                     "runs": [
                         {
                             "text": "→ Solusi: ",
-                            "size": 11.6,
+                            "size": 11.2,
                             "bold": True,
                             "color": C["orange"],
                         },
                         {
                             "text": c["solution"],
-                            "size": 11.6,
+                            "size": 11.2,
                             "bold": True,
                             "color": C["navy"],
                         },
                     ],
-                    "line_spacing": 1.18,
+                    "line_spacing": 1.16,
                 }
             ],
             valign=MSO_ANCHOR.MIDDLE,
@@ -998,133 +1067,549 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
 
     add_speaker_notes(
         slide,
-        "Sebelum proyek PKL ini berjalan, operasional ruang peladen MSDC JTV belum memiliki DCIM maupun "
-        "ERP terintegrasi—aktivitas harian masih bertumpu pada lembar kerja lepas, pesan instan, dan buku "
-        "tamu kertas. Kondisi tersebut memunculkan lima persoalan struktural: konflik slot rak 42U, "
-        "fragmentasi kabel dan IPAM, blind spot pemantauan suhu ASHRAE serta CCTV, selisih tagihan Remote "
-        "Hands dan berita acara kertas, hingga celah replay attack pada QR statis dan ketidakselarasan "
-        "antarmuka lintas tim. Karena itulah sistem ini dibangun dari awal (greenfield) agar setiap celah "
-        "terjawab tuntas secara efisien, akurat, dan siap audit melalui lima klaster Data Center Operations "
-        "serta Design System bersama.",
+        "Setelah melihat rencana JTV merintis layanan Micro Scale Data Center, pertanyaan utamanya adalah: "
+        "kendala apa yang terjadi di lapangan sehingga sistem ini perlu dibangun dari awal? Dari observasi "
+        "ruang peladen, ada lima masalah utama. Pertama, pencatatan slot rak 42U masih terpisah sehingga "
+        "berisiko terjadi pemesanan ganda atau data terhapus padahal kontrak pelanggan masih berjalan. "
+        "Kedua, data perangkat, kabel, dan alamat IP tersebar di berkas berbeda sehingga teknisi lambat "
+        "melacak jalur saat ada gangguan. Ketiga, pemantauan suhu ruangan dan kamera CCTV masih terpisah "
+        "dari ruang kendali NOC, sehingga perubahan suhu ekstrem rawan terlambat terdeteksi. Keempat, jam "
+        "kerja bantuan teknisi atau Remote Hands sering luput tercatat yang memicu selisih tagihan bulanan, "
+        "sementara berita acara kertas mudah tercecer. Kelima, buku tamu dan kode QR statis rawan digandakan, "
+        "ditambah lagi karena ERP ini dikerjakan beberapa tim, tanpa Design System bersama tampilannya tidak "
+        "akan seragam. Kelima kendala inilah yang mendasari pembangunan MSDC ERP dari awal agar operasional "
+        "ruang peladen lebih efisien, akurat, dan siap diaudit.",
     )
 
 
 # ==============================================================================
-# SLIDE 04 — Kiri 3 Blok Ringkas + Kanan Galeri 3 Gambar: Fondasi UI/UX Figma
+# SLIDE 04 — 2 Kolom + Strip Metodologi: Peran, Tech Stack & Keselarasan MK
 # ==============================================================================
 def build_slide_04(prs: Presentation, total_slides: int) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, C["white"])
     add_content_header(
         slide,
+        "Peran, Tech Stack & Konversi MK",
+        "Peran, Tech Stack, Metodologi & Keselarasan MK Konversi",
+        4,
+        total_slides,
+    )
+
+    # --- KOLOM KIRI: Posisi + Kartu Tech Stack (x=0.667, w=5.76, y=1.38..6.18) ---
+    lx, lw = MARGIN_X, 5.76
+
+    # Banner Posisi (Navy)
+    add_rect(slide, lx, 1.38, lw, 0.78, fill=C["navy"], rounded=True, radius=0.14)
+    add_textbox(
+        slide,
+        lx + 0.22,
+        1.44,
+        lw - 0.44,
+        0.66,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "POSISI & PERAN",
+                        "size": 9.5,
+                        "bold": True,
+                        "color": C["orange"],
+                    }
+                ],
+                "space_after": 2,
+            },
+            {
+                "runs": [
+                    {
+                        "text": "Fullstack Developer — Modul Data Center Operations (Tim 3)",
+                        "size": 13.0,
+                        "bold": True,
+                        "color": C["white"],
+                    }
+                ],
+            },
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+
+    # Kartu Tech Stack
+    add_rect(
+        slide,
+        lx,
+        2.28,
+        lw,
+        3.90,
+        fill=C["slate50"],
+        line=C["border"],
+        line_pt=0.85,
+        rounded=True,
+        radius=0.08,
+    )
+    add_textbox(
+        slide,
+        lx + 0.22,
+        2.40,
+        lw - 0.44,
+        0.28,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "TECH STACK PENGEMBANGAN MODUL",
+                        "size": 10.5,
+                        "bold": True,
+                        "color": C["navy"],
+                    }
+                ]
+            }
+        ],
+        margin=(0, 0, 0, 0),
+    )
+
+    stacks = [
+        ("UI/UX Design", C["orange"], "Figma (Design System, 2-Tier Sidebar, prototipe 5 klaster)"),
+        ("Frontend Web", C["cyan"], "React 18, TypeScript 5.6, Vite, Tailwind CSS, TanStack Query, Axios"),
+        ("Backend & API", C["navy"], "Laravel 12 Modular (PHP 8.4), RESTful JSON, OAuth2 Passport, RBAC"),
+        ("Data & Media", C["navy_card"], "MySQL 8 (12 tabel dc_*), MediaMTX + HLS (hls.js), ffprobe"),
+        ("QA & Kolaborasi", C["ink_muted"], "PHPUnit (11 suite), Postman, Git Branch/PR, UAT Staging"),
+    ]
+    for idx, (label, badge_bg, desc) in enumerate(stacks):
+        ry = 2.76 + idx * 0.66
+        add_rect(slide, lx + 0.22, ry + 0.06, 1.46, 0.38, fill=badge_bg, rounded=True, radius=0.22)
+        add_textbox(
+            slide,
+            lx + 0.22,
+            ry + 0.06,
+            1.46,
+            0.38,
+            [
+                {
+                    "runs": [
+                        {
+                            "text": label,
+                            "size": 10.0,
+                            "bold": True,
+                            "color": C["white"],
+                        }
+                    ],
+                    "align": PP_ALIGN.CENTER,
+                }
+            ],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+        add_textbox(
+            slide,
+            lx + 1.80,
+            ry,
+            lw - 2.00,
+            0.52,
+            [
+                {
+                    "runs": [
+                        {
+                            "text": desc,
+                            "size": 11.0,
+                            "color": C["ink_body"],
+                        }
+                    ],
+                    "line_spacing": 1.15,
+                }
+            ],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+        if idx < len(stacks) - 1:
+            add_rect(slide, lx + 0.22, ry + 0.59, lw - 0.44, 0.012, fill=C["border"])
+
+    # --- KOLOM KANAN: Keselarasan 6 MK Konversi MG220 (x=6.707, w=5.96) ---
+    rx, rw = lx + lw + 0.28, CONTENT_W - lw - 0.28
+    add_textbox(
+        slide,
+        rx,
+        1.41,
+        3.90,
+        0.30,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "KESELARASAN MATA KULIAH KONVERSI",
+                        "size": 10.5,
+                        "bold": True,
+                        "color": C["navy"],
+                    }
+                ]
+            }
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+    add_rect(
+        slide,
+        rx + rw - 1.88,
+        1.39,
+        1.88,
+        0.32,
+        fill=C["warm_tint"],
+        line=C["orange"],
+        line_pt=0.85,
+        rounded=True,
+        radius=0.35,
+    )
+    add_textbox(
+        slide,
+        rx + rw - 1.88,
+        1.39,
+        1.88,
+        0.32,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "Paket MG220 • 20 SKS",
+                        "size": 9.5,
+                        "bold": True,
+                        "color": C["warm_ink"],
+                    }
+                ],
+                "align": PP_ALIGN.CENTER,
+            }
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+
+    courses = [
+        (
+            "IF261206",
+            "Analisis Kebutuhan",
+            C["orange"],
+            "Observasi ruang peladen, spesifikasi FR/NFR (ASHRAE, TIA-942, ISO 27001), DFD Konteks, & alur pengguna.",
+        ),
+        (
+            "IF261208",
+            "Pemrograman Framework",
+            C["navy"],
+            "Laravel 12 modular (Controller–Service, Multi-Tenancy) & Component-Driven UI React 18 + uji PHPUnit.",
+        ),
+        (
+            "IF261217",
+            "Pemrograman API",
+            C["cyan"],
+            "Kontrak RESTful API /api/v1/, keamanan OAuth2/RBAC/API-Key, integrasi 4 modul mitra, & uji Postman.",
+        ),
+        (
+            "IF221129 • 1381 • 1379",
+            "PKL, Magang Industri I & Seminar Hasil",
+            C["ink_muted"],
+            ">1.000 jam hibrida JTV, kolaborasi Git lintas tim, validasi UAT staging (8/8), laporan akhir & sidang.",
+        ),
+    ]
+    for idx, (code, title, accent, body) in enumerate(courses):
+        cy = 1.80 + idx * 1.12
+        ch = 1.00
+        add_rect(
+            slide,
+            rx,
+            cy,
+            rw,
+            ch,
+            fill=C["slate50"],
+            line=C["border"],
+            line_pt=0.85,
+            rounded=True,
+            radius=0.09,
+        )
+        # Aksen strip kiri
+        add_rect(slide, rx, cy + 0.14, 0.07, ch - 0.28, fill=accent, rounded=True, radius=0.45)
+        add_textbox(
+            slide,
+            rx + 0.20,
+            cy + 0.10,
+            rw - 0.34,
+            0.28,
+            [
+                {
+                    "runs": [
+                        {
+                            "text": f"{title}  ",
+                            "size": 12.2,
+                            "bold": True,
+                            "color": C["navy"],
+                        },
+                        {
+                            "text": f"({code})",
+                            "size": 9.8,
+                            "bold": True,
+                            "color": accent,
+                            "font": FONT_MONO,
+                        },
+                    ]
+                }
+            ],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+        add_textbox(
+            slide,
+            rx + 0.20,
+            cy + 0.40,
+            rw - 0.34,
+            0.52,
+            [
+                {
+                    "runs": [
+                        {
+                            "text": body,
+                            "size": 10.6,
+                            "color": C["ink_body"],
+                        }
+                    ],
+                    "line_spacing": 1.16,
+                }
+            ],
+            valign=MSO_ANCHOR.TOP,
+            margin=(0, 0, 0, 0),
+        )
+
+    # --- STRIP BAWAH FULL-WIDTH: Alur Metodologi Kerja (5 Tahap) ---
+    my, mh = 6.32, 0.74
+    add_rect(
+        slide,
+        MARGIN_X,
+        my,
+        CONTENT_W,
+        mh,
+        fill=C["soft_blue"],
+        line=C["img_border"],
+        line_pt=0.85,
+        rounded=True,
+        radius=0.16,
+    )
+    add_textbox(
+        slide,
+        MARGIN_X + 0.20,
+        my,
+        1.32,
+        mh,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "METODOLOGI:",
+                        "size": 10.5,
+                        "bold": True,
+                        "color": C["navy"],
+                    }
+                ]
+            }
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+
+    steps = [
+        ("1. Analisis Kebutuhan", C["navy"], C["white"], None),
+        ("2. Perancangan UI/UX", C["white"], C["navy"], C["img_border"]),
+        ("3. Implementasi Fullstack", C["white"], C["navy"], C["img_border"]),
+        ("4. Integrasi API", C["white"], C["navy"], C["img_border"]),
+        ("5. Pengujian & UAT", C["orange"], C["white"], None),
+    ]
+    step_w, arrow_w = 1.86, 0.24
+    start_x = MARGIN_X + 1.56
+    for idx, (st_text, bg, fg, bd) in enumerate(steps):
+        sx = start_x + idx * (step_w + arrow_w)
+        add_rect(
+            slide,
+            sx,
+            my + 0.15,
+            step_w,
+            0.44,
+            fill=bg,
+            line=bd,
+            line_pt=0.85,
+            rounded=True,
+            radius=0.22,
+        )
+        add_textbox(
+            slide,
+            sx + 0.04,
+            my + 0.15,
+            step_w - 0.08,
+            0.44,
+            [
+                {
+                    "runs": [
+                        {
+                            "text": st_text,
+                            "size": 10.0,
+                            "bold": True,
+                            "color": fg,
+                        }
+                    ],
+                    "align": PP_ALIGN.CENTER,
+                }
+            ],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+        if idx < len(steps) - 1:
+            add_textbox(
+                slide,
+                sx + step_w,
+                my + 0.15,
+                arrow_w,
+                0.44,
+                [
+                    {
+                        "runs": [
+                            {
+                                "text": "→",
+                                "size": 12.5,
+                                "bold": True,
+                                "color": C["orange"],
+                            }
+                        ],
+                        "align": PP_ALIGN.CENTER,
+                    }
+                ],
+                valign=MSO_ANCHOR.MIDDLE,
+                margin=(0, 0, 0, 0),
+            )
+
+    add_speaker_notes(
+        slide,
+        "Untuk menyelesaikan kelima kendala tadi, saya bekerja sebagai Fullstack Developer Tim 3 "
+        "dengan fokus pada modul Data Center Operations. Dari sisi tech stack, perancangan antarmuka "
+        "memakai Figma, sisi frontend menggunakan React 18, TypeScript 5.6, Vite, Tailwind CSS, "
+        "TanStack Query, dan Axios, sedangkan sisi backend memakai Laravel 12 modular di atas PHP 8.4 "
+        "dengan MySQL 8, OAuth2 Passport, serta MediaMTX dan hls.js untuk siaran CCTV. Untuk pengujian "
+        "dan kolaborasi, saya memakai PHPUnit, Postman, dan Git. Seluruh tahapan kerja dari analisis "
+        "kebutuhan, perancangan UI/UX, implementasi fullstack, integrasi API, hingga pengujian ini "
+        "selaras langsung dengan enam mata kuliah konversi paket MG220 sebesar 20 SKS, terutama "
+        "Analisis Kebutuhan, Pemrograman Framework, dan Pemrograman API.",
+    )
+
+
+# ==============================================================================
+# SLIDE 05 — Kiri 3 Blok Ringkas + Kanan Galeri 3 Gambar: Fondasi UI/UX Figma
+# ==============================================================================
+def build_slide_05(prs: Presentation, total_slides: int) -> None:
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(slide, C["white"])
+    add_content_header(
+        slide,
         "Fondasi UI/UX Figma",
         "Design System & Navigasi Global 2-Tier Sidebar",
-        4,
+        5,
         total_slides,
     )
 
     # --- KOLOM KIRI: 3 Kartu Pilar Ringkas (x=0.667, w=4.35, y=1.44..6.98) ---
     lx, lw, lh, lgap = 0.667, 4.35, 1.72, 0.20
 
-    # Kartu 1: Token Warna Korporat JTV (dengan 3 swatch warna ala Slide 4 template baru)
+    # Kartu 1: Palet Warna & Identitas JTV (dengan 3 swatch warna)
     y1 = 1.44
     add_rect(slide, lx, y1, lw, lh, fill=C["slate50"], rounded=True, radius=0.09)
-    add_rect(slide, lx + 0.24, y1 + 0.22, 0.34, 0.34, fill=C["navy"], rounded=True, radius=0.22)
-    add_rect(slide, lx + 0.66, y1 + 0.22, 0.34, 0.34, fill=C["orange"], rounded=True, radius=0.22)
-    add_rect(slide, lx + 1.08, y1 + 0.22, 0.34, 0.34, fill=C["cyan"], rounded=True, radius=0.22)
+    add_rect(slide, lx + 0.24, y1 + 0.20, 0.32, 0.32, fill=C["navy"], rounded=True, radius=0.22)
+    add_rect(slide, lx + 0.64, y1 + 0.20, 0.32, 0.32, fill=C["orange"], rounded=True, radius=0.22)
+    add_rect(slide, lx + 1.04, y1 + 0.20, 0.32, 0.32, fill=C["cyan"], rounded=True, radius=0.22)
     add_textbox(
         slide,
         lx + 0.24,
-        y1 + 0.66,
+        y1 + 0.60,
         lw - 0.48,
-        0.30,
-        [{"runs": [{"text": "Token Warna Korporat JTV", "size": 15.0, "bold": True, "color": C["navy"]}]}],
+        0.28,
+        [{"runs": [{"text": "Palet Warna & Identitas JTV", "size": 14.5, "bold": True, "color": C["navy"]}]}],
         margin=(0, 0, 0, 0),
     )
     add_textbox(
         slide,
         lx + 0.24,
-        y1 + 0.98,
+        y1 + 0.90,
         lw - 0.48,
-        0.64,
+        0.74,
         [
             {
                 "runs": [
                     {
-                        "text": "Palet inti JTV (#002655, #FF6C00) plus 7 gradasi pembeda modul ERP dan token status semantik.",
-                        "size": 12.2,
+                        "text": "Warna biru–jingga khas JTV dipadukan dengan pembeda modul ERP serta penanda status (normal, peringatan, kritis) agar kondisi cepat terbaca.",
+                        "size": 11.4,
                         "color": C["ink_body"],
                     }
                 ],
-                "line_spacing": 1.20,
+                "line_spacing": 1.18,
             }
         ],
         margin=(0, 0, 0, 0),
     )
 
-    # Kartu 2: Tipografi Inter & Poppins + Pustaka Komponen (ikon "Aa")
+    # Kartu 2: Tipografi & Komponen Siap Pakai (ikon "Aa")
     y2 = y1 + lh + lgap
     add_rect(slide, lx, y2, lw, lh, fill=C["slate50"], rounded=True, radius=0.09)
-    add_icon_badge(slide, lx + 0.24, y2 + 0.22, 0.38, "Aa", C["navy"], font_size=12.5, font_name=FONT_MAIN)
+    add_icon_badge(slide, lx + 0.24, y2 + 0.20, 0.36, "Aa", C["navy"], font_size=12.0, font_name=FONT_MAIN)
     add_textbox(
         slide,
         lx + 0.24,
-        y2 + 0.66,
+        y2 + 0.60,
         lw - 0.48,
-        0.30,
-        [{"runs": [{"text": "Tipografi & Pustaka Komponen", "size": 15.0, "bold": True, "color": C["navy"]}]}],
+        0.28,
+        [{"runs": [{"text": "Tipografi & Komponen Siap Pakai", "size": 14.5, "bold": True, "color": C["navy"]}]}],
         margin=(0, 0, 0, 0),
     )
     add_textbox(
         slide,
         lx + 0.24,
-        y2 + 0.98,
+        y2 + 0.90,
         lw - 0.48,
-        0.64,
+        0.74,
         [
             {
                 "runs": [
                     {
-                        "text": "Inter untuk judul/angka KPI, Poppins untuk tabel & formulir, plus kartu, tabel berpaginasi, dan modal standar.",
-                        "size": 12.2,
+                        "text": "Huruf Inter untuk judul & angka KPI, Poppins untuk tabel & formulir, dilengkapi kartu, tabel, dan modal standar agar antarmuka antar-tim seragam.",
+                        "size": 11.4,
                         "color": C["ink_body"],
                     }
                 ],
-                "line_spacing": 1.20,
+                "line_spacing": 1.18,
             }
         ],
         margin=(0, 0, 0, 0),
     )
 
-    # Kartu 3: Navigasi 2-Tier Sidebar RBAC (ikon garis menu oranye)
+    # Kartu 3: Navigasi 2-Tier Sidebar Berbasis Peran (ikon garis menu oranye)
     y3 = y2 + lh + lgap
     add_rect(slide, lx, y3, lw, lh, fill=C["slate50"], rounded=True, radius=0.09)
-    add_icon_badge(slide, lx + 0.24, y3 + 0.22, 0.38, "≡", C["orange"], font_size=15.0, font_name=FONT_MAIN)
+    add_icon_badge(slide, lx + 0.24, y3 + 0.20, 0.36, "≡", C["orange"], font_size=14.5, font_name=FONT_MAIN)
     add_textbox(
         slide,
         lx + 0.24,
-        y3 + 0.66,
+        y3 + 0.60,
         lw - 0.48,
-        0.30,
-        [{"runs": [{"text": "Navigasi 2-Tier Sidebar RBAC", "size": 15.0, "bold": True, "color": C["navy"]}]}],
+        0.28,
+        [{"runs": [{"text": "Navigasi 2-Tier Sidebar Berbasis Peran", "size": 14.0, "bold": True, "color": C["navy"]}]}],
         margin=(0, 0, 0, 0),
     )
     add_textbox(
         slide,
         lx + 0.24,
-        y3 + 0.98,
+        y3 + 0.90,
         lw - 0.48,
-        0.64,
+        0.74,
         [
             {
                 "runs": [
                     {
-                        "text": "Tier 1 memuat 6 modul ERP (visible_sections); Tier 2 memuat 18 menu DC Ops tersaring hasPermission().",
-                        "size": 12.2,
+                        "text": "Tier 1 memuat 6 modul utama ERP; Tier 2 menampilkan 18 sub-menu Data Center Ops yang otomatis tersaring sesuai hak akses (RBAC).",
+                        "size": 11.4,
                         "color": C["ink_body"],
                     }
                 ],
-                "line_spacing": 1.20,
+                "line_spacing": 1.18,
             }
         ],
         margin=(0, 0, 0, 0),
@@ -1154,7 +1639,7 @@ def build_slide_04(prs: Presentation, total_slides: int) -> None:
         top_y + top_h + 0.04,
         w_fig2,
         0.22,
-        [{"runs": [{"text": "FIG-02 — Palet JTV & Tipografi", "size": 9.5, "color": C["ink_muted"]}], "align": PP_ALIGN.CENTER}],
+        [{"runs": [{"text": "FIG-02 — Palet Warna JTV & Tipografi", "size": 9.5, "color": C["ink_muted"]}], "align": PP_ALIGN.CENTER}],
         margin=(0, 0, 0, 0),
     )
 
@@ -1178,7 +1663,7 @@ def build_slide_04(prs: Presentation, total_slides: int) -> None:
         top_y + top_h + 0.04,
         w_fig3,
         0.22,
-        [{"runs": [{"text": "FIG-03 — Pustaka Komponen Standar Pakai Ulang", "size": 9.5, "color": C["ink_muted"]}], "align": PP_ALIGN.CENTER}],
+        [{"runs": [{"text": "FIG-03 — Pustaka Komponen Antarmuka Siap Pakai", "size": 9.5, "color": C["ink_muted"]}], "align": PP_ALIGN.CENTER}],
         margin=(0, 0, 0, 0),
     )
 
@@ -1207,7 +1692,7 @@ def build_slide_04(prs: Presentation, total_slides: int) -> None:
             {
                 "runs": [
                     {
-                        "text": "FIG-04 — 13 Varian Status Aktif Navigasi Global 2-Tier Sidebar (src/app/Sidebar.tsx)",
+                        "text": "FIG-04 — Rancangan 13 Varian Navigasi 2-Tier Sidebar Lintas Modul",
                         "size": 9.5,
                         "color": C["ink_muted"],
                     }
@@ -1220,37 +1705,44 @@ def build_slide_04(prs: Presentation, total_slides: int) -> None:
 
     add_speaker_notes(
         slide,
-        "Sebelum penulisan kode, saya menyusun Design System berbasis pendekatan Design-First di Figma. "
-        "Palet warna korporat JTV dipadukan dengan tipografi Inter dan Poppins serta pustaka komponen "
-        "standar pakai ulang. Untuk mencegah sidebar penuh pada portal bermodul banyak, saya merancang "
-        "pola 2-Tier Sidebar yang memisahkan 6 modul di Tier 1 dari 18 sub-menu DC Ops di Tier 2 dengan "
-        "penyaringan hak akses RBAC otomatis.",
+        "Masuk ke tahap pertama yang saya kerjakan, yaitu perancangan Design System dan pola navigasi "
+        "antarmuka di Figma sebelum penulisan kode dimulai. Karena MSDC ERP ini dikembangkan oleh "
+        "beberapa tim secara bersamaan, kami membutuhkan satu standar desain bersama agar tampilan "
+        "seluruh modul tetap seragam. Pertama, dari sisi warna, saya mengadopsi identitas biru dan "
+        "jingga khas JTV, ditambah warna pembeda tiap modul serta indikator status normal, peringatan, "
+        "dan kritis agar operator NOC bisa membaca kondisi ruang peladen secara cepat. Kedua, untuk "
+        "keterbacaan data operasional yang padat, saya memasangkan font Inter untuk judul dan angka KPI "
+        "dengan Poppins untuk isi tabel dan formulir, lalu menyusun pustaka komponen siap pakai seperti "
+        "kartu, tabel, dan modal yang bisa langsung digunakan ulang. Ketiga, agar menu yang banyak tidak "
+        "menumpuk dalam satu daftar panjang, saya merancang navigasi 2-Tier Sidebar: kolom pertama "
+        "menampilkan enam modul utama ERP, sedangkan kolom kedua menampilkan delapan belas sub-menu "
+        "khusus modul Data Center Operations yang otomatis menyesuaikan hak akses tiap peran pengguna.",
     )
 
 
 # ==============================================================================
-# SLIDE 05 — KPI Strip + 3 Lapisan + DFD Konteks: Arsitektur Fullstack Decoupled
+# SLIDE 06 — KPI Strip + Diagram Alur 3 Lapisan + Peta Aktor (Visual Sederhana)
 # ==============================================================================
-def build_slide_05(prs: Presentation, total_slides: int) -> None:
+def build_slide_06(prs: Presentation, total_slides: int) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, C["slate50"])
     add_content_header(
         slide,
-        "Arsitektur Perangkat Lunak",
-        "Arsitektur Fullstack Decoupled Laravel 12 & React 18",
-        5,
+        "Arsitektur Sistem",
+        "Alur Kerja Arsitektur Terpisah (Decoupled) Laravel 12 & React 18",
+        6,
         total_slides,
     )
 
-    # Strip KPI Navy Penuh (ala Slide 5 template baru: 12.0 x 0.96 in)
-    strip_y, strip_h = 1.38, 0.96
-    add_rect(slide, MARGIN_X, strip_y, CONTENT_W, strip_h, fill=C["navy"], rounded=True, radius=0.14)
+    # 1. Strip KPI Navy Ringkas (y=1.34, h=0.78)
+    strip_y, strip_h = 1.34, 0.78
+    add_rect(slide, MARGIN_X, strip_y, CONTENT_W, strip_h, fill=C["navy"], rounded=True, radius=0.16)
 
     kpis = [
         ("5", "Klaster DC Ops", C["orange"]),
-        ("12", "Tabel Inti dc_*", C["white"]),
-        ("18", "Sub-Menu Tier 2", C["white"]),
-        ("4", "Modul Mitra Aktif", C["orange"]),
+        ("12", "Tabel Inti MySQL", C["white"]),
+        ("18", "Sub-Menu Modul", C["white"]),
+        ("4", "Modul Mitra Terhubung", C["orange"]),
     ]
     col_w = CONTENT_W / 4.0
     for idx, (val, lbl, clr) in enumerate(kpis):
@@ -1258,15 +1750,15 @@ def build_slide_05(prs: Presentation, total_slides: int) -> None:
         add_textbox(
             slide,
             kx,
-            strip_y + 0.08,
+            strip_y + 0.04,
             col_w,
-            0.52,
+            0.44,
             [
                 {
                     "runs": [
                         {
                             "text": val,
-                            "size": 30.0,
+                            "size": 26.0,
                             "bold": True,
                             "font": FONT_KPI,
                             "color": clr,
@@ -1281,15 +1773,15 @@ def build_slide_05(prs: Presentation, total_slides: int) -> None:
         add_textbox(
             slide,
             kx,
-            strip_y + 0.60,
+            strip_y + 0.48,
             col_w,
-            0.26,
+            0.24,
             [
                 {
                     "runs": [
                         {
                             "text": lbl,
-                            "size": 11.0,
+                            "size": 10.5,
                             "color": C["ink_light_soft"],
                         }
                     ],
@@ -1300,120 +1792,952 @@ def build_slide_05(prs: Presentation, total_slides: int) -> None:
             margin=(0, 0, 0, 0),
         )
 
-    # 3 Kartu Lapisan Arsitektur Sejajar (y=2.50..4.02, h=1.52)
+    # 2. Diagram Alur Visual 3 Lapisan Kiri -> Kanan (y=2.34..5.28, h=2.94)
+    ly, lh = 2.34, 2.94
+    cw, conn_w = 3.42, 0.87
     layers = [
         {
-            "title": "Lapisan 1: Frontend SPA",
-            "tech": "React 18.3 · TypeScript 5.6 · Vite 5.4",
-            "desc": "Tailwind CSS, TanStack Query v5, & Axios terpusat (injeksi otomatis Bearer + X-Organization-Id).",
+            "num": "1",
+            "accent": C["orange"],
+            "title": "Tampilan Web (Frontend)",
+            "tech": "React 18 • TypeScript • Vite",
+            "points": [
+                "Antarmuka interaktif: peta rak 42U, CCTV, & scanner QR.",
+                "Otomatis kirim token login & identitas organisasi.",
+                "Caching data lokal agar halaman responsif & cepat.",
+            ],
         },
         {
-            "title": "Lapisan 2: Backend Modular",
-            "tech": "Laravel 12 (v12.64) · PHP 8.4",
-            "desc": "nwidart/laravel-modules pada Modules/DataCenterOps/, Controller tipis–Service Layer, & kontrak RFC 9110.",
+            "num": "2",
+            "accent": C["navy"],
+            "title": "Peladen & Logika (Backend)",
+            "tech": "Laravel 12 Modular • PHP 8.4",
+            "points": [
+                "Kode terisolasi rapi dalam modul Data Center Ops.",
+                "Pisah pengatur rute (Controller) & aturan bisnis (Service).",
+                "Verifikasi login OAuth2, hak akses RBAC, & validasi input.",
+            ],
         },
         {
-            "title": "Lapisan 3: Data & Keamanan",
-            "tech": "MySQL · OAuth2 · lockForUpdate()",
-            "desc": "12 tabel inti dc_*, isolasi ScopesOrganization, proteksi Anti-SSRF CCTV, & pipa 6 lapis Anti-Replay.",
+            "num": "3",
+            "accent": C["cyan"],
+            "title": "Basis Data & Layanan Luar",
+            "tech": "MySQL 8 • MediaMTX • IoT",
+            "points": [
+                "12 tabel inti terpisah per organisasi (multi-tenant).",
+                "Penguncian transaksi cegah bentrok slot rak & QR.",
+                "Terhubung sensor suhu, kamera CCTV, & 4 modul ERP.",
+            ],
         },
     ]
 
-    ly, lh = 2.50, 1.50
-    lw, lgap = 3.82, 0.27
+    connectors = [
+        ("REST API", "JSON / HTTPS", C["orange"]),
+        ("Transaksi", "Kunci Aman", C["navy"]),
+    ]
+
     for idx, lay in enumerate(layers):
-        lx = MARGIN_X + idx * (lw + lgap)
+        lx = MARGIN_X + idx * (cw + conn_w)
         add_rect(
             slide,
             lx,
             ly,
-            lw,
+            cw,
             lh,
             fill=C["white"],
             line=C["border"],
-            line_pt=0.75,
+            line_pt=0.90,
             rounded=True,
-            radius=0.09,
+            radius=0.08,
         )
+        # Garis aksen atas kartu
+        add_rect(slide, lx + 0.18, ly, cw - 0.36, 0.06, fill=lay["accent"])
+
+        # Nomor + Judul Lapisan
+        add_icon_badge(slide, lx + 0.20, ly + 0.20, 0.34, lay["num"], lay["accent"], font_size=11.0)
         add_textbox(
             slide,
-            lx + 0.22,
-            ly + 0.16,
-            lw - 0.44,
-            0.30,
-            [{"runs": [{"text": lay["title"], "size": 14.5, "bold": True, "color": C["navy"]}]}],
+            lx + 0.62,
+            ly + 0.17,
+            cw - 0.78,
+            0.38,
+            [
+                {
+                    "runs": [
+                        {
+                            "text": lay["title"],
+                            "size": 13.2,
+                            "bold": True,
+                            "color": C["navy"],
+                        }
+                    ]
+                }
+            ],
+            valign=MSO_ANCHOR.MIDDLE,
             margin=(0, 0, 0, 0),
         )
+        # Tag teknologi
+        add_rect(slide, lx + 0.20, ly + 0.64, cw - 0.40, 0.30, fill=C["soft_blue"], rounded=True, radius=0.22)
         add_textbox(
             slide,
-            lx + 0.22,
-            ly + 0.48,
-            lw - 0.44,
-            0.24,
+            lx + 0.26,
+            ly + 0.64,
+            cw - 0.52,
+            0.30,
             [
                 {
                     "runs": [
                         {
                             "text": lay["tech"],
-                            "size": 10.2,
+                            "size": 9.8,
                             "bold": True,
                             "font": FONT_MONO,
-                            "color": C["orange"],
+                            "color": lay["accent"],
+                        }
+                    ],
+                    "align": PP_ALIGN.CENTER,
+                }
+            ],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+
+        # 3 Poin ringkas
+        paragraphs = []
+        for pt_text in lay["points"]:
+            paragraphs.append(
+                {
+                    "runs": [
+                        {"text": "• ", "size": 11.2, "bold": True, "color": lay["accent"]},
+                        {"text": pt_text, "size": 11.0, "color": C["ink_body"]},
+                    ],
+                    "space_after": 6,
+                    "line_spacing": 1.15,
+                }
+            )
+        add_textbox(
+            slide,
+            lx + 0.20,
+            ly + 1.06,
+            cw - 0.40,
+            lh - 1.18,
+            paragraphs,
+            valign=MSO_ANCHOR.TOP,
+            margin=(0, 0, 0, 0),
+        )
+
+        # Konektor antar-lapisan
+        if idx < len(connectors):
+            c_title, c_sub, c_clr = connectors[idx]
+            cx = lx + cw + 0.05
+            cw_in = conn_w - 0.10
+            cy_mid = ly + lh / 2.0
+            add_rect(slide, cx, cy_mid - 0.54, cw_in, 0.32, fill=c_clr, rounded=True, radius=0.30)
+            add_textbox(
+                slide,
+                cx,
+                cy_mid - 0.54,
+                cw_in,
+                0.32,
+                [
+                    {
+                        "runs": [
+                            {
+                                "text": c_title,
+                                "size": 9.0,
+                                "bold": True,
+                                "color": C["white"],
+                            }
+                        ],
+                        "align": PP_ALIGN.CENTER,
+                    }
+                ],
+                valign=MSO_ANCHOR.MIDDLE,
+                margin=(0, 0, 0, 0),
+            )
+            add_textbox(
+                slide,
+                cx,
+                cy_mid - 0.22,
+                cw_in,
+                0.42,
+                [
+                    {
+                        "runs": [
+                            {
+                                "text": "⇄",
+                                "size": 24.0,
+                                "bold": True,
+                                "color": c_clr,
+                            }
+                        ],
+                        "align": PP_ALIGN.CENTER,
+                    }
+                ],
+                valign=MSO_ANCHOR.MIDDLE,
+                margin=(0, 0, 0, 0),
+            )
+            add_textbox(
+                slide,
+                cx,
+                cy_mid + 0.20,
+                cw_in,
+                0.32,
+                [
+                    {
+                        "runs": [
+                            {
+                                "text": c_sub,
+                                "size": 8.6,
+                                "bold": True,
+                                "color": C["ink_muted"],
+                            }
+                        ],
+                        "align": PP_ALIGN.CENTER,
+                    }
+                ],
+                valign=MSO_ANCHOR.MIDDLE,
+                margin=(0, 0, 0, 0),
+            )
+
+    # 3. Strip Bawah: Peta Pengguna Internal & Koneksi Eksternal (y=5.48..6.98, h=1.50)
+    by, bh = 5.48, 1.50
+    bw, bgap = 5.86, 0.28
+    groups = [
+        (
+            MARGIN_X,
+            "PENGGUNA INTERNAL (AKSES BERBASIS PERAN)",
+            C["navy"],
+            [
+                ("Petugas Satpam", "Scan QR Tamu"),
+                ("Teknisi NOC", "Rak, Suhu, CCTV"),
+                ("Manajer", "Persetujuan & Audit"),
+            ],
+        ),
+        (
+            MARGIN_X + bw + bgap,
+            "KONEKSI & SUBSISTEM EKSTERNAL",
+            C["orange"],
+            [
+                ("Pengunjung", "Daftar Mandiri"),
+                ("4 Modul ERP", "CRM, Finance, HR"),
+                ("IoT & CCTV", "Sensor & MediaMTX"),
+            ],
+        ),
+    ]
+    for gx, gtitle, gclr, pills in groups:
+        add_rect(
+            slide,
+            gx,
+            by,
+            bw,
+            bh,
+            fill=C["white"],
+            line=C["border"],
+            line_pt=0.85,
+            rounded=True,
+            radius=0.09,
+        )
+        add_textbox(
+            slide,
+            gx + 0.22,
+            by + 0.14,
+            bw - 0.44,
+            0.26,
+            [
+                {
+                    "runs": [
+                        {
+                            "text": gtitle,
+                            "size": 9.8,
+                            "bold": True,
+                            "color": gclr,
                         }
                     ]
                 }
             ],
             margin=(0, 0, 0, 0),
         )
+        pw = (bw - 0.44 - 0.24) / 3.0
+        for p_idx, (ptitle, psub) in enumerate(pills):
+            px = gx + 0.22 + p_idx * (pw + 0.12)
+            add_rect(
+                slide,
+                px,
+                by + 0.48,
+                pw,
+                0.86,
+                fill=C["soft_blue"],
+                line=C["border"],
+                line_pt=0.65,
+                rounded=True,
+                radius=0.14,
+            )
+            add_textbox(
+                slide,
+                px + 0.08,
+                by + 0.54,
+                pw - 0.16,
+                0.74,
+                [
+                    {
+                        "runs": [
+                            {
+                                "text": ptitle,
+                                "size": 11.2,
+                                "bold": True,
+                                "color": C["navy"],
+                            }
+                        ],
+                        "align": PP_ALIGN.CENTER,
+                        "space_after": 3,
+                    },
+                    {
+                        "runs": [
+                            {
+                                "text": psub,
+                                "size": 9.8,
+                                "color": C["ink_muted"],
+                            }
+                        ],
+                        "align": PP_ALIGN.CENTER,
+                    },
+                ],
+                valign=MSO_ANCHOR.MIDDLE,
+                margin=(0, 0, 0, 0),
+            )
+
+    add_speaker_notes(
+        slide,
+        "Setelah desain antarmuka selesai, kita masuk ke cara kerja arsitektur sistemnya. Saya membangun "
+        "modul Data Center Operations dengan pola arsitektur terpisah atau decoupled, jadi bagian "
+        "tampilan web dan bagian server berdiri sendiri dan saling berkomunikasi lewat RESTful API "
+        "berformat JSON. Alurnya sederhana, dari kiri ke kanan. Di sisi kiri ada Frontend berbasis "
+        "React 18 dan TypeScript yang menangani tampilan interaktif seperti peta rak 42U, layar CCTV, "
+        "dan pemindai QR, sambil otomatis mengirimkan token login di setiap permintaan. Permintaan itu "
+        "masuk ke lapisan tengah, yaitu Backend Laravel 12 modular. Di sini kode modul saya terisolasi "
+        "rapi, memisahkan pengatur rute dan logika bisnis, sekaligus memeriksa login OAuth2, hak akses "
+        "RBAC, dan validasi data. Terakhir di sisi kanan, Backend menyimpan data ke 12 tabel MySQL yang "
+        "terpisah per organisasi dengan penguncian transaksi agar alokasi rak dan scan QR tidak pernah "
+        "bentrok, sekaligus terhubung ke sensor suhu IoT, server CCTV MediaMTX, dan empat modul ERP "
+        "mitra. Di bagian bawah terlihat siapa saja penggunanya: Satpam, Teknisi NOC, dan Manajer di "
+        "sisi internal, serta pengunjung dan sistem eksternal.",
+    )
+
+
+# ==============================================================================
+# SLIDE 07 — P6 (#FFFFFF): Klaster 1 & 2 — Ruang Rak 42U, Jalur Kabel, & IPAM
+# ==============================================================================
+def build_slide_07(prs: Presentation, total_slides: int) -> None:
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(slide, C["white"])
+    add_content_header(
+        slide,
+        "Implementasi Inti • Klaster 1 & 2",
+        "Klaster 1 & 2: Menata Ruang Rak 42U, Jalur Kabel, dan Alamat IP",
+        7,
+        total_slides,
+    )
+
+    # 2 Kartu Atas (y=1.38..3.74, h=2.36)
+    cy, ch, cw, gap = 1.38, 2.36, 5.86, 0.28
+    cards = [
+        {
+            "x": MARGIN_X,
+            "badge": "K1",
+            "accent": C["orange"],
+            "title": "Klaster 1 — Fasilitas Fisik & Rak 42U (ANSI/TIA-942-C)",
+            "points": [
+                "Pemetaan bertingkat Gedung, Ruangan, hingga slot rak U1–U42 melalui RackVisualPicker interaktif.",
+                "Penguncian transaksi basis data (lockForUpdate) mencegah dua penyewa memesan slot yang sama bersamaan.",
+                "Pengaman hapus (Delete Guard 409) menolak penghapusan aset terikat kontrak; lepas rak wajib disetujui manajer.",
+            ],
+        },
+        {
+            "x": MARGIN_X + cw + gap,
+            "badge": "K2",
+            "accent": C["navy"],
+            "title": "Klaster 2 — Perangkat, Port, Kabel & IP (IPAM)",
+            "points": [
+                "Pendaftaran perangkat terhubung referensi aset keuangan serta validasi otomatis format alamat MAC dan IP.",
+                "Pelacakan kabel Cross-Connect tertaut kontrak pelanggan serta pembuatan otomatis seluruh port panel serat optik (OTB).",
+                "Pembuatan daftar alamat IP otomatis dari blok jaringan (CIDR) dengan pengaman tolak hapus jika masih ada IP aktif (409).",
+            ],
+        },
+    ]
+
+    for c in cards:
+        cx = c["x"]
+        add_rect(
+            slide,
+            cx,
+            cy,
+            cw,
+            ch,
+            fill=C["slate50"],
+            line=C["border"],
+            line_pt=0.85,
+            rounded=True,
+            radius=0.08,
+        )
+        add_rect(slide, cx + 0.18, cy, cw - 0.36, 0.055, fill=c["accent"])
+        add_icon_badge(slide, cx + 0.20, cy + 0.18, 0.34, c["badge"], c["accent"], font_size=10.5)
         add_textbox(
             slide,
-            lx + 0.22,
-            ly + 0.76,
-            lw - 0.44,
-            0.66,
-            [
-                {
-                    "runs": [
-                        {
-                            "text": lay["desc"],
-                            "size": 11.6,
-                            "color": C["ink_body"],
-                        }
-                    ],
-                    "line_spacing": 1.18,
-                }
-            ],
+            cx + 0.62,
+            cy + 0.15,
+            cw - 0.80,
+            0.38,
+            [{"runs": [{"text": c["title"], "size": 12.6, "bold": True, "color": C["navy"]}]}],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+        paras = [
+            {
+                "runs": [
+                    {"text": "• ", "size": 10.6, "bold": True, "color": c["accent"]},
+                    {"text": pt, "size": 10.4, "color": C["ink_body"]},
+                ],
+                "space_after": 5,
+                "line_spacing": 1.15,
+            }
+            for pt in c["points"]
+        ]
+        add_textbox(
+            slide,
+            cx + 0.20,
+            cy + 0.60,
+            cw - 0.40,
+            ch - 0.70,
+            paras,
+            valign=MSO_ANCHOR.TOP,
             margin=(0, 0, 0, 0),
         )
 
-    # Diagram DFD Konteks Besar & Tajam di Bawah (y=4.16..6.96, w=12.0)
-    dfd_y, dfd_h = 4.16, 2.80
+    # 2 Screenshot Bawah (y=3.90..6.96, h=3.06)
+    iy, ih = 3.90, 3.06
+    shots = [
+        (MARGIN_X, "PPT-K1-03", "Pemilih Slot Rak 42U Interaktif (RackVisualPicker)"),
+        (MARGIN_X + cw + gap, "PPT-K2-02", "Katalog Cross-Connect Tertaut Kontrak & IPAM"),
+    ]
+    for sx, aid, cap in shots:
+        add_picture_fit(
+            slide,
+            asset_path(aid),
+            sx,
+            iy,
+            cw,
+            ih,
+            pad=0.05,
+            frame_fill=C["white"],
+            border_color=C["img_border"],
+            border_pt=1.0,
+            rounded_frame=True,
+            alt_text=cap,
+        )
+        add_textbox(
+            slide,
+            sx,
+            iy + ih + 0.05,
+            cw,
+            0.22,
+            [{"runs": [{"text": cap, "size": 9.5, "color": C["ink_muted"]}], "align": PP_ALIGN.CENTER}],
+            margin=(0, 0, 0, 0),
+        )
+
+    add_speaker_notes(
+        slide,
+        "Dari alur arsitektur tiga lapis tadi, mari kita lihat langsung implementasinya di lima klaster "
+        "Data Center Operations, dimulai dari fondasi fisiknya pada Klaster 1 dan Klaster 2. Pada "
+        "Klaster 1, saya memetakan hierarki gedung, ruangan, hingga tiap slot rak U1 sampai U42 lewat "
+        "pemilih visual interaktif RackVisualPicker. Saat alokasi disimpan, sistem mengunci baris basis "
+        "data dengan lockForUpdate agar dua penyewa tidak mungkin memesan slot yang sama di waktu "
+        "bersamaan. Selain itu, ada pengaman hapus kode 409 agar rak yang masih terikat kontrak aktif "
+        "tidak bisa dihapus sembarangan, dan pelepasan rak wajib disetujui manajer. Berlanjut ke Klaster "
+        "2, perangkat yang dipasang langsung tercatat lengkap dengan validasi format MAC dan IP, "
+        "pelacakan kabel Cross-Connect, pembuatan otomatis seluruh port panel OTB, hingga pengelolaan "
+        "blok alamat IP atau IPAM yang juga menolak penghapusan subnet bila masih ada IP terpakai. "
+        "Setelah ruang rak, perangkat, kabel, dan alamat IP tertata rapi, tantangan berikutnya adalah "
+        "memantau kondisi suhu dan keamanan ruang peladen selama 24 jam pada Klaster 3.",
+    )
+
+
+# ==============================================================================
+# SLIDE 08 — P7 (#F8FAFC): Klaster 3 — Suhu Dua Arah ASHRAE & Siaran CCTV Aman
+# ==============================================================================
+def build_slide_08(prs: Presentation, total_slides: int) -> None:
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(slide, C["slate50"])
+    add_content_header(
+        slide,
+        "Pemantauan NOC Waktu Nyata • Klaster 3",
+        "Klaster 3: Deteksi Suhu Dua Arah ASHRAE & Siaran CCTV Aman",
+        8,
+        total_slides,
+    )
+
+    cy, ch, cw, gap = 1.38, 2.48, 5.86, 0.28
+
+    # --- KARTU KIRI: Dasbor NOC & Suhu Dua Arah ASHRAE ---
+    lx = MARGIN_X
+    add_rect(slide, lx, cy, cw, ch, fill=C["white"], line=C["border"], line_pt=0.85, rounded=True, radius=0.08)
+    add_rect(slide, lx + 0.18, cy, cw - 0.36, 0.055, fill=C["cyan"])
+    add_textbox(
+        slide,
+        lx + 0.22,
+        cy + 0.14,
+        cw - 0.44,
+        0.30,
+        [{"runs": [{"text": "Dasbor NOC & Suhu Dua Arah (ASHRAE TC 9.9)", "size": 13.0, "bold": True, "color": C["navy"]}]}],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+
+    # 3 Lencana Status Semantik
+    badges = [
+        ("● Normal  (18–27 °C)", C["ok_bg"], C["ok_ink"], 1.82),
+        ("● Warning  (Mendekati Batas)", C["warn_bg"], C["warn_ink"], 2.02),
+        ("● Critical  (Bahaya)", C["crit_bg"], C["crit_ink"], 1.46),
+    ]
+    bx = lx + 0.22
+    for btxt, bbg, bfg, bw in badges:
+        add_rect(slide, bx, cy + 0.48, bw, 0.28, fill=bbg, rounded=True, radius=0.35)
+        add_textbox(
+            slide,
+            bx + 0.04,
+            cy + 0.48,
+            bw - 0.08,
+            0.28,
+            [{"runs": [{"text": btxt, "size": 8.8, "bold": True, "color": bfg}], "align": PP_ALIGN.CENTER}],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+        bx += bw + 0.06
+
+    k3_left_pts = [
+        "Memantau rentang ideal 18–27 °C & kelembapan 40–60%, lengkap dengan daftar teknisi piket dari modul HR.",
+        "Mendeteksi bahaya dua arah: terlalu panas sekaligus terlalu dingin/kering (contoh RACK-00004 di 14 °C / 25% berstatus Critical).",
+        "Menyaring peringatan ganda (deduplikasi) agar operator tidak dibanjiri notifikasi berulang.",
+    ]
+    add_textbox(
+        slide,
+        lx + 0.22,
+        cy + 0.84,
+        cw - 0.44,
+        ch - 0.92,
+        [
+            {
+                "runs": [
+                    {"text": "• ", "size": 10.4, "bold": True, "color": C["cyan"]},
+                    {"text": pt, "size": 10.1, "color": C["ink_body"]},
+                ],
+                "space_after": 4,
+                "line_spacing": 1.14,
+            }
+            for pt in k3_left_pts
+        ],
+        valign=MSO_ANCHOR.TOP,
+        margin=(0, 0, 0, 0),
+    )
+
+    # --- KARTU KANAN: Pemantauan CCTV HLS & Pengamanan Tautan ---
+    rx = MARGIN_X + cw + gap
+    add_rect(slide, rx, cy, cw, ch, fill=C["white"], line=C["border"], line_pt=0.85, rounded=True, radius=0.08)
+    add_rect(slide, rx + 0.18, cy, cw - 0.36, 0.055, fill=C["orange"])
+    add_textbox(
+        slide,
+        rx + 0.22,
+        cy + 0.14,
+        cw - 0.44,
+        0.30,
+        [{"runs": [{"text": "Pemantauan CCTV Langsung (HLS) & Pengamanan Tautan", "size": 13.0, "bold": True, "color": C["navy"]}]}],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+    add_rect(slide, rx + 0.22, cy + 0.48, cw - 0.44, 0.28, fill=C["soft_blue"], rounded=True, radius=0.35)
+    add_textbox(
+        slide,
+        rx + 0.28,
+        cy + 0.48,
+        cw - 0.56,
+        0.28,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "MediaMTX → HLS  •  Lazy-Load Maks. 4 Kamera  •  Anti-SSRF & Enkripsi AES-256",
+                        "size": 8.9,
+                        "bold": True,
+                        "font": FONT_MONO,
+                        "color": C["navy"],
+                    }
+                ],
+                "align": PP_ALIGN.CENTER,
+            }
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+
+    k3_right_pts = [
+        "Aliran video kamera dipisah lewat server media (MediaMTX) ke format web (HLS) agar beban peladen utama tetap ringan.",
+        "Pemutar HlsPlayer dimuat hanya saat dibuka (lazy-load) dengan batas maksimal 4 kamera bersamaan.",
+        "Proteksi Anti-SSRF memblokir tautan ilegal, sementara alamat asli kamera dienkripsi (AES-256) dan disamarkan di layar.",
+    ]
+    add_textbox(
+        slide,
+        rx + 0.22,
+        cy + 0.84,
+        cw - 0.44,
+        ch - 0.92,
+        [
+            {
+                "runs": [
+                    {"text": "• ", "size": 10.4, "bold": True, "color": C["orange"]},
+                    {"text": pt, "size": 10.1, "color": C["ink_body"]},
+                ],
+                "space_after": 4,
+                "line_spacing": 1.14,
+            }
+            for pt in k3_right_pts
+        ],
+        valign=MSO_ANCHOR.TOP,
+        margin=(0, 0, 0, 0),
+    )
+
+    # 2 Screenshot Bawah (y=4.02..6.96, h=2.94)
+    iy, ih = 4.02, 2.94
+    shots = [
+        (lx, "PPT-K3-01", "Dasbor Telemetri Seluruh Rak (Dual-Bounds ASHRAE TC 9.9)"),
+        (rx, "PPT-K3-03", "Pemutar CCTV HLS dengan URL Tersamar & Proteksi Anti-SSRF"),
+    ]
+    for sx, aid, cap in shots:
+        add_picture_fit(
+            slide,
+            asset_path(aid),
+            sx,
+            iy,
+            cw,
+            ih,
+            pad=0.05,
+            frame_fill=C["white"],
+            border_color=C["img_border"],
+            border_pt=1.0,
+            rounded_frame=True,
+            alt_text=cap,
+        )
+        add_textbox(
+            slide,
+            sx,
+            iy + ih + 0.05,
+            cw,
+            0.22,
+            [{"runs": [{"text": cap, "size": 9.5, "color": C["ink_muted"]}], "align": PP_ALIGN.CENTER}],
+            margin=(0, 0, 0, 0),
+        )
+
+    add_speaker_notes(
+        slide,
+        "Setelah perangkat dan jaringan terpasang rapi di Klaster 1 dan 2, ruang peladen harus dipantau "
+        "tanpa henti oleh operator NOC pada Klaster 3. Di sisi kiri, dasbor telemetri memantau suhu dan "
+        "kelembapan mengacu standar ASHRAE TC 9.9 secara dua arah—bukan hanya saat terlalu panas, tetapi "
+        "juga saat terlalu dingin atau terlalu kering agar terhindar dari kondensasi dan listrik statis. "
+        "Seperti terlihat pada layar kiri bawah, RACK-00004 yang berada di 14 derajat Celsius dan "
+        "kelembapan 25 persen langsung ditandai Critical, disertai penyaring notifikasi agar alarm yang "
+        "sama tidak membanjiri operator, sekaligus menampilkan daftar teknisi piket dari modul HR. Di "
+        "sisi kanan, pemantauan CCTV tidak membebani server utama karena video diproses terpisah oleh "
+        "MediaMTX ke format HLS yang baru dimuat ketika operator membuka pemutarnya. Untuk keamanan, "
+        "sistem menerapkan Anti-SSRF guna memblokir tautan mencurigakan serta mengenkripsi dan menyamarkan "
+        "URL kamera di layar. Ketika ruang peladen sudah terpantau stabil dan pesanan pelanggan mulai "
+        "berjalan, teknisi membutuhkan alur tiket layanan, perintah kerja, tagihan, dan surat resmi yang "
+        "tertib pada Klaster 4.",
+    )
+
+
+# ==============================================================================
+# SLIDE 09 — P8 (#FFFFFF): Klaster 4 — Tiket SLA, Work Order, Tagihan, & Surat DC
+# ==============================================================================
+def build_slide_09(prs: Presentation, total_slides: int) -> None:
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(slide, C["white"])
+    add_content_header(
+        slide,
+        "Operasional & Administrasi • Klaster 4",
+        "Klaster 4: Menyatukan Tiket Layanan, Perintah Kerja, Tagihan, & Surat DC",
+        9,
+        total_slides,
+    )
+
+    # 3 Kartu Bernomor Sejajar Atas (y=1.38..3.76, h=2.38)
+    cy, ch, cw, gap = 1.38, 2.38, 3.82, 0.27
+    cards = [
+        (
+            "1",
+            C["orange"],
+            "Tiket SLA & Perintah Kerja",
+            "Tiket gangguan otomatis menghitung tenggat SLA dan mengirim pengingat tiap 15 menit via Email/WhatsApp. Pesanan dari CRM langsung menjadi daftar periksa instalasi yang memperbarui progres kontrak.",
+        ),
+        (
+            "2",
+            C["navy"],
+            "Rekap Pemakaian & Tagihan",
+            "Menghitung pemakaian rak, porsi daya listrik proporsional, dan jam bantuan teknisi (Remote Hands) tanpa data ganda, lalu meneruskannya sebagai draf tagihan ke modul Finance (anti-tagih ganda 409).",
+        ),
+        (
+            "3",
+            C["cyan"],
+            "Surat Operasional DC Digital",
+            "Menerbitkan Berita Acara Instalasi (BAI) dan Uji Terima (BAUT) dengan tanda tangan digital ganda serta kode QR yang dapat diverifikasi publik tanpa perlu login.",
+        ),
+    ]
+    for idx, (num, accent, title, body) in enumerate(cards):
+        cx = MARGIN_X + idx * (cw + gap)
+        add_rect(
+            slide,
+            cx,
+            cy,
+            cw,
+            ch,
+            fill=C["slate50"],
+            line=C["border"],
+            line_pt=0.85,
+            rounded=True,
+            radius=0.08,
+        )
+        add_rect(slide, cx + 0.16, cy, cw - 0.32, 0.055, fill=accent)
+        add_icon_badge(slide, cx + 0.20, cy + 0.18, 0.34, num, accent, font_size=11.0)
+        add_textbox(
+            slide,
+            cx + 0.62,
+            cy + 0.15,
+            cw - 0.78,
+            0.38,
+            [{"runs": [{"text": title, "size": 12.6, "bold": True, "color": C["navy"]}]}],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+        add_textbox(
+            slide,
+            cx + 0.20,
+            cy + 0.62,
+            cw - 0.40,
+            ch - 0.72,
+            [{"runs": [{"text": body, "size": 10.4, "color": C["ink_body"]}], "line_spacing": 1.18}],
+            valign=MSO_ANCHOR.TOP,
+            margin=(0, 0, 0, 0),
+        )
+
+    # 2 Screenshot Bawah (y=3.92..6.96, h=3.04)
+    iy, ih, sw, sgap = 3.92, 3.04, 5.86, 0.28
+    shots = [
+        (MARGIN_X, "PPT-K4-01", "Antrean Perintah Kerja Terhubung Kontrak CRM"),
+        (MARGIN_X + sw + sgap, "PPT-K4-02", "Rekap Usage Record & Status Kirim Tagihan ke Finance"),
+    ]
+    for sx, aid, cap in shots:
+        add_picture_fit(
+            slide,
+            asset_path(aid),
+            sx,
+            iy,
+            sw,
+            ih,
+            pad=0.05,
+            frame_fill=C["white"],
+            border_color=C["img_border"],
+            border_pt=1.0,
+            rounded_frame=True,
+            alt_text=cap,
+        )
+        add_textbox(
+            slide,
+            sx,
+            iy + ih + 0.05,
+            sw,
+            0.22,
+            [{"runs": [{"text": cap, "size": 9.5, "color": C["ink_muted"]}], "align": PP_ALIGN.CENTER}],
+            margin=(0, 0, 0, 0),
+        )
+
+    add_speaker_notes(
+        slide,
+        "Melanjutkan dari pemantauan ruang peladen di Klaster 3, Klaster 4 menertibkan seluruh "
+        "pekerjaan harian teknisi yang menyentuh langsung kontrak, tagihan, dan administrasi pelanggan. "
+        "Alurnya terhubung dalam tiga bagian. Pertama, setiap gangguan masuk sebagai tiket dengan "
+        "perhitungan tenggat SLA otomatis yang diingatkan setiap 15 menit, sementara pesanan pelanggan "
+        "dari modul CRM langsung berubah menjadi daftar periksa Work Order yang otomatis menyinkronkan "
+        "tanggal progres kontrak. Kedua, pemakaian rak, pembagian daya listrik proporsional, serta jam "
+        "kerja bantuan teknisi atau Remote Hands direkap dalam Usage Record lalu dikirim sebagai draf "
+        "faktur ke modul Finance—lengkap dengan pengaman 409 agar tidak pernah tertagih dua kali. "
+        "Ketiga, Berita Acara Instalasi dan Uji Terima kini diterbitkan secara digital lewat Surat DC "
+        "bertanda tangan ganda yang keasliannya bisa dipindai lewat kode QR publik tanpa perlu login. "
+        "Setelah operasional harian dan penagihan tertib, celah paling sensitif berikutnya adalah "
+        "memastikan keamanan akses fisik setiap tamu yang masuk ke ruang peladen pada Klaster 5.",
+    )
+
+
+# ==============================================================================
+# SLIDE 10 — P9 (#F8FAFC): Klaster 5 — Visitor Pass QR Sekali Pakai & 6 Lapis
+# ==============================================================================
+def build_slide_10(prs: Presentation, total_slides: int) -> None:
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(slide, C["slate50"])
+    add_content_header(
+        slide,
+        "Keamanan Akses Fisik • Klaster 5 (ISO/IEC 27001:2022)",
+        "Klaster 5: Izin Kunjungan QR Sekali Pakai & Verifikasi 6 Lapis Pos Jaga",
+        10,
+        total_slides,
+    )
+
+    # 2 Kartu Kontras Atas (y=1.38..3.94, h=2.56)
+    cy, ch, cw, gap = 1.38, 2.56, 5.86, 0.28
+
+    # Kiri: Kartu Navy Gelap (Pendaftaran Mandiri & E-Badge Fail-Closed)
+    lx = MARGIN_X
+    add_rect(slide, lx, cy, cw, ch, fill=C["navy"], rounded=True, radius=0.08)
+    add_icon_badge(slide, lx + 0.22, cy + 0.18, 0.34, "QR", C["orange"], font_size=9.5)
+    add_textbox(
+        slide,
+        lx + 0.64,
+        cy + 0.15,
+        cw - 0.84,
+        0.38,
+        [{"runs": [{"text": "Pendaftaran Mandiri & E-Badge Fail-Closed", "size": 13.0, "bold": True, "color": C["orange"]}]}],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+    k5_left_pts = [
+        "Tamu mendaftar lewat tautan undangan unik dengan persetujuan aturan K3 dan kerahasiaan (NDA) yang tercatat waktunya.",
+        "Halaman publik hanya menampilkan 8 data dasar (tanpa nomor KTP atau catatan internal).",
+        "Begitu tamu check-in di pos jaga, kode QR pada kartu digital langsung hilang (fail-closed) sehingga tidak bisa dipakai ulang.",
+    ]
+    add_textbox(
+        slide,
+        lx + 0.22,
+        cy + 0.62,
+        cw - 0.44,
+        ch - 0.72,
+        [
+            {
+                "runs": [
+                    {"text": "• ", "size": 10.6, "bold": True, "color": C["orange"]},
+                    {"text": pt, "size": 10.3, "color": C["ink_light_soft"]},
+                ],
+                "space_after": 5,
+                "line_spacing": 1.15,
+            }
+            for pt in k5_left_pts
+        ],
+        valign=MSO_ANCHOR.TOP,
+        margin=(0, 0, 0, 0),
+    )
+
+    # Kanan: Kartu Putih (Stasiun Pos Jaga & Pipa 6 Lapis Anti-Replay)
+    rx = MARGIN_X + cw + gap
+    add_rect(slide, rx, cy, cw, ch, fill=C["white"], line=C["border"], line_pt=0.85, rounded=True, radius=0.08)
+    add_rect(slide, rx + 0.18, cy, cw - 0.36, 0.055, fill=C["navy"])
+    add_icon_badge(slide, rx + 0.22, cy + 0.18, 0.34, "6×", C["navy"], font_size=10.5)
+    add_textbox(
+        slide,
+        rx + 0.64,
+        cy + 0.15,
+        cw - 0.84,
+        0.38,
+        [{"runs": [{"text": "Stasiun Pos Jaga & Pipa 6 Lapis Anti-Replay", "size": 13.0, "bold": True, "color": C["navy"]}]}],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+    k5_right_pts = [
+        "Pemindaian dikunci transaksi (lockForUpdate) untuk memeriksa 6 lapis: keaslian token, kesesuaian gedung, kontrak aktif, jadwal WIB, status belum terpakai, dan izin siap masuk.",
+        "Tangkapan layar QR yang dipindai ulang langsung ditolak (409 Conflict) sementara jejak percobaannya dicatat permanen untuk audit.",
+        "Menampilkan jumlah tamu aktif di dalam gedung (Live Headcount) dan mendeteksi kunjungan lewat waktu (overstay).",
+    ]
+    add_textbox(
+        slide,
+        rx + 0.22,
+        cy + 0.62,
+        cw - 0.44,
+        ch - 0.72,
+        [
+            {
+                "runs": [
+                    {"text": "• ", "size": 10.6, "bold": True, "color": C["navy"]},
+                    {"text": pt, "size": 10.1, "color": C["ink_body"]},
+                ],
+                "space_after": 4,
+                "line_spacing": 1.14,
+            }
+            for pt in k5_right_pts
+        ],
+        valign=MSO_ANCHOR.TOP,
+        margin=(0, 0, 0, 0),
+    )
+
+    # 2 Bukti Komposit Bawah (lebar proporsional: 6.72 in untuk 2.70 + 5.00 in untuk 1.61)
+    iy, ih = 4.10, 2.86
+    w_ebadge, w_scan = 6.72, 5.00
     add_picture_fit(
         slide,
-        asset_path("PPT-SYS-01"),
+        asset_path("PPT-K5-02"),
         MARGIN_X,
-        dfd_y,
-        CONTENT_W,
-        dfd_h,
-        pad=0.08,
+        iy,
+        w_ebadge,
+        ih,
+        pad=0.05,
         frame_fill=C["white"],
         border_color=C["img_border"],
         border_pt=1.0,
         rounded_frame=True,
-        alt_text="Diagram Alir Data Konteks (DFD Level 0) Modul Data Center Operations",
+        alt_text="Perubahan E-Badge VP-202611-0004 Menjadi Fail-Closed Setelah Check-In",
     )
     add_textbox(
         slide,
         MARGIN_X,
-        dfd_y + dfd_h + 0.05,
-        CONTENT_W,
+        iy + ih + 0.05,
+        w_ebadge,
         0.22,
         [
             {
                 "runs": [
                     {
-                        "text": "Gambar 3.2 — Diagram Alir Data Konteks (DFD Level 0): Interaksi 3 Aktor Internal & 3 Subsistem Eksternal",
-                        "size": 9.5,
+                        "text": "Perubahan E-Badge VP-202611-0004 Menjadi Fail-Closed Setelah Check-In",
+                        "size": 9.3,
+                        "color": C["ink_muted"],
+                    }
+                ],
+                "align": PP_ALIGN.CENTER,
+            }
+        ],
+        margin=(0, 0, 0, 0),
+    )
+
+    sx2 = MARGIN_X + w_ebadge + gap
+    add_picture_fit(
+        slide,
+        asset_path("PPT-K5-03"),
+        sx2,
+        iy,
+        w_scan,
+        ih,
+        pad=0.05,
+        frame_fill=C["white"],
+        border_color=C["img_border"],
+        border_pt=1.0,
+        rounded_frame=True,
+        alt_text="Pengujian Pos Jaga hingga Penolakan Replay 409 & Live Headcount",
+    )
+    add_textbox(
+        slide,
+        sx2,
+        iy + ih + 0.05,
+        w_scan,
+        0.22,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "Pengujian Pos Jaga hingga Penolakan Replay 409 & Live Headcount",
+                        "size": 9.3,
                         "color": C["ink_muted"],
                     }
                 ],
@@ -1425,16 +2749,235 @@ def build_slide_05(prs: Presentation, total_slides: int) -> None:
 
     add_speaker_notes(
         slide,
-        "Sistem dibangun secara decoupled pada dua repositori terpisah: frontend SPA React 18 "
-        "TypeScript 5.6 dan backend Laravel 12 modular di atas PHP 8.4 dengan 12 tabel inti MySQL. "
-        "Seperti terlihat pada DFD Konteks di bawah, seluruh komunikasi antaraktor internal—Satpam, "
-        "Teknisi NOC, dan Manajer—maupun entitas eksternal seperti pengunjung, CRM, Finance, sensor IoT, "
-        "dan MediaMTX berjalan melalui kontrak API terautentikasi dan terkunci secara transaksional.",
+        "Setelah alur operasional dan tagihan tertib di Klaster 4, Klaster 5 mengamankan perimeter fisik "
+        "ruang peladen sesuai standar ISO/IEC 27001. Contoh nyatanya terlihat pada tiket VP-202611-0004 "
+        "di bawah. Tamu mendaftar mandiri lewat tautan undangan dan menyetujui aturan K3 serta NDA, "
+        "sementara halaman publik hanya membuka delapan data dasar agar data sensitif tetap terlindungi. "
+        "Ketika tamu tiba di pos jaga, pemindaian dikunci secara transaksional untuk memeriksa enam "
+        "lapis berurutan—mulai dari keaslian token, lokasi gedung, status kontrak, jendela waktu WIB, "
+        "hingga memastikan kode belum pernah dipakai. Begitu check-in berhasil, Live Headcount bertambah "
+        "dan kode QR pada kartu digital tamu langsung menghilang atau fail-closed. Jika ada yang mencoba "
+        "memindai ulang tangkapan layar QR tersebut, sistem langsung menolaknya dengan kode 409 Conflict "
+        "tanpa menggandakan jumlah tamu, sambil menyimpan log percobaannya secara permanen untuk audit. "
+        "Dari Klaster 1 hingga Klaster 5 tadi, terlihat jelas bahwa login, kontrak, tagihan, hingga "
+        "jadwal piket saling terhubung dengan modul tim lain, yang akan kita lihat integrasinya pada "
+        "slide berikutnya.",
     )
 
 
 # ==============================================================================
-# REGISTRY SLIDE MODULAR (Gelombang 1: 01-05; Gelombang 2: 06-13 menyusul)
+# SLIDE 11 — P6 Grid 2x2 (#FFFFFF): Integrasi Kontrak API Lintas 4 Modul Mitra
+# ==============================================================================
+def build_slide_11(prs: Presentation, total_slides: int) -> None:
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    set_slide_bg(slide, C["white"])
+    add_content_header(
+        slide,
+        "Integrasi Lintas Tim ERP",
+        "Integrasi Kontrak API dengan Empat Modul Mitra ERP",
+        11,
+        total_slides,
+    )
+
+    # Strip Batas Peran (hangat & jelas)
+    add_rect(
+        slide,
+        MARGIN_X,
+        1.30,
+        CONTENT_W,
+        0.36,
+        fill=C["warm_tint"],
+        line=C["orange"],
+        line_pt=0.75,
+        rounded=True,
+        radius=0.25,
+    )
+    add_textbox(
+        slide,
+        MARGIN_X + 0.16,
+        1.30,
+        CONTENT_W - 0.32,
+        0.36,
+        [
+            {
+                "runs": [
+                    {"text": "Batas Peran: ", "size": 9.8, "bold": True, "color": C["warm_ink"]},
+                    {
+                        "text": "Fokus penulis pada penyelarasan kontrak API dari sisi DC Ops — logika internal keempat modul mitra dikembangkan tim kolaborator.",
+                        "size": 9.8,
+                        "color": C["ink_body"],
+                    },
+                ],
+                "align": PP_ALIGN.CENTER,
+            }
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+
+    # Grid 2x2 Kartu (y=1.78..6.90, h=2.48 each, gap_y=0.16, w=5.86, gap_x=0.28)
+    cw, ch, gap_x, gap_y = 5.86, 2.48, 0.28, 0.16
+    y_rows = [1.78, 1.78 + ch + gap_y]
+    x_cols = [MARGIN_X, MARGIN_X + cw + gap_x]
+
+    modules = [
+        {
+            "num": "1",
+            "accent": C["navy"],
+            "name": "CorePlatform",
+            "tag": "Tim 1 • Pondasi Keamanan",
+            "desc": "Menyediakan login OAuth2, pemisahan data organisasi, hak akses RBAC, penomoran otomatis, persetujuan alur kerja, dan notifikasi.",
+            "asset": "PPT-INT-01",
+            "cap": "Staging CorePlatform — Organisasi MSDC-SBY",
+        },
+        {
+            "num": "2",
+            "accent": C["orange"],
+            "name": "CRM & Sales",
+            "tag": "Tim 2 • Integrasi Dua Arah",
+            "desc": "Memasok data pelanggan, kontrak aktif, pesanan instalasi (Sales Order), dan penjamin tamu; menerima balik tanggal selesai instalasi.",
+            "asset": "PPT-INT-02",
+            "cap": "Staging CRM & Sales — Daftar Pelanggan & Kontrak",
+        },
+        {
+            "num": "3",
+            "accent": C["cyan"],
+            "name": "Finance & Accounting",
+            "tag": "Tim 4 • Penagihan & Aset",
+            "desc": "Menerima kiriman rekap Remote Hands menjadi draf faktur piutang serta menautkan data perangkat ke daftar aset tetap.",
+            "asset": "PPT-INT-03",
+            "cap": "Staging Finance — Faktur Piutang Customer",
+        },
+        {
+            "num": "4",
+            "accent": C["ink_muted"],
+            "name": "HR & Service Support",
+            "tag": "Tim 6 • Integrasi Dua Arah",
+            "desc": "Memasok jadwal piket teknisi harian ke dasbor NOC serta menerima penerusan alarm kritis ruang peladen.",
+            "asset": "PPT-INT-04",
+            "cap": "Staging HR — Jadwal Piket Shift Roster",
+        },
+    ]
+
+    for idx, m in enumerate(modules):
+        gx = x_cols[idx % 2]
+        gy = y_rows[idx // 2]
+        add_rect(
+            slide,
+            gx,
+            gy,
+            cw,
+            ch,
+            fill=C["slate50"],
+            line=C["border"],
+            line_pt=0.85,
+            rounded=True,
+            radius=0.08,
+        )
+        # Header kartu
+        add_icon_badge(slide, gx + 0.16, gy + 0.14, 0.30, m["num"], m["accent"], font_size=10.0)
+        add_textbox(
+            slide,
+            gx + 0.54,
+            gy + 0.12,
+            2.45,
+            0.34,
+            [{"runs": [{"text": m["name"], "size": 12.2, "bold": True, "color": C["navy"]}]}],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+        add_rect(slide, gx + cw - 2.38, gy + 0.16, 2.22, 0.26, fill=C["soft_blue"], rounded=True, radius=0.35)
+        add_textbox(
+            slide,
+            gx + cw - 2.38,
+            gy + 0.16,
+            2.22,
+            0.26,
+            [{"runs": [{"text": m["tag"], "size": 8.6, "bold": True, "color": m["accent"]}], "align": PP_ALIGN.CENTER}],
+            valign=MSO_ANCHOR.MIDDLE,
+            margin=(0, 0, 0, 0),
+        )
+
+        # Kiri: Deskripsi singkat (w=2.16)
+        add_textbox(
+            slide,
+            gx + 0.16,
+            gy + 0.56,
+            2.16,
+            1.78,
+            [{"runs": [{"text": m["desc"], "size": 10.0, "color": C["ink_body"]}], "line_spacing": 1.18}],
+            valign=MSO_ANCHOR.TOP,
+            margin=(0, 0, 0, 0),
+        )
+
+        # Kanan: Tangkapan Layar Staging (w=3.30, h=1.66) + caption
+        img_x, img_y, img_w, img_h = gx + 2.42, gy + 0.54, 3.28, 1.66
+        add_picture_fit(
+            slide,
+            asset_path(m["asset"]),
+            img_x,
+            img_y,
+            img_w,
+            img_h,
+            pad=0.03,
+            frame_fill=C["white"],
+            border_color=C["img_border"],
+            border_pt=0.85,
+            rounded_frame=True,
+            alt_text=m["cap"],
+        )
+        add_textbox(
+            slide,
+            img_x,
+            img_y + img_h + 0.03,
+            img_w,
+            0.20,
+            [{"runs": [{"text": m["cap"], "size": 8.4, "color": C["ink_muted"]}], "align": PP_ALIGN.CENTER}],
+            margin=(0, 0, 0, 0),
+        )
+
+    # Footer tipis catatan makro
+    add_textbox(
+        slide,
+        MARGIN_X,
+        7.02,
+        CONTENT_W,
+        0.24,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "Ekosistem makro juga mencakup Procurement & Inventory (Tim 5) dan Integration & Analytics (Tim 7) di luar cakupan implementasi penulis.",
+                        "size": 9.2,
+                        "italic": True,
+                        "color": C["ink_muted"],
+                    }
+                ],
+                "align": PP_ALIGN.CENTER,
+            }
+        ],
+        margin=(0, 0, 0, 0),
+    )
+
+    add_speaker_notes(
+        slide,
+        "Seperti yang terlihat pada lima klaster sebelumnya, modul Data Center Operations tidak berdiri "
+        "sendiri melainkan terintegrasi langsung melalui kontrak API dengan empat modul mitra yang "
+        "dikerjakan tim lain. Pertama, dengan CorePlatform sebagai pondasi login OAuth2, isolasi "
+        "organisasi, hak akses RBAC, penomoran, dan persetujuan manajer. Kedua, dua arah dengan CRM dan "
+        "Sales untuk mengambil data kontrak dan Sales Order sekaligus mengirim balik tanggal selesai "
+        "instalasi. Ketiga, dengan Finance dan Accounting untuk meneruskan draf tagihan Remote Hands dan "
+        "menautkan perangkat ke daftar aset tetap. Keempat, dua arah dengan HR dan Service Support untuk "
+        "menarik jadwal piket teknisi dan meneruskan alarm kritis. Saya menegaskan bahwa kode internal "
+        "keempat modul ini dikembangkan tim kolaborator, sementara fokus saya ada pada penyelarasan "
+        "kontrak API dan keseragaman tampilan 2-Tier Sidebar yang bisa Bapak dan Ibu lihat konsisten di "
+        "keempat layar staging ini. Setelah seluruh fitur dan integrasi selesai dibangun, langkah "
+        "berikutnya adalah membuktikan keandalannya lewat pengujian otomatis dan UAT pada slide selanjutnya.",
+    )
+
+
+# ==============================================================================
+# REGISTRY SLIDE MODULAR (Gelombang 1: 01-06; Gelombang 2A: 07-11; 2B: 12-14)
 # ==============================================================================
 SLIDE_BUILDERS = [
     build_slide_01,
@@ -1442,6 +2985,12 @@ SLIDE_BUILDERS = [
     build_slide_03,
     build_slide_04,
     build_slide_05,
+    build_slide_06,
+    build_slide_07,
+    build_slide_08,
+    build_slide_09,
+    build_slide_10,
+    build_slide_11,
 ]
 
 
