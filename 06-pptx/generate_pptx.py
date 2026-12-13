@@ -744,93 +744,184 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
 
 
 # ==============================================================================
-# SLIDE 03 — Grid 2x2: 4 Persoalan Operasional Ruang Peladen (bg: #F8FAFC)
+# SLIDE 03 — Grid 3-Atas + 2-Bawah Terpusat: 5 Persoalan Eksisting -> Solusi
 # ==============================================================================
 def build_slide_03(prs: Presentation, total_slides: int) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, C["slate50"])
-    add_content_header(
+
+    # Header minimalis konsisten (judul aksi 21.5 pt agar tegas 1 baris + subjudul 1 baris)
+    add_rect(slide, MARGIN_X, 0.52, 0.30, 0.045, fill=C["orange"])
+    add_textbox(
         slide,
-        "Latar Belakang Masalah",
-        "4 Persoalan Operasional Ruang Peladen",
-        3,
-        total_slides,
+        1.08,
+        0.43,
+        9.60,
+        0.24,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "LATAR BELAKANG & AKAR MASALAH",
+                        "size": 10.5,
+                        "bold": True,
+                        "color": C["ink_dark"],
+                    }
+                ]
+            }
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+    add_textbox(
+        slide,
+        11.20,
+        0.43,
+        1.467,
+        0.24,
+        [
+            {
+                "runs": [
+                    {
+                        "text": f"03 / {total_slides:02d}",
+                        "size": 10.0,
+                        "bold": True,
+                        "font": FONT_KPI,
+                        "color": C["ink_muted"],
+                    }
+                ],
+                "align": PP_ALIGN.RIGHT,
+            }
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+    add_textbox(
+        slide,
+        MARGIN_X,
+        0.72,
+        CONTENT_W,
+        0.44,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "5 Persoalan Operasional Eksisting yang Mendorong Pembangunan MSDC ERP dari Awal",
+                        "size": 21.0,
+                        "bold": True,
+                        "color": C["navy"],
+                    }
+                ]
+            }
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
+    )
+    add_textbox(
+        slide,
+        MARGIN_X,
+        1.18,
+        CONTENT_W,
+        0.28,
+        [
+            {
+                "runs": [
+                    {
+                        "text": "Menggantikan pencatatan manual terpisah menuju sistem terintegrasi yang efisien, akurat, dan siap audit.",
+                        "size": 12.0,
+                        "color": C["ink_muted"],
+                    }
+                ]
+            }
+        ],
+        valign=MSO_ANCHOR.MIDDLE,
+        margin=(0, 0, 0, 0),
     )
 
-    problems = [
+    # Baris Atas (3 kartu sama lebar) + Baris Bawah (2 kartu terpusat simetris)
+    top_w, top_gap, card_h = 3.82, 0.27, 2.58
+    top_y = 1.66
+    bot_w, bot_gap = 4.95, 0.36
+    bot_start_x = MARGIN_X + (CONTENT_W - (2 * bot_w + bot_gap)) / 2.0
+    bot_y = 4.48
+
+    cards = [
         {
-            "x": 0.667,
-            "y": 1.98,
+            "x": MARGIN_X,
+            "y": top_y,
+            "w": top_w,
             "num": "01",
-            "title": "1. Konflik Kapasitas Rak 42U & Hapus Aset",
-            "body": (
-                "Pemesanan ruang kolokasi pada lembar kerja lepas rawan double-booking slot U1–U42 "
-                "serta penghapusan fasilitas terikat kontrak aktif tanpa delete guard."
-            ),
-            "tag": "Acuan: ANSI/TIA-942-C",
+            "title": "Konflik Kapasitas Rak 42U",
+            "problem": "Lembar kerja lepas rawan double-booking slot U1–U42 & hapus aset terikat kontrak.",
+            "solution": "Peta elevasi 42U, kunci atomik lockForUpdate(), & Delete Guard HTTP 409.",
         },
         {
-            "x": 6.792,
-            "y": 1.98,
+            "x": MARGIN_X + (top_w + top_gap),
+            "y": top_y,
+            "w": top_w,
             "num": "02",
-            "title": "2. Fragmentasi Kabel & Subnet IPAM",
-            "body": (
-                "Catatan perangkat, port, Cross-Connect, OTB, dan blok IP tersebar di berkas berbeda "
-                "sehingga memicu ghost cables dan risiko hapus subnet aktif."
-            ),
-            "tag": "Acuan: ANSI/TIA-942-C",
+            "title": "Fragmentasi Kabel & IPAM",
+            "problem": "Catatan perangkat, Cross-Connect, OTB, & IP terpisah memicu ghost cables.",
+            "solution": "Katalog 5 entitas terpadu, validasi MAC/IP, & Allocation Guard HTTP 409.",
         },
         {
-            "x": 0.667,
-            "y": 4.26,
+            "x": MARGIN_X + 2 * (top_w + top_gap),
+            "y": top_y,
+            "w": top_w,
             "num": "03",
-            "title": "3. Blind Spot Termal, CCTV, & Tagihan",
-            "body": (
-                "Pemantauan suhu ASHRAE TC 9.9 dan CCTV terpisah dari NOC; durasi Remote Hands serta "
-                "progres Sales Order tidak tersambung otomatis ke penagihan."
-            ),
-            "tag": "Acuan: ASHRAE TC 9.9",
+            "title": "Blind Spot Termal & CCTV",
+            "problem": "Cek suhu manual tanpa batas bawah & tayangan CCTV terpisah dari NOC.",
+            "solution": "Dasbor dual-bounds ASHRAE TC 9.9 & pemutar CCTV HLS Anti-SSRF.",
         },
         {
-            "x": 6.792,
-            "y": 4.26,
+            "x": bot_start_x,
+            "y": bot_y,
+            "w": bot_w,
             "num": "04",
-            "title": "4. Celah Akses Fisik & UI Tak Seragam",
-            "body": (
-                "Buku tamu atau QR statis rentan replay attack dan kondisi balapan TOCTOU; tanpa "
-                "Design System, enam modul ERP lintas tim rawan inkonsisten."
-            ),
-            "tag": "Acuan: ISO/IEC 27001:2022",
+            "title": "Selisih Tagihan & Administrasi",
+            "problem": "Durasi Remote Hands luput tercatat & berita acara kertas rawan tercecer.",
+            "solution": "Tiket SLA, Work Order terhubung CRM, Usage Billing ke Finance, & Surat DC QR.",
+        },
+        {
+            "x": bot_start_x + bot_w + bot_gap,
+            "y": bot_y,
+            "w": bot_w,
+            "num": "05",
+            "title": "Celah Akses Fisik & UI Tak Seragam",
+            "problem": "Buku tamu/QR statis rentan replay attack & 6 modul ERP belum seragam.",
+            "solution": "Visitor Pass ISO 27001 6 lapis anti-replay, Design System, & 2-Tier Sidebar.",
         },
     ]
 
-    cw, ch = 5.875, 1.98
-    for p in problems:
+    for c in cards:
+        cx, cy, cw = c["x"], c["y"], c["w"]
+        # Kartu putih bersih berbingkai halus #E2E8F0
         add_rect(
             slide,
-            p["x"],
-            p["y"],
+            cx,
+            cy,
             cw,
-            ch,
+            card_h,
             fill=C["white"],
             line=C["border"],
-            line_pt=0.75,
+            line_pt=0.85,
             rounded=True,
-            radius=0.09,
+            radius=0.08,
         )
-        add_icon_badge(slide, p["x"] + 0.28, p["y"] + 0.28, 0.36, p["num"], C["orange"], font_size=11.0)
+        # Lencana nomor oranye + judul masalah Navy
+        add_icon_badge(slide, cx + 0.22, cy + 0.20, 0.34, c["num"], C["orange"], font_size=10.5)
         add_textbox(
             slide,
-            p["x"] + 0.76,
-            p["y"] + 0.27,
-            cw - 1.00,
-            0.38,
+            cx + 0.66,
+            cy + 0.17,
+            cw - 0.84,
+            0.40,
             [
                 {
                     "runs": [
                         {
-                            "text": p["title"],
-                            "size": 15.5,
+                            "text": c["title"],
+                            "size": 13.8,
                             "bold": True,
                             "color": C["navy"],
                         }
@@ -840,44 +931,65 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
             valign=MSO_ANCHOR.MIDDLE,
             margin=(0, 0, 0, 0),
         )
+
+        # Kondisi awal (masalah sebelum sistem dibangun)
         add_textbox(
             slide,
-            p["x"] + 0.28,
-            p["y"] + 0.76,
-            cw - 0.56,
-            0.84,
+            cx + 0.22,
+            cy + 0.66,
+            cw - 0.44,
+            0.76,
             [
                 {
                     "runs": [
                         {
-                            "text": p["body"],
-                            "size": 13.0,
+                            "text": c["problem"],
+                            "size": 11.8,
                             "color": C["ink_body"],
                         }
                     ],
-                    "line_spacing": 1.24,
+                    "line_spacing": 1.18,
                 }
             ],
             valign=MSO_ANCHOR.TOP,
             margin=(0, 0, 0, 0),
         )
+
+        # Pemisah tipis + strip solusi lembut #F0F4F8
+        add_rect(slide, cx + 0.22, cy + 1.48, cw - 0.44, 0.015, fill=C["border"])
+        add_rect(
+            slide,
+            cx + 0.20,
+            cy + 1.58,
+            cw - 0.40,
+            0.84,
+            fill=C["soft_blue"],
+            rounded=True,
+            radius=0.14,
+        )
         add_textbox(
             slide,
-            p["x"] + 0.28,
-            p["y"] + 1.62,
-            cw - 0.56,
-            0.24,
+            cx + 0.32,
+            cy + 1.63,
+            cw - 0.64,
+            0.74,
             [
                 {
                     "runs": [
                         {
-                            "text": p["tag"],
-                            "size": 9.8,
+                            "text": "→ Solusi: ",
+                            "size": 11.6,
                             "bold": True,
-                            "font": FONT_MONO,
-                            "color": C["ink_muted"],
-                        }
-                    ]
+                            "color": C["orange"],
+                        },
+                        {
+                            "text": c["solution"],
+                            "size": 11.6,
+                            "bold": True,
+                            "color": C["navy"],
+                        },
+                    ],
+                    "line_spacing": 1.18,
                 }
             ],
             valign=MSO_ANCHOR.MIDDLE,
@@ -886,10 +998,14 @@ def build_slide_03(prs: Presentation, total_slides: int) -> None:
 
     add_speaker_notes(
         slide,
-        "Observasi lapangan di ruang peladen JTV menemukan empat persoalan utama: konflik pemesanan "
-        "slot rak 42U tanpa penguncian transaksi, dokumentasi kabel dan IPAM yang terpecah, keterpisahan "
-        "pantauan suhu ASHRAE, CCTV, serta penagihan Remote Hands, dan celah keamanan fisik pada QR statis "
-        "yang rentan replay attack serta inkonsistensi antarmuka lintas tim ERP.",
+        "Sebelum proyek PKL ini berjalan, operasional ruang peladen MSDC JTV belum memiliki DCIM maupun "
+        "ERP terintegrasi—aktivitas harian masih bertumpu pada lembar kerja lepas, pesan instan, dan buku "
+        "tamu kertas. Kondisi tersebut memunculkan lima persoalan struktural: konflik slot rak 42U, "
+        "fragmentasi kabel dan IPAM, blind spot pemantauan suhu ASHRAE serta CCTV, selisih tagihan Remote "
+        "Hands dan berita acara kertas, hingga celah replay attack pada QR statis dan ketidakselarasan "
+        "antarmuka lintas tim. Karena itulah sistem ini dibangun dari awal (greenfield) agar setiap celah "
+        "terjawab tuntas secara efisien, akurat, dan siap audit melalui lima klaster Data Center Operations "
+        "serta Design System bersama.",
     )
 
 
