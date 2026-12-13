@@ -15,7 +15,7 @@
 | :-: | :-: | :--- | :--- | :--- | :-: |
 | **01** | **G1** | Rancang Bangun Ekosistem Enterprise ERP Data Center (MSDC) Berbasis Arsitektur Modular Laravel dan React | **P1** — Cover Minimalis Navy `#002655` | `PPT-ID-01`, `PPT-ID-02` | `0:35` |
 | **02** | **G1** | Profil Mitra & Batas Peran Proyek | **P2** — Grid `2×2` Kartu Tint (`#FFFFFF`) | *Ikon vektor native* | `0:50` |
-| **03** | **G1** | 4 Persoalan Operasional Ruang Peladen | **P3** — Grid `2×2` Kartu Putih (`#F8FAFC`) | *Ikon vektor native* | `0:55` |
+| **03** | **G1** | 5 Persoalan Operasional Eksisting yang Mendorong Pembangunan MSDC ERP dari Awal | **P3** — Grid 3-Atas + 2-Bawah Terpusat (`#F8FAFC`) | *5 Kartu Masalah → Solusi native* | `1:00` |
 | **04** | **G1** | Design System & Navigasi Global 2-Tier Sidebar | **P4** — Kiri 3 Blok + Kanan Galeri 3 Gambar (`#FFFFFF`) | `PPT-FIG-02`, `PPT-FIG-03`, `PPT-FIG-04` | `1:00` |
 | **05** | **G1** | Arsitektur Fullstack Decoupled Laravel 12 & React 18 | **P5** — KPI Strip + 3 Lapisan + DFD Lebar (`#F8FAFC`) | `PPT-SYS-01` | `1:05` |
 | **06** | G2 | Klaster 1 & 2: Fasilitas 42U, Jaringan, OTB, & IPAM | **P6** — 2 Kartu Atas + 2 Screenshot Bawah (`#FFFFFF`) | `PPT-K1-03`, `PPT-K2-02` | `1:10` |
@@ -55,17 +55,19 @@
 - **Speaker Notes:**
   > "Saya ditempatkan di Unit IT Direktorat Teknik PT JTV Graha Pena Surabaya hingga Senin, 14 Desember 2026 dengan hari kerja Senin sampai Jumat secara hibrida, bergantian antara WFO di kantor dan WFA. Kebutuhan proyek di sini adalah membangun sistem ERP MSDC baru dari awal guna menggantikan pencatatan manual ruang peladen yang terpisah. Peran fullstack saya selaras dengan tiga mata kuliah teknis konversi: Analisis Kebutuhan pada 5 klaster DC Ops, Pemrograman Framework menggunakan Laravel 12 modular dan React 18 TypeScript beserta Design System Figma, serta Pemrograman API mencakup perancangan kontrak RESTful JSON, pengujian PHPUnit dan Postman, serta integrasi lintas 4 modul mitra."
 
-### Slide 03 — 4 Persoalan Operasional Ruang Peladen (`P3`, latar `#F8FAFC`, Grid `2×2`)
-- **Kicker:** `LATAR BELAKANG MASALAH`
-- **Judul:** 4 Persoalan Operasional Ruang Peladen
-- **4 Kartu Putih Bersih (`#FFFFFF`):**
-  1. **1. Konflik Kapasitas Rak 42U & Hapus Aset:** Lembar kerja lepas rawan *double-booking* slot U1–U42 serta penghapusan fasilitas yang masih terikat kontrak aktif.
-  2. **2. Fragmentasi Kabel & Subnet IPAM:** Catatan perangkat, *Cross-Connect*, *OTB*, dan *IPAM* terpisah sehingga memicu *ghost cables* dan risiko hapus subnet aktif.
-  3. **3. Blind Spot Termal, CCTV, & Tagihan:** Suhu *ASHRAE TC 9.9* & *CCTV* terpisah dari NOC; durasi *Remote Hands* dan *Sales Order* memicu selisih penagihan bulanan.
-  4. **4. Celah Akses Fisik & UI Tak Seragam:** Buku tamu/QR statis rentan *replay attack* & *TOCTOU* (*ISO/IEC 27001:2022*); 6 modul ERP tanpa *Design System* rawan tidak seragam.
-- **Aset Visual:** Ikon vektor *native* oranye minimalis pada tiap kartu.
+### Slide 03 — 5 Persoalan Operasional Eksisting & Arah Pembangunan Sistem Baru (`P3`, latar `#F8FAFC`, Grid 3-Atas + 2-Bawah Terpusat)
+- **Kicker:** `LATAR BELAKANG & AKAR MASALAH`
+- **Judul Aksi:** 5 Persoalan Operasional Eksisting yang Mendorong Pembangunan MSDC ERP dari Awal
+- **Subjudul:** Menggantikan pencatatan manual terpisah menuju sistem terintegrasi yang efisien, akurat, dan siap audit.
+- **5 Kartu Ringkas (*Masalah Sebelumnya* → *Solusi Dibangun*, 1-ke-1 ke 5 Klaster + Design System):**
+  1. **01 — Konflik Kapasitas Rak 42U:** Lembar kerja lepas rawan *double-booking* & hapus aset terikat kontrak. **→ Solusi:** Peta elevasi 42U, kunci atomik `lockForUpdate()`, & *Delete Guard* `409`.
+  2. **02 — Fragmentasi Kabel & IPAM:** Catatan perangkat, *Cross-Connect*, *OTB*, & IP terpisah memicu *ghost cables*. **→ Solusi:** Katalog 5 entitas terpadu, validasi *MAC/IP*, & *Allocation Guard* `409`.
+  3. **03 — Blind Spot Termal & CCTV:** Cek suhu manual tanpa batas bawah & *CCTV* terpisah dari NOC. **→ Solusi:** Dasbor *dual-bounds* *ASHRAE TC 9.9* & pemutar *CCTV HLS* *Anti-SSRF*.
+  4. **04 — Selisih Tagihan & Administrasi:** *Remote Hands* luput tercatat & berita acara kertas rawan tercecer. **→ Solusi:** Tiket *SLA*, *Work Order* *CRM*, *Usage Billing* ke *Finance*, & *Surat DC* QR.
+  5. **05 — Celah Akses Fisik & UI:** Buku tamu/QR statis rentan *replay* & 6 modul ERP belum seragam. **→ Solusi:** *Visitor Pass* *ISO 27001* 6 lapis *anti-replay*, *Design System*, & *2-Tier Sidebar*.
+- **Aset Visual:** 5 kartu putih bersih (`#FFFFFF`, tepi `#E2E8F0`) berpola 3 atas + 2 bawah terpusat dengan lencana nomor oranye dan strip solusi lembut.
 - **Speaker Notes:**
-  > "Observasi lapangan di ruang peladen JTV menemukan empat persoalan utama: konflik pemesanan slot rak 42U tanpa penguncian transaksi, dokumentasi kabel dan IPAM yang terpecah, keterpisahan pantauan suhu ASHRAE, CCTV, serta penagihan Remote Hands, dan celah keamanan fisik pada QR statis yang rentan replay attack serta inkonsistensi antarmuka lintas tim ERP."
+  > "Sebelum proyek PKL ini berjalan, operasional ruang peladen MSDC JTV belum memiliki DCIM maupun ERP terintegrasi—aktivitas harian masih bertumpu pada lembar kerja lepas, pesan instan, dan buku tamu kertas. Kondisi tersebut memunculkan lima persoalan struktural: konflik slot rak 42U, fragmentasi kabel dan IPAM, blind spot pemantauan suhu ASHRAE serta CCTV, selisih tagihan Remote Hands dan berita acara kertas, hingga celah replay attack pada QR statis dan ketidakselarasan antarmuka lintas tim. Karena itulah sistem ini dibangun dari awal (greenfield) agar setiap celah terjawab tuntas secara efisien, akurat, dan siap audit melalui lima klaster Data Center Operations serta Design System bersama."
 
 ### Slide 04 — Design System & Navigasi Global 2-Tier Sidebar (`P4`, latar `#FFFFFF`, Kiri 3 Blok + Kanan Galeri 3 Gambar)
 - **Kicker:** `FONDASI UI/UX FIGMA`
