@@ -10,14 +10,14 @@ Dokumen ini menginventarisasi seluruh aset visual terkurasi yang sudah tersedia 
 
 | Kategori Aset | Jumlah Terkurasi | Status Kelayakan Slide | Catatan Penggunaan |
 | :--- | :---: | :--- | :--- |
-| **A. Identitas Institusi & Mitra JTV** | 3 | `SLIDE-READY` | Logo UPN, Logo JTV, Struktur Direktorat Teknik |
+| **A. Identitas Institusi & Mitra JTV** | 6 | `SLIDE-READY` | Logo UPN, Tut Wuri Handayani, BLU Speed, Diktisaintek Berdampak, JTV, & Struktur Direktorat Teknik |
 | **B. Design System Figma & 2-Tier Sidebar** | 4 | `SLIDE-READY` | Kanvas prototipe, papan palet warna, pustaka komponen, 13 varian sidebar |
 | **C. Perancangan Sistem (DFD & ERD)** | 2 | 1 `WIDE-BANNER`, 1 `REBUILD-NATIVE` | DFD Konteks siap tampil lebar; ERD (`0.56`) wajib disederhanakan sebagai diagram *native* |
 | **D. Tangkapan Layar Unggulan Klaster 1–5** | 15 | `SLIDE-READY` / `COMPOSITE` | Seluruh UI `16:9` tajam (`1919×1079` / `1920×1080`) + opsi *single-view* Klaster 5 dari `02-laporan-pkl` |
 | **E. Integrasi Lintas Modul Tim ERP** | 4 | `SLIDE-READY` | Tangkapan layar *staging* 4 modul mitra (wajib label *titik integrasi tim*) |
 | **F. Pengujian Otomatis & Kontrak API** | 4 | `SLIDE-READY` | Terminal *PHPUnit* (`170 tests / 1.149 assertions`) + 3 bukti *Postman* (`200/422/409`) |
 | **G. Dokumentasi WFO & UAT Graha Pena** | 5 | `PHOTO-16:9` | Foto resolusi `4032×2268` (*code review*, UAT *staging*, diskusi tim) |
-| **Total Aset Terkurasi Siap Pakai** | **37** | **100% Terverifikasi Eksis** | **5 diagram arsitektur vertikal klaster (`aspect 0.29–0.79`) dicatat sebagai referensi rekonstruksi *native*** |
+| **Total Aset Terkurasi Siap Pakai** | **40** | **100% Terverifikasi Eksis** | **5 diagram arsitektur vertikal klaster (`aspect 0.29–0.79`) dicatat sebagai referensi rekonstruksi *native*** |
 
 ### Legenda Label Kelayakan Slide
 * `SLIDE-READY` — Proporsi ideal (`1.0–2.1`) untuk langsung ditempatkan pada slot gambar slide 16:9 dengan menjaga rasio aspek asli.
@@ -33,9 +33,12 @@ Dokumen ini menginventarisasi seluruh aset visual terkurasi yang sudah tersedia 
 
 | ID | Jalur Relatif dari `06-pptx/` | Resolusi & Rasio | Ukuran | Kelayakan | Deskripsi & Rekomendasi Slide |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| `PPT-ID-01` | `../01-laporan-magang/gambar/01-profil/logo-upn.png` | `987×967` (`1.02`) | 872.3 KB | `SLIDE-READY` | Logo resmi UPN "Veteran" Jawa Timur; untuk Slide Sampul & Penutup |
-| `PPT-ID-02` | `../01-laporan-magang/gambar/01-profil/logo-jtv.png` | `1248×1056` (`1.18`) | 68.8 KB | `SLIDE-READY` | Logo resmi PT Jawa Pos Media Televisi (JTV); untuk Slide Sampul, Profil Mitra, & Penutup |
-| `PPT-ID-03` | `../01-laporan-magang/gambar/01-profil/struktur-organisasi-jtv-teknik.png` | `2352×1767` (`1.33`) | 127.2 KB | `SLIDE-READY` | Struktur Direktorat Teknik & Unit IT JTV (lebih ringkas dari bagan direksi); untuk Slide Profil Mitra / Konteks Magang |
+| `PPT-ID-01` | `../01-laporan-magang/gambar/01-profil/logo-upn.png` | `987×967` (`1.02`) | 872.3 KB | `SLIDE-READY` | Logo resmi UPN "Veteran" Jawa Timur (RGBA transparan); baris logo kanan atas Slide 01 |
+| `PPT-ID-02` | `../01-laporan-magang/gambar/01-profil/logo-jtv.png` | `1248×1056` (`1.18`) | 68.8 KB | `SLIDE-READY` | Logo resmi PT Jawa Pos Media Televisi (JTV, biru tua transparan); baris logo kanan atas Slide 01 |
+| `PPT-ID-03` | `../01-laporan-magang/gambar/01-profil/struktur-organisasi-jtv-teknik.png` | `2352×1767` (`1.33`) | 127.2 KB | `SLIDE-READY` | Struktur Direktorat Teknik & Unit IT JTV; referensi profil mitra |
+| `PPT-ID-04` | `../01-laporan-magang/gambar/01-profil/Logo-Tut-Wuri-Handayani-PNG-Warna.webp` | `2318×2348` (`0.99`) | 213.1 KB | `SLIDE-READY` | Logo resmi Tut Wuri Handayani (WebP RGBA transparan; dikonversi *in-memory* ke PNG oleh `generate_pptx.py`) |
+| `PPT-ID-05` | `../01-laporan-magang/gambar/01-profil/logo-BLU-Speed.png` | `512×512` (`1.00`) | 8.5 KB | `SLIDE-READY` | Logo resmi BLU Speed (PNG palet transparan; dikonversi ke RGBA saat *embed*) |
+| `PPT-ID-06` | `../01-laporan-magang/gambar/01-profil/Primary_Horizontal-Logo.png` | `1630×481` (`3.39`) | 51.4 KB | `SLIDE-READY` | Logo horizontal Diktisaintek Berdampak (RGBA transparan); diberi lebar proporsional pada baris logo Slide 01 |
 
 ### B. Standardisasi UI/UX Figma & Design System Global ERP
 
