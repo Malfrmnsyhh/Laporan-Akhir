@@ -2349,9 +2349,27 @@ def build_slide_08(prs: Presentation, total_slides: int) -> None:
         total_slides,
     )
 
-    cy, ch, cw, gap = 1.38, 2.48, 5.86, 0.28
+    from pptx.oxml.xmlchemy import OxmlElement
 
-    # --- KARTU KIRI: Dasbor NOC & Suhu Dua Arah ASHRAE ---
+    def _apply_hanging_bullets(tb: Any, color_hex: str) -> None:
+        hx = color_hex.lstrip("#")
+        for p in tb.text_frame.paragraphs:
+            pPr = p._p.get_or_add_pPr()
+            pPr.set("marL", str(int(Inches(0.16))))
+            pPr.set("indent", str(-int(Inches(0.16))))
+            buClr = OxmlElement("a:buClr")
+            srgb = OxmlElement("a:srgbClr")
+            srgb.set("val", hx)
+            buClr.append(srgb)
+            pPr.append(buClr)
+            buChar = OxmlElement("a:buChar")
+            buChar.set("char", "•")
+            pPr.append(buChar)
+
+    cy, ch, cw, gap = 1.38, 2.48, 5.86, 0.28
+    pt_sz = 9.7
+
+    # --- KARTU KIRI: Dasbor NOC & Alur Suhu Dua Arah (ASHRAE TC 9.9) ---
     lx = MARGIN_X
     add_rect(slide, lx, cy, cw, ch, fill=C["white"], line=C["border"], line_pt=0.85, rounded=True, radius=0.08)
     add_rect(slide, lx + 0.18, cy, cw - 0.36, 0.055, fill=C["cyan"])
@@ -2361,7 +2379,7 @@ def build_slide_08(prs: Presentation, total_slides: int) -> None:
         cy + 0.14,
         cw - 0.44,
         0.30,
-        [{"runs": [{"text": "Dasbor NOC & Suhu Dua Arah (ASHRAE TC 9.9)", "size": 13.0, "bold": True, "color": C["navy"]}]}],
+        [{"runs": [{"text": "Dasbor NOC & Alur Suhu Dua Arah (ASHRAE TC 9.9)", "size": 12.8, "bold": True, "color": C["navy"]}]}],
         valign=MSO_ANCHOR.MIDDLE,
         margin=(0, 0, 0, 0),
     )
@@ -2387,33 +2405,54 @@ def build_slide_08(prs: Presentation, total_slides: int) -> None:
         )
         bx += bw + 0.06
 
-    k3_left_pts = [
-        "Memantau rentang ideal 18–27 °C & kelembapan 40–60%, lengkap dengan daftar teknisi piket dari modul HR.",
-        "Mendeteksi bahaya dua arah: terlalu panas sekaligus terlalu dingin/kering (contoh RACK-00004 di 14 °C / 25% berstatus Critical).",
-        "Menyaring peringatan ganda (deduplikasi) agar operator tidak dibanjiri notifikasi berulang.",
+    k3_left_paras = [
+        {
+            "runs": [
+                {"text": "Alur Sensor IoT → API: ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                {"text": "Sensor rak mengirim data suhu & kelembapan via API (", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "X-API-Key", "size": pt_sz - 0.3, "font": FONT_MONO, "bold": True, "color": C["navy"]},
+                {"text": ") ke Laravel, lalu dasbor React memuat ringkasannya tiap 15 detik otomatis.", "size": pt_sz, "color": C["ink_body"]},
+            ],
+            "space_after": 4,
+            "line_spacing": 1.13,
+        },
+        {
+            "runs": [
+                {"text": "Deteksi Dua Arah (ASHRAE): ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                {"text": "Mengawasi rentang 18–27 °C & 40–60% RH—mendeteksi terlalu panas maupun terlalu dingin/kering (misal ", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "RACK-00004", "size": pt_sz - 0.3, "font": FONT_MONO, "bold": True, "color": C["crit_ink"]},
+                {"text": ": 14 °C / 25% ", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "Critical", "size": pt_sz, "italic": True, "bold": True, "color": C["crit_ink"]},
+                {"text": ").", "size": pt_sz, "color": C["ink_body"]},
+            ],
+            "space_after": 4,
+            "line_spacing": 1.13,
+        },
+        {
+            "runs": [
+                {"text": "Anti Banjir Alarm & Piket: ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                {"text": "Menyaring peringatan berulang (", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "deduplikasi", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                {"text": ") dan menampilkan jadwal teknisi piket dari modul ", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "HR", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                {"text": ".", "size": pt_sz, "color": C["ink_body"]},
+            ],
+            "line_spacing": 1.13,
+        },
     ]
-    add_textbox(
+    tb_left = add_textbox(
         slide,
         lx + 0.22,
-        cy + 0.84,
+        cy + 0.83,
         cw - 0.44,
-        ch - 0.92,
-        [
-            {
-                "runs": [
-                    {"text": "• ", "size": 10.4, "bold": True, "color": C["cyan"]},
-                    {"text": pt, "size": 10.1, "color": C["ink_body"]},
-                ],
-                "space_after": 4,
-                "line_spacing": 1.14,
-            }
-            for pt in k3_left_pts
-        ],
+        ch - 0.90,
+        k3_left_paras,
         valign=MSO_ANCHOR.TOP,
         margin=(0, 0, 0, 0),
     )
+    _apply_hanging_bullets(tb_left, C["cyan"])
 
-    # --- KARTU KANAN: Pemantauan CCTV HLS & Pengamanan Tautan ---
+    # --- KARTU KANAN: Pemantauan CCTV HLS & Pemisahan Beban Server ---
     rx = MARGIN_X + cw + gap
     add_rect(slide, rx, cy, cw, ch, fill=C["white"], line=C["border"], line_pt=0.85, rounded=True, radius=0.08)
     add_rect(slide, rx + 0.18, cy, cw - 0.36, 0.055, fill=C["orange"])
@@ -2423,23 +2462,23 @@ def build_slide_08(prs: Presentation, total_slides: int) -> None:
         cy + 0.14,
         cw - 0.44,
         0.30,
-        [{"runs": [{"text": "Pemantauan CCTV Langsung (HLS) & Pengamanan Tautan", "size": 13.0, "bold": True, "color": C["navy"]}]}],
+        [{"runs": [{"text": "Pemantauan CCTV HLS & Pemisahan Beban Server", "size": 12.8, "bold": True, "color": C["navy"]}]}],
         valign=MSO_ANCHOR.MIDDLE,
         margin=(0, 0, 0, 0),
     )
     add_rect(slide, rx + 0.22, cy + 0.48, cw - 0.44, 0.28, fill=C["soft_blue"], rounded=True, radius=0.35)
     add_textbox(
         slide,
-        rx + 0.28,
+        rx + 0.26,
         cy + 0.48,
-        cw - 0.56,
+        cw - 0.52,
         0.28,
         [
             {
                 "runs": [
                     {
-                        "text": "MediaMTX → HLS  •  Lazy-Load Maks. 4 Kamera  •  Anti-SSRF & Enkripsi AES-256",
-                        "size": 8.9,
+                        "text": "Kamera RTMP → MediaMTX (HLS) → Browser  •  Laravel: Metadata & Keamanan",
+                        "size": 8.8,
                         "bold": True,
                         "font": FONT_MONO,
                         "color": C["navy"],
@@ -2452,31 +2491,56 @@ def build_slide_08(prs: Presentation, total_slides: int) -> None:
         margin=(0, 0, 0, 0),
     )
 
-    k3_right_pts = [
-        "Aliran video kamera dipisah lewat server media (MediaMTX) ke format web (HLS) agar beban peladen utama tetap ringan.",
-        "Pemutar HlsPlayer dimuat hanya saat dibuka (lazy-load) dengan batas maksimal 4 kamera bersamaan.",
-        "Proteksi Anti-SSRF memblokir tautan ilegal, sementara alamat asli kamera dienkripsi (AES-256) dan disamarkan di layar.",
+    k3_right_paras = [
+        {
+            "runs": [
+                {"text": "Laravel Tidak Memproses Video: ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                {"text": "Video diubah ke format web (", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "HLS .m3u8", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                {"text": ") oleh ", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "MediaMTX", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                {"text": "; Laravel hanya mengirim JSON alamat putar, lalu ", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "browser", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                {"text": " mengambil video langsung dari ", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "MediaMTX", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                {"text": ".", "size": pt_sz, "color": C["ink_body"]},
+            ],
+            "space_after": 4,
+            "line_spacing": 1.13,
+        },
+        {
+            "runs": [
+                {"text": "Pemutar Ringan (Lazy-Load): ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                {"text": "Komponen ", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "HlsPlayer", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                {"text": " baru dimuat saat dibuka (maks. 4 kamera serentak) agar ", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "browser", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                {"text": " operator tidak berat.", "size": pt_sz, "color": C["ink_body"]},
+            ],
+            "space_after": 4,
+            "line_spacing": 1.13,
+        },
+        {
+            "runs": [
+                {"text": "Keamanan Tautan (Anti-SSRF): ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                {"text": "Memblokir alamat ilegal lewat validasi server, mengenkripsi URL asli (", "size": pt_sz, "color": C["ink_body"]},
+                {"text": "AES-256", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                {"text": "), dan menyamarkannya di layar.", "size": pt_sz, "color": C["ink_body"]},
+            ],
+            "line_spacing": 1.13,
+        },
     ]
-    add_textbox(
+    tb_right = add_textbox(
         slide,
         rx + 0.22,
-        cy + 0.84,
+        cy + 0.83,
         cw - 0.44,
-        ch - 0.92,
-        [
-            {
-                "runs": [
-                    {"text": "• ", "size": 10.4, "bold": True, "color": C["orange"]},
-                    {"text": pt, "size": 10.1, "color": C["ink_body"]},
-                ],
-                "space_after": 4,
-                "line_spacing": 1.14,
-            }
-            for pt in k3_right_pts
-        ],
+        ch - 0.90,
+        k3_right_paras,
         valign=MSO_ANCHOR.TOP,
         margin=(0, 0, 0, 0),
     )
+    _apply_hanging_bullets(tb_right, C["orange"])
 
     # 2 Screenshot Bawah (y=4.02..6.96, h=2.94)
     iy, ih = 4.02, 2.94
@@ -2511,19 +2575,24 @@ def build_slide_08(prs: Presentation, total_slides: int) -> None:
 
     add_speaker_notes(
         slide,
-        "Setelah perangkat dan jaringan terpasang rapi di Klaster 1 dan 2, ruang peladen harus dipantau "
-        "tanpa henti oleh operator NOC pada Klaster 3. Di sisi kiri, dasbor telemetri memantau suhu dan "
-        "kelembapan mengacu standar ASHRAE TC 9.9 secara dua arah—bukan hanya saat terlalu panas, tetapi "
-        "juga saat terlalu dingin atau terlalu kering agar terhindar dari kondensasi dan listrik statis. "
-        "Seperti terlihat pada layar kiri bawah, RACK-00004 yang berada di 14 derajat Celsius dan "
-        "kelembapan 25 persen langsung ditandai Critical, disertai penyaring notifikasi agar alarm yang "
-        "sama tidak membanjiri operator, sekaligus menampilkan daftar teknisi piket dari modul HR. Di "
-        "sisi kanan, pemantauan CCTV tidak membebani server utama karena video diproses terpisah oleh "
-        "MediaMTX ke format HLS yang baru dimuat ketika operator membuka pemutarnya. Untuk keamanan, "
-        "sistem menerapkan Anti-SSRF guna memblokir tautan mencurigakan serta mengenkripsi dan menyamarkan "
-        "URL kamera di layar. Ketika ruang peladen sudah terpantau stabil dan pesanan pelanggan mulai "
-        "berjalan, teknisi membutuhkan alur tiket layanan, perintah kerja, tagihan, dan surat resmi yang "
-        "tertib pada Klaster 4.",
+        "Setelah perangkat dan kabel terpasang rapi di Klaster 1 dan 2, ruang peladen harus dipantau "
+        "24 jam oleh operator NOC pada Klaster 3. Pertama, di sisi kiri untuk pemantauan suhu, alur "
+        "datanya berjalan otomatis: sensor IoT di tiap rak—atau input manual sebagai cadangan—mengirim "
+        "data suhu dan kelembapan dalam format JSON ke API Laravel memakai kunci X-API-Key. Laravel "
+        "langsung mengevaluasi angka tersebut berdasarkan standar ASHRAE TC 9.9 secara dua arah, bukan "
+        "hanya saat terlalu panas tetapi juga saat terlalu dingin atau kering—contohnya RACK-00004 di "
+        "14 derajat Celsius dan kelembapan 25 persen yang langsung berstatus Critical. Selanjutnya, "
+        "dasbor React mengambil ringkasan data dari API tiap 15 detik di latar belakang, lengkap dengan "
+        "penyaring alarm berulang dan daftar teknisi piket dari modul HR. Kedua, di sisi kanan untuk "
+        "pemantauan CCTV, arsitekturnya sengaja dipisah agar tidak membebani server Laravel. Kamera "
+        "mengirim siaran mentah lewat RTMP ke server media terpisah bernama MediaMTX, lalu MediaMTX "
+        "yang mengubahnya menjadi format HLS berekstensi .m3u8 agar bisa diputar di browser. Jadi, "
+        "backend Laravel sama sekali tidak memproses gambar atau video—Laravel hanya menyimpan data "
+        "kamera, mengecek keamanannya dengan proteksi Anti-SSRF dan enkripsi AES-256, lalu mengirimkan "
+        "teks JSON berisi alamat putar HLS ke frontend. Setelah itu, browser operator melalui HlsPlayer "
+        "menarik aliran video langsung dari MediaMTX dengan metode lazy-load maksimal 4 kamera "
+        "sekaligus. Ketika ruang peladen sudah terpantau aman, selanjutnya kita lihat bagaimana "
+        "teknisi menangani tiket, perintah kerja, dan tagihan pelanggan pada Klaster 4.",
     )
 
 
