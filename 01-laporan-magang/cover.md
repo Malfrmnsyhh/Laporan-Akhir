@@ -93,10 +93,11 @@ Penulis menyadari bahwa laporan ini masih jauh dari kesempurnaan. Oleh karena it
 ```{=typst}
 #v(0.8cm)
 #align(right)[
-  Surabaya, Desember 2026
+  Surabaya, 14 Desember 2026
 
   #v(1.2cm)
-  Penulis
+  *Muhammad Akmal Firmansyah* \
+  NPM. 24081010291
 ]
 #pagebreak()
 #outline(
@@ -131,6 +132,7 @@ Penulis menyadari bahwa laporan ini masih jauh dari kesempurnaan. Oleh karena it
 ```
 
 ```{=openxml}
-<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="454"/></w:pPr><w:r><w:t>Surabaya, Desember 2026</w:t></w:r></w:p>
-<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="567"/></w:pPr><w:r><w:t>Penulis</w:t></w:r></w:p>
+<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="454"/></w:pPr><w:r><w:t>Surabaya, 14 Desember 2026</w:t></w:r></w:p>
+<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="567" w:after="0"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Muhammad Akmal Firmansyah</w:t></w:r></w:p>
+<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="0"/></w:pPr><w:r><w:t>NPM. 24081010291</w:t></w:r></w:p>
 ```
