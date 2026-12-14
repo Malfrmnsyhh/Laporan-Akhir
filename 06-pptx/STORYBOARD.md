@@ -14,12 +14,12 @@
 | No. | Gelombang | Judul Slide | Pola Layout Minimalis | Aset Gambar Aktual (`ASSET-INVENTORY.md`) | Durasi |
 | :-: | :-: | :--- | :--- | :--- | :-: |
 | **01** | **G1** | Rancang Bangun Ekosistem Enterprise ERP Data Center (MSDC) Berbasis Arsitektur Modular Laravel dan React | **P1** — Cover Minimalis Navy `#002655` | `PPT-ID-01`, `04`, `05`, `06`, `02` | `0:35` |
-| **02** | **G1** | Visi–Misi PT JTV & Mengapa Proyek MSDC ERP Dibangun | **P2** — Grid `2×2` Kartu Tint (`#FFFFFF`) | *4 Kartu Visi, Misi, MSDC, Peran* | `0:55` |
+| **02** | **G1** | Profil PT JTV & Alasan Proyek MSDC ERP Dibangun | **P2** — Grid `2×2` Kartu Tint (`#FFFFFF`) | *4 Kartu Visi, Misi, MSDC, Peran* | `0:55` |
 | **03** | **G1** | 5 Kendala Operasional Awal yang Mendorong Pembangunan MSDC ERP | **P3** — Grid 3-Atas + 2-Bawah Terpusat (`#F8FAFC`) | *5 Kartu Kendala → Solusi native* | `1:00` |
-| **04** | **G1** | Peran, Tech Stack, Metodologi & Keselarasan MK Konversi | **P4-Stack** — 2 Kolom (Stack & MK) + Strip Metodologi (`#FFFFFF`) | *Kartu Posisi, Tech Stack, 6 MK MG220, & Alur 5 Tahap* | `1:00` |
+| **04** | **G1** | Peran, Tech Stack, Metodologi & Keselarasan MK Konversi | **P4-Stack** — 2 Kolom (Stack & MK) + Strip Metodologi (`#FFFFFF`) | *Kartu Posisi, Tech Stack, 3 MK Inti MG220, & Alur 5 Tahap* | `1:00` |
 | **05** | **G1** | Design System & Navigasi Global 2-Tier Sidebar | **P4** — Kiri 3 Blok + Kanan Galeri 3 Gambar (`#FFFFFF`) | `PPT-FIG-02`, `PPT-FIG-03`, `PPT-FIG-04` | `1:00` |
 | **06** | **G1** | Alur Kerja Arsitektur Terpisah (Decoupled) Laravel 12 & React 18 | **P5-Flow** — KPI Strip + Diagram Alur 3 Lapisan + Peta Aktor (`#F8FAFC`) | *Diagram alur native 3 lapis + 6 aktor* | `1:00` |
-| **07** | **G2A** | Klaster 1 & 2: Menata Ruang Rak 42U, Jalur Kabel, dan Alamat IP | **P6** — 2 Kartu Atas + 2 Screenshot Bawah (`#FFFFFF`) | `PPT-K1-03`, `PPT-K2-02` | `1:10` |
+| **07** | **G2A** | Klaster 1 & 2: Penataan Ruang Rak 42U, Jalur Kabel, dan Alamat IP | **P6** — 2 Kartu Atas + 2 Screenshot Bawah (`#FFFFFF`) | `PPT-K1-03`, `PPT-K2-02` | `1:10` |
 | **08** | **G2A** | Klaster 3: Deteksi Suhu Dua Arah ASHRAE & Siaran CCTV Aman | **P7** — 2 Kartu (Badge Status) + 2 Screenshot (`#F8FAFC`) | `PPT-K3-01`, `PPT-K3-03` | `1:10` |
 | **09** | **G2A** | Klaster 4: Menyatukan Tiket Layanan, Perintah Kerja, Tagihan, & Surat DC | **P8** — 3 Kartu Bernomor + 2 Screenshot (`#FFFFFF`) | `PPT-K4-01`, `PPT-K4-02` | `1:05` |
 | **10** | **G2A** | Klaster 5: Izin Kunjungan QR Sekali Pakai & Verifikasi 6 Lapis Pos Jaga | **P9** — Kartu Kontras Navy/Putih + 2 Bukti (`#F8FAFC`) | `PPT-K5-02`, `PPT-K5-03` | `1:15` |
@@ -49,17 +49,25 @@
 - **Speaker Notes:**
   > "Selamat pagi/siang Bapak/Ibu dosen penguji dan pembimbing. Saya Muhammad Akmal Firmansyah, NPM 24081010291. Hari ini saya mempresentasikan hasil Praktik Kerja Lapangan Konversi selama 20 minggu sebagai Fullstack Developer di Unit IT PT Jawa Pos Media Televisi (JTV) Surabaya dengan judul Rancang Bangun Ekosistem Enterprise ERP Data Center (MSDC) Berbasis Arsitektur Modular Laravel dan React."
 
-### Slide 02 — Visi–Misi PT JTV & Mengapa Proyek MSDC ERP Dibangun (`P2`, latar `#FFFFFF`, Grid `2×2`)
+### Slide 02 — Profil PT JTV & Alasan Proyek MSDC ERP Dibangun (`P2`, latar `#FFFFFF`, Grid `2×2`)
 - **Kicker:** `PROFIL MITRA & LATAR PROYEK`
-- **Judul:** Visi–Misi PT JTV & Mengapa Proyek MSDC ERP Dibangun
-- **4 Kartu Bersih (`2×2`, konsisten dengan Bab II `02-laporan-pkl` & `01-laporan-magang`):**
-  1. **Visi PT JTV (Penyiaran & Infrastruktur TI)** (`#F8FAFC`): Menjadi perusahaan media penyiaran regional pertama di Indonesia (Jawa Pos Group, 2001) sekaligus penyedia infrastruktur TI terkemuka yang adaptif, profesional, inovatif, dan berdaya saing di era transformasi digital.
-  2. **Misi & Peran Strategis Mitra** (`#F8FAFC`): Menghadirkan penyiaran serta konten digital berkearifan lokal Jawa Timur, sekaligus menyediakan fasilitas pusat data komersial yang andal, aman, berstandar internasional, dan bertata kelola transparan.
-  3. **Alasan Proyek Diberikan (Rintisan Bisnis MSDC)** (`#FFF7ED` + aksen atas `#FF6C00`): Merespons **Revolusi Industri 4.0** dan diversifikasi di luar penyiaran, JTV merintis unit bisnis baru (*startup* internal) layanan kolokasi *Micro Scale Data Center* (MSDC) di Graha Pena sehingga membutuhkan ekosistem ERP pusat data yang dibangun dari awal (*greenfield*).
-  4. **Lingkup Penugasan & Batas Peran (Tim 3)** (`#F0F4F8`): Hibrida Unit IT Direktorat Teknik (Senin–Jumat hingga 14 Des 2026) sebagai *Fullstack Developer*: membangun *Design System* global, 5 klaster *DC Ops* (*Laravel 12* + *React 18*), uji *PHPUnit/Postman*, dan kontrak API 4 modul mitra (*selaras 3 MK teknis konversi*).
-- **Aset Visual:** 4 kartu minimalis berbingkai lembut dengan penekanan aksen oranye `#FF6C00` pada Kartu 3 (*Alasan Proyek Diberikan*).
+- **Judul:** Profil PT JTV & Alasan Proyek MSDC ERP Dibangun
+- **4 Kartu Bersih (`2×2`, masing-masing 2 poin singkat ber-bullet rapi):**
+  1. **Visi PT JTV** (`VISI`, `#F8FAFC`):
+     - Pelopor **televisi swasta regional** pertama di Indonesia (Jawa Pos Group, sejak 2001).
+     - Bertransformasi menjadi media sekaligus **penyedia infrastruktur TI** yang inovatif dan berdaya saing.
+  2. **Misi Mitra** (`MISI`, `#F8FAFC`):
+     - Menyajikan siaran dan konten digital yang dekat dengan **kearifan lokal Jawa Timur**.
+     - Menghadirkan layanan **pusat data komersial** yang andal, aman, dan dikelola secara transparan.
+  3. **Mengapa Proyek Ini Diberikan?** (`MSDC`, `#FFF7ED` + aksen atas `#FF6C00`):
+     - Merespons **transformasi digital**, JTV merintis unit bisnis baru (*startup* internal) berupa **sewa ruang server (*Micro Scale Data Center*)** di Graha Pena.
+     - Karena lini usaha masih baru dan **belum ada sistem terpadu**, JTV menugaskan pembangunan **MSDC ERP dari nol**.
+  4. **Peran Saya di Proyek** (`TIM 3`, `#F0F4F8`):
+     - Ditempatkan di **Unit IT Direktorat Teknik** (hibrida Senin–Jumat) sebagai ***Fullstack Developer* Tim 3**.
+     - Fokus membangun **standar tampilan lintas modul** dan **modul inti operasional ruang peladen** (*Data Center Operations*) yang terhubung dengan tim lain.
+- **Aset Visual:** 4 kartu minimalis berbingkai lembut dengan lencana `VISI`, `MISI`, `MSDC`, `TIM 3` serta penekanan aksen oranye `#FF6C00` pada Kartu 3 (*Mengapa Proyek Ini Diberikan?*).
 - **Speaker Notes:**
-  > "PT Jawa Pos Media Televisi atau JTV dikenal sebagai stasiun televisi swasta regional pertama di Indonesia di bawah Jawa Pos Group yang berdiri sejak 2001 dengan karakter lokal Jawa Timur. Sejalan dengan visi dan misinya di tengah percepatan transformasi digital serta Revolusi Industri 4.0, JTV melakukan diversifikasi usaha di luar penyiaran dengan merintis unit bisnis baru—layaknya startup internal—berupa layanan kolokasi Micro Scale Data Center (MSDC) di Graha Pena Surabaya. Karena fasilitas ini merupakan lini bisnis baru, JTV menugaskan tim magang membangun ekosistem ERP pusat data dari awal. Dalam penugasan hibrida Senin sampai Jumat hingga 14 Desember 2026 di Unit IT Direktorat Teknik, saya berperan sebagai Fullstack Developer Tim 3 yang membangun Design System global, 5 klaster Data Center Operations berbasis Laravel 12 dan React 18, pengujian PHPUnit dan Postman, serta integrasi kontrak API lintas 4 modul mitra—selaras dengan tiga mata kuliah teknis konversi."
+  > "Sebelum masuk ke teknis sistem, saya ingin menjelaskan singkat profil mitra dan alasan proyek ini ada. PT Jawa Pos Media Televisi atau JTV adalah televisi swasta regional pertama di Indonesia di bawah Jawa Pos Group yang berdiri sejak 2001. Seiring perkembangan teknologi digital, JTV tidak hanya berhenti di penyiaran televisi—mereka merintis lini bisnis baru, semacam startup internal di Graha Pena Surabaya, yaitu layanan penyewaan ruang server atau Micro Scale Data Center (MSDC). Nah, karena bisnis pusat data ini masih baru dirintis, JTV belum punya aplikasi terpadu untuk mengelolanya. Dari situlah proyek ini diberikan kepada kami untuk membangun ekosistem MSDC ERP dari nol. Di Unit IT Direktorat Teknik JTV, saya tergabung di Tim 3 sebagai Fullstack Developer. Fokus utama saya ada dua: membuat standar tampilan agar aplikasi lintas tim seragam, dan membangun penuh modul inti operasional ruang peladen dari sisi tampilan hingga server. Lalu, kendala apa saja di lapangan yang harus diselesaikan sistem baru ini? Mari kita lihat di slide berikutnya."
 
 ### Slide 03 — 5 Kendala Operasional Awal yang Mendorong Pembangunan MSDC ERP (`P3`, latar `#F8FAFC`, Grid 3-Atas + 2-Bawah Terpusat)
 - **Kicker:** `LATAR BELAKANG MASALAH`
@@ -100,11 +108,10 @@
   1. **Analisis Kebutuhan (`IF261206`):** Observasi lapangan, spesifikasi FR/NFR (ASHRAE, TIA-942, ISO 27001), DFD Konteks, & *user flow*.
   2. **Pemrograman Framework (`IF261208`):** Laravel 12 modular (*Controller–Service*, *Multi-Tenancy*) & *Component-Driven UI* React 18 + PHPUnit.
   3. **Pemrograman API (`IF261217`):** Kontrak *RESTful API* `/api/v1/`, keamanan OAuth2/RBAC/API-Key, integrasi 4 modul mitra, & uji Postman.
-  4. **PKL, Magang Industri I & Seminar Hasil (`IF221129`, `IF221381`, `IF221379`):** >1.000 jam hibrida JTV, Git lintas tim, UAT *staging* 8/8, laporan & sidang.
 - **Strip Bawah Full-Width — Metodologi Kerja (5 Tahap Berurutan):**
   - `1. Analisis Kebutuhan` → `2. Perancangan UI/UX` → `3. Implementasi Fullstack` → `4. Integrasi API` → `5. Pengujian & UAT`
 - **Speaker Notes:**
-  > "Untuk menyelesaikan kelima kendala tadi, saya bekerja sebagai Fullstack Developer Tim 3 dengan fokus pada modul Data Center Operations. Dari sisi tech stack, perancangan antarmuka memakai Figma, sisi frontend menggunakan React 18, TypeScript 5.6, Vite, Tailwind CSS, TanStack Query, dan Axios, sedangkan sisi backend memakai Laravel 12 modular di atas PHP 8.4 dengan MySQL 8, OAuth2 Passport, serta MediaMTX dan hls.js untuk siaran CCTV. Untuk pengujian dan kolaborasi, saya memakai PHPUnit, Postman, dan Git. Seluruh tahapan kerja dari analisis kebutuhan, perancangan UI/UX, implementasi fullstack, integrasi API, hingga pengujian ini selaras langsung dengan enam mata kuliah konversi paket MG220 sebesar 20 SKS, terutama Analisis Kebutuhan, Pemrograman Framework, dan Pemrograman API."
+  > "Untuk menyelesaikan kelima kendala tadi, saya bekerja sebagai Fullstack Developer Tim 3 dengan fokus pada modul Data Center Operations. Dari sisi tech stack, perancangan antarmuka memakai Figma, sisi frontend menggunakan React 18, TypeScript 5.6, Vite, Tailwind CSS, TanStack Query, dan Axios, sedangkan sisi backend memakai Laravel 12 modular di atas PHP 8.4 dengan MySQL 8, OAuth2 Passport, serta MediaMTX dan hls.js untuk siaran CCTV. Untuk pengujian dan kolaborasi, saya memakai PHPUnit, Postman, dan Git. Seluruh tahapan kerja dari analisis kebutuhan, perancangan UI/UX, implementasi fullstack, integrasi API, hingga pengujian ini selaras langsung dengan mata kuliah konversi paket MG220 sebesar 20 SKS, khususnya Analisis Kebutuhan, Pemrograman Framework, dan Pemrograman API."
 
 ### Slide 05 — Design System & Navigasi Global 2-Tier Sidebar (`P4`, latar `#FFFFFF`, Kiri 3 Blok + Kanan Galeri 3 Gambar)
 - **Kicker:** `FONDASI UI/UX FIGMA`
@@ -139,23 +146,23 @@
 
 ## 3. Rincian Gelombang 2A (Slide 07 s.d. Slide 11 — Implementasi 5 Klaster & Integrasi)
 
-### Slide 07 — Klaster 1 & 2: Menata Ruang Rak 42U, Jalur Kabel, dan Alamat IP (`P6`, latar `#FFFFFF`)
+### Slide 07 — Klaster 1 & 2: Penataan Ruang Rak 42U, Jalur Kabel, dan Alamat IP (`P6`, latar `#FFFFFF`)
 - **Kicker:** `IMPLEMENTASI INTI • KLASTER 1 & 2`
-- **Judul:** Klaster 1 & 2: Menata Ruang Rak 42U, Jalur Kabel, dan Alamat IP
+- **Judul:** Klaster 1 & 2: Penataan Ruang Rak 42U, Jalur Kabel, dan Alamat IP
 - **2 Kartu Atas (Ringkas, Maks. 3 Poin/Kartu):**
-  - **Klaster 1 — Fasilitas Fisik & Rak 42U (*ANSI/TIA-942-C*):**
-    - Pemetaan bertingkat Gedung, Ruangan, hingga slot rak U1–U42 melalui *RackVisualPicker* interaktif.
-    - Penguncian transaksi basis data (`lockForUpdate`) mencegah dua penyewa memesan slot yang sama bersamaan.
-    - Pengaman hapus (*Delete Guard* `409`) menolak penghapusan aset terikat kontrak; lepas rak wajib disetujui manajer.
-  - **Klaster 2 — Perangkat, Port, Kabel & IP (*IPAM*):**
-    - Pendaftaran perangkat terhubung referensi aset keuangan serta validasi otomatis format alamat *MAC* dan *IP*.
-    - Pelacakan kabel *Cross-Connect* tertaut kontrak pelanggan serta pembuatan otomatis seluruh *port* panel serat optik (*OTB*).
-    - Pembuatan daftar alamat *IP* otomatis dari blok jaringan (*CIDR*) dengan pengaman tolak hapus jika masih ada *IP* aktif (`409`).
+  - **K1 — Fasilitas Fisik & Rak 42U (*ANSI/TIA-942-C*):**
+    - **Peta Rak Interaktif:** Menata Gedung, Ruangan, hingga slot rak U1–U42 lewat tampilan visual *RackVisualPicker*.
+    - **Cegah Pesan Ganda:** Sistem mengunci slot otomatis saat transaksi agar dua pelanggan tidak memesan ruang yang sama.
+    - **Pengaman Aset:** Rak yang masih terikat kontrak ditolak dihapus otomatis (`409`); pelepasan rak wajib disetujui manajer.
+  - **K2 — Alur Konektivitas: Perangkat, Kabel, & Alamat IP:**
+    - **1. Perangkat & Port:** Mencatat server terpasang beserta lubang port-nya dengan pengecekan otomatis format MAC dan IP.
+    - **2. Kabel Cross-Connect & Panel OTB:** Mencatat jalur kabel penghubung dari port server menuju panel serat optik (OTB) yang langsung tertaut kontrak pelanggan.
+    - **3. Alamat IP (IPAM):** Membagi daftar alamat IP otomatis dari blok jaringan, dan menolak hapus jika masih ada IP yang aktif dipakai (`409`).
 - **2 Screenshot Bawah:**
   - `PPT-K1-03` (`../01-laporan-magang/gambar/03-dc-ops/k1-rack-visual-42u.png`) — *Pemilih Slot Rak 42U Interaktif (RackVisualPicker)*
-  - `PPT-K2-02` (`../01-laporan-magang/gambar/03-dc-ops/k2-cross-connect-ipam.png`) — *Katalog Cross-Connect Tertaut Kontrak & IPAM*
+  - `PPT-K2-02` (`../01-laporan-magang/gambar/03-dc-ops/k2-cross-connect-ipam.png`) — *Katalog Kabel Cross-Connect Tertaut Panel OTB & Kontrak*
 - **Speaker Notes (Bridge Slide 06 → Slide 08):**
-  > "Dari alur arsitektur tiga lapis tadi, mari kita lihat langsung implementasinya di lima klaster Data Center Operations, dimulai dari fondasi fisiknya pada Klaster 1 dan Klaster 2. Pada Klaster 1, saya memetakan hierarki gedung, ruangan, hingga tiap slot rak U1 sampai U42 lewat pemilih visual interaktif RackVisualPicker. Saat alokasi disimpan, sistem mengunci baris basis data dengan lockForUpdate agar dua penyewa tidak mungkin memesan slot yang sama di waktu bersamaan. Selain itu, ada pengaman hapus kode 409 agar rak yang masih terikat kontrak aktif tidak bisa dihapus sembarangan, dan pelepasan rak wajib disetujui manajer. Berlanjut ke Klaster 2, perangkat yang dipasang langsung tercatat lengkap dengan validasi format MAC dan IP, pelacakan kabel Cross-Connect, pembuatan otomatis seluruh port panel OTB, hingga pengelolaan blok alamat IP atau IPAM yang juga menolak penghapusan subnet bila masih ada IP terpakai. Setelah ruang rak, perangkat, kabel, dan alamat IP tertata rapi, tantangan berikutnya adalah memantau kondisi suhu dan keamanan ruang peladen selama 24 jam pada Klaster 3."
+  > "Dari arsitektur tiga lapis tadi, sekarang kita masuk ke implementasi lima klaster Data Center Operations, dimulai dari fondasi fisiknya pada Klaster 1 dan Klaster 2. Di Klaster 1, sistem menata ruang fisik dari level gedung, ruangan, sampai posisi tiap slot rak U1 hingga U42 lewat tampilan visual RackVisualPicker di kiri bawah. Saat slot dipilih, sistem mengunci transaksi secara otomatis agar tidak terjadi pemesanan ganda, menolak penghapusan rak yang masih punya kontrak aktif, dan mewajibkan persetujuan manajer saat pelepasan rak. Setelah server mendapat tempat di rak, Klaster 2 mengatur cara server tersebut tersambung ke jaringan secara berurutan. Pertama, perangkat dan lubang port-nya didaftarkan dengan pengecekan otomatis format MAC dan IP. Kedua, jalur kabel fisiknya dicatat: kabel penghubung Cross-Connect ditarik dari port server menuju kotak panel serat optik atau OTB, dan langsung diikat ke nomor kontrak pelanggan seperti pada tampilan kanan bawah—jadi saat ada gangguan, teknisi langsung tahu ujung kabelnya milik siapa. Ketiga, agar server bisa berkomunikasi, modul IPAM membagi daftar alamat IP secara otomatis dari blok jaringan dan mencegah blok IP terhapus jika masih ada alamat yang aktif dipakai. Nah, setelah perangkat, kabel, dan IP sudah berjalan, tantangannya adalah menjaga ruang peladen tetap aman selama 24 jam lewat pemantauan suhu dan CCTV di Klaster 3."
 
 ### Slide 08 — Klaster 3: Deteksi Suhu Dua Arah ASHRAE & Siaran CCTV Aman (`P7`, latar `#F8FAFC`)
 - **Kicker:** `PEMANTAUAN NOC WAKTU NYATA • KLASTER 3`
