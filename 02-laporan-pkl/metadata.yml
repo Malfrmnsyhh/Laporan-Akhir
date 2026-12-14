@@ -23,12 +23,12 @@ preset: "upn-plk"
 csl: "ieee.csl"
 approval:
   city: "Surabaya"
-  date: "Desember 2026"
+  date: "14 Desember 2026"
   supervisors:
     - name: "Ardhon Rakhmadi, S.Tr.T., M.Kom."
       nip: "199108052024061002"
       role: "Dosen Pembimbing"
     - name: "M. Triman Prasodjo, S.T."
-      nip: "-"
+      nip: "11250203"
       role: "Pembimbing Lapangan (JTV)"
 ...
