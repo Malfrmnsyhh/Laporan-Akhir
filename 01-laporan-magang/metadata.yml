@@ -29,7 +29,7 @@ faculty: "FAKULTAS ILMU KOMPUTER"
 institution: "UNIVERSITAS PEMBANGUNAN NASIONAL \"VETERAN\" JAWA TIMUR"
 city: "Surabaya"
 year: "2026"
-date: "Desember 2026"
+date: "14 Desember 2026"
 
 logo: "gambar/01-profil/logo-upn.png"
 cover_logo_width: "4.5cm"
@@ -41,12 +41,12 @@ csl: "ieee.csl"
 # Lembar Pengesahan PKL Konversi (4 Kolom Tanda Tangan: Menyetujui 2 + Mengetahui 2)
 approval:
   heading: "LEMBAR PENGESAHAN PRAKTEK KERJA LAPANGAN KONVERSI"
-  exam_day: "........"      # [PERLU DIISI: Hari ujian seminar PKL, misal: Rabu]
-  exam_date: "........"     # [PERLU DIISI: Tanggal ujian, misal: 23]
-  exam_month: "Desember"    # [PERLU DIISI/KONFIRMASI: Bulan ujian]
+  exam_day: "Rabu"
+  exam_date: "16"
+  exam_month: "Desember"
   exam_year: "2026"
   city: "Surabaya"
-  date: "Desember 2026"
+  date: "16 Desember 2026"
   supervisors:
     - role: "Dosen Pembimbing"
       name: "Ardhon Rakhmadi, S.Tr.T., M.Kom."
