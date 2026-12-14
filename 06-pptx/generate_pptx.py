@@ -588,7 +588,7 @@ def build_slide_01(prs: Presentation, total_slides: int) -> None:
 
 
 # ==============================================================================
-# SLIDE 02 — Grid 2x2: Visi–Misi PT JTV & Mengapa Proyek MSDC ERP Dibangun
+# SLIDE 02 — Grid 2x2: Profil PT JTV & Alasan Proyek MSDC ERP Dibangun
 # ==============================================================================
 def build_slide_02(prs: Presentation, total_slides: int) -> None:
     slide = prs.slides.add_slide(prs.slide_layouts[6])
@@ -596,11 +596,12 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
     add_content_header(
         slide,
         "Profil Mitra & Latar Proyek",
-        "Visi–Misi PT JTV & Mengapa Proyek MSDC ERP Dibangun",
+        "Profil PT JTV & Alasan Proyek MSDC ERP Dibangun",
         2,
         total_slides,
     )
 
+    body_sz = 10.8
     cards = [
         {
             "x": 0.667,
@@ -610,30 +611,27 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
             "top_accent": None,
             "badge": "VISI",
             "badge_fill": C["navy"],
-            "title": "Visi PT JTV (Penyiaran & Infrastruktur TI)",
+            "bullet_color": C["navy"],
+            "title": "Visi PT JTV",
             "title_color": C["navy"],
             "paragraphs": [
                 {
                     "runs": [
-                        {
-                            "text": "Menjadi perusahaan media penyiaran regional pertama di Indonesia (Jawa Pos Group, 2001) sekaligus ",
-                            "size": 12.2,
-                            "color": C["ink_body"],
-                        },
-                        {
-                            "text": "penyedia infrastruktur TI terkemuka",
-                            "size": 12.2,
-                            "bold": True,
-                            "color": C["ink_dark"],
-                        },
-                        {
-                            "text": " yang adaptif, profesional, inovatif, dan berdaya saing di era transformasi digital.",
-                            "size": 12.2,
-                            "color": C["ink_body"],
-                        },
+                        {"text": "Pelopor ", "size": body_sz, "color": C["ink_body"]},
+                        {"text": "televisi swasta regional", "size": body_sz, "bold": True, "color": C["ink_dark"]},
+                        {"text": " pertama di Indonesia (Jawa Pos Group, sejak 2001).", "size": body_sz, "color": C["ink_body"]},
                     ],
-                    "line_spacing": 1.24,
-                }
+                    "line_spacing": 1.22,
+                    "space_after": 10,
+                },
+                {
+                    "runs": [
+                        {"text": "Bertransformasi menjadi media sekaligus ", "size": body_sz, "color": C["ink_body"]},
+                        {"text": "penyedia infrastruktur TI", "size": body_sz, "bold": True, "color": C["ink_dark"]},
+                        {"text": " yang inovatif dan berdaya saing.", "size": body_sz, "color": C["ink_body"]},
+                    ],
+                    "line_spacing": 1.22,
+                },
             ],
         },
         {
@@ -644,30 +642,27 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
             "top_accent": None,
             "badge": "MISI",
             "badge_fill": C["navy"],
-            "title": "Misi & Peran Strategis Mitra",
+            "bullet_color": C["navy"],
+            "title": "Misi Mitra",
             "title_color": C["navy"],
             "paragraphs": [
                 {
                     "runs": [
-                        {
-                            "text": "Menghadirkan penyiaran serta konten digital berkearifan lokal Jawa Timur, sekaligus ",
-                            "size": 12.2,
-                            "color": C["ink_body"],
-                        },
-                        {
-                            "text": "menyediakan fasilitas pusat data komersial",
-                            "size": 12.2,
-                            "bold": True,
-                            "color": C["ink_dark"],
-                        },
-                        {
-                            "text": " yang andal, aman, berstandar internasional, dan bertata kelola transparan.",
-                            "size": 12.2,
-                            "color": C["ink_body"],
-                        },
+                        {"text": "Menyajikan siaran dan konten digital yang dekat dengan ", "size": body_sz, "color": C["ink_body"]},
+                        {"text": "kearifan lokal Jawa Timur", "size": body_sz, "bold": True, "color": C["ink_dark"]},
+                        {"text": ".", "size": body_sz, "color": C["ink_body"]},
                     ],
-                    "line_spacing": 1.24,
-                }
+                    "line_spacing": 1.22,
+                    "space_after": 10,
+                },
+                {
+                    "runs": [
+                        {"text": "Menghadirkan layanan ", "size": body_sz, "color": C["ink_body"]},
+                        {"text": "pusat data komersial", "size": body_sz, "bold": True, "color": C["ink_dark"]},
+                        {"text": " yang andal, aman, dan dikelola secara transparan.", "size": body_sz, "color": C["ink_body"]},
+                    ],
+                    "line_spacing": 1.22,
+                },
             ],
         },
         {
@@ -678,30 +673,35 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
             "top_accent": C["orange"],
             "badge": "MSDC",
             "badge_fill": C["orange"],
-            "title": "Alasan Proyek Diberikan (Rintisan Bisnis MSDC)",
+            "bullet_color": C["orange"],
+            "title": "Mengapa Proyek Ini Diberikan?",
             "title_color": C["warm_ink"],
             "paragraphs": [
                 {
                     "runs": [
-                        {
-                            "text": "Merespons ",
-                            "size": 12.0,
-                            "color": C["ink_body"],
-                        },
-                        {
-                            "text": "Revolusi Industri 4.0 & diversifikasi usaha",
-                            "size": 12.0,
-                            "bold": True,
-                            "color": C["warm_ink"],
-                        },
-                        {
-                            "text": ", JTV merintis unit bisnis baru (startup internal) kolokasi Micro Scale Data Center (MSDC) di Graha Pena sehingga membutuhkan ekosistem ERP pusat data yang dibangun dari awal (greenfield).",
-                            "size": 12.0,
-                            "color": C["ink_body"],
-                        },
+                        {"text": "Merespons ", "size": body_sz, "color": C["ink_body"]},
+                        {"text": "transformasi digital", "size": body_sz, "bold": True, "color": C["warm_ink"]},
+                        {"text": ", JTV merintis unit bisnis baru (", "size": body_sz, "color": C["ink_body"]},
+                        {"text": "startup", "size": body_sz, "italic": True, "color": C["ink_body"]},
+                        {"text": " internal) berupa ", "size": body_sz, "color": C["ink_body"]},
+                        {"text": "sewa ruang server (", "size": body_sz, "bold": True, "color": C["warm_ink"]},
+                        {"text": "Micro Scale Data Center", "size": body_sz, "bold": True, "italic": True, "color": C["warm_ink"]},
+                        {"text": ")", "size": body_sz, "bold": True, "color": C["warm_ink"]},
+                        {"text": " di Graha Pena.", "size": body_sz, "color": C["ink_body"]},
                     ],
                     "line_spacing": 1.22,
-                }
+                    "space_after": 10,
+                },
+                {
+                    "runs": [
+                        {"text": "Karena lini usaha masih baru dan ", "size": body_sz, "color": C["ink_body"]},
+                        {"text": "belum ada sistem terpadu", "size": body_sz, "bold": True, "color": C["warm_ink"]},
+                        {"text": ", JTV menugaskan pembangunan ", "size": body_sz, "color": C["ink_body"]},
+                        {"text": "MSDC ERP dari nol", "size": body_sz, "bold": True, "color": C["warm_ink"]},
+                        {"text": ".", "size": body_sz, "color": C["ink_body"]},
+                    ],
+                    "line_spacing": 1.20,
+                },
             ],
         },
         {
@@ -710,35 +710,42 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
             "fill": C["soft_blue"],
             "border": "#CBD5E1",
             "top_accent": None,
-            "badge": "TIM3",
+            "badge": "TIM 3",
             "badge_fill": C["navy"],
-            "title": "Lingkup Penugasan & Batas Peran (Tim 3)",
+            "bullet_color": C["navy"],
+            "title": "Peran Saya di Proyek",
             "title_color": C["navy"],
             "paragraphs": [
                 {
                     "runs": [
-                        {
-                            "text": "Hibrida Unit IT Direktorat Teknik (Senin–Jumat hingga 14 Des 2026) sebagai ",
-                            "size": 12.0,
-                            "color": C["ink_dark"],
-                        },
-                        {
-                            "text": "Fullstack Developer",
-                            "size": 12.0,
-                            "bold": True,
-                            "color": C["navy"],
-                        },
-                        {
-                            "text": ": membangun Design System global, 5 klaster DC Ops (Laravel 12 + React 18), uji PHPUnit/Postman, dan kontrak API 4 modul mitra (selaras 3 MK teknis konversi).",
-                            "size": 12.0,
-                            "color": C["ink_dark"],
-                        },
+                        {"text": "Ditempatkan di ", "size": body_sz, "color": C["ink_dark"]},
+                        {"text": "Unit IT Direktorat Teknik", "size": body_sz, "bold": True, "color": C["navy"]},
+                        {"text": " (hibrida Senin–Jumat) sebagai ", "size": body_sz, "color": C["ink_dark"]},
+                        {"text": "Fullstack Developer", "size": body_sz, "bold": True, "italic": True, "color": C["navy"]},
+                        {"text": " ", "size": body_sz, "bold": True, "color": C["navy"]},
+                        {"text": "Tim 3", "size": body_sz, "bold": True, "color": C["navy"]},
+                        {"text": ".", "size": body_sz, "color": C["ink_dark"]},
                     ],
                     "line_spacing": 1.22,
-                }
+                    "space_after": 10,
+                },
+                {
+                    "runs": [
+                        {"text": "Fokus membangun ", "size": body_sz, "color": C["ink_dark"]},
+                        {"text": "standar tampilan lintas modul", "size": body_sz, "bold": True, "color": C["navy"]},
+                        {"text": " dan ", "size": body_sz, "color": C["ink_dark"]},
+                        {"text": "modul inti operasional ruang peladen", "size": body_sz, "bold": True, "color": C["navy"]},
+                        {"text": " (", "size": body_sz, "color": C["ink_dark"]},
+                        {"text": "Data Center Operations", "size": body_sz, "italic": True, "color": C["ink_dark"]},
+                        {"text": ") yang terhubung dengan tim lain.", "size": body_sz, "color": C["ink_dark"]},
+                    ],
+                    "line_spacing": 1.20,
+                },
             ],
         },
     ]
+
+    from pptx.oxml.xmlchemy import OxmlElement
 
     cw, ch = 5.812, 2.22
     for c in cards:
@@ -758,20 +765,20 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
             add_rect(slide, c["x"] + 0.24, c["y"] + 0.01, cw - 0.48, 0.055, fill=c["top_accent"])
 
         add_icon_badge(
-            slide, c["x"] + 0.28, c["y"] + 0.26, 0.40, c["badge"], c["badge_fill"], font_size=9.0
+            slide, c["x"] + 0.28, c["y"] + 0.24, 0.42, c["badge"], c["badge_fill"], font_size=8.8
         )
         add_textbox(
             slide,
-            c["x"] + 0.80,
-            c["y"] + 0.25,
-            cw - 1.06,
-            0.40,
+            c["x"] + 0.82,
+            c["y"] + 0.24,
+            cw - 1.08,
+            0.42,
             [
                 {
                     "runs": [
                         {
                             "text": c["title"],
-                            "size": 14.8,
+                            "size": 15.0,
                             "bold": True,
                             "color": c["title_color"],
                         }
@@ -781,29 +788,44 @@ def build_slide_02(prs: Presentation, total_slides: int) -> None:
             valign=MSO_ANCHOR.MIDDLE,
             margin=(0, 0, 0, 0),
         )
-        add_textbox(
+        tb = add_textbox(
             slide,
-            c["x"] + 0.28,
+            c["x"] + 0.26,
             c["y"] + 0.78,
-            cw - 0.56,
-            1.30,
+            cw - 0.50,
+            1.34,
             c["paragraphs"],
             valign=MSO_ANCHOR.TOP,
             margin=(0, 0, 0, 0),
         )
+        bullet_hex = c["bullet_color"].lstrip("#")
+        for p in tb.text_frame.paragraphs:
+            pPr = p._p.get_or_add_pPr()
+            pPr.set("marL", str(int(Inches(0.18))))
+            pPr.set("indent", str(-int(Inches(0.18))))
+            buClr = OxmlElement("a:buClr")
+            srgb = OxmlElement("a:srgbClr")
+            srgb.set("val", bullet_hex)
+            buClr.append(srgb)
+            pPr.append(buClr)
+            buChar = OxmlElement("a:buChar")
+            buChar.set("char", "•")
+            pPr.append(buChar)
 
     add_speaker_notes(
         slide,
-        "PT Jawa Pos Media Televisi atau JTV dikenal sebagai stasiun televisi swasta regional pertama "
-        "di Indonesia di bawah Jawa Pos Group yang berdiri sejak 2001 dengan karakter lokal Jawa Timur. "
-        "Sejalan dengan visi dan misinya di tengah percepatan transformasi digital serta Revolusi Industri 4.0, "
-        "JTV melakukan diversifikasi usaha di luar penyiaran dengan merintis unit bisnis baru—layaknya "
-        "startup internal—berupa layanan kolokasi Micro Scale Data Center (MSDC) di Graha Pena Surabaya. "
-        "Karena fasilitas ini merupakan lini bisnis baru, JTV menugaskan tim magang membangun ekosistem ERP "
-        "pusat data dari awal. Dalam penugasan hibrida Senin sampai Jumat hingga 14 Desember 2026 di Unit IT "
-        "Direktorat Teknik, saya berperan sebagai Fullstack Developer Tim 3 yang membangun Design System "
-        "global, 5 klaster Data Center Operations berbasis Laravel 12 dan React 18, pengujian PHPUnit dan "
-        "Postman, serta integrasi kontrak API lintas 4 modul mitra—selaras dengan tiga mata kuliah teknis konversi.",
+        "Sebelum masuk ke teknis sistem, saya ingin menjelaskan singkat profil mitra dan alasan "
+        "proyek ini ada. PT Jawa Pos Media Televisi atau JTV adalah televisi swasta regional "
+        "pertama di Indonesia di bawah Jawa Pos Group yang berdiri sejak 2001. Seiring perkembangan "
+        "teknologi digital, JTV tidak hanya berhenti di penyiaran televisi—mereka merintis lini "
+        "bisnis baru, semacam startup internal di Graha Pena Surabaya, yaitu layanan penyewaan "
+        "ruang server atau Micro Scale Data Center (MSDC). Nah, karena bisnis pusat data ini masih "
+        "baru dirintis, JTV belum punya aplikasi terpadu untuk mengelolanya. Dari situlah proyek ini "
+        "diberikan kepada kami untuk membangun ekosistem MSDC ERP dari nol. Di Unit IT Direktorat "
+        "Teknik JTV, saya tergabung di Tim 3 sebagai Fullstack Developer. Fokus utama saya ada dua: "
+        "membuat standar tampilan agar aplikasi lintas tim seragam, dan membangun penuh modul inti "
+        "operasional ruang peladen dari sisi tampilan hingga server. Lalu, kendala apa saja di "
+        "lapangan yang harus diselesaikan sistem baru ini? Mari kita lihat di slide berikutnya.",
     )
 
 
@@ -1224,7 +1246,7 @@ def build_slide_04(prs: Presentation, total_slides: int) -> None:
         if idx < len(stacks) - 1:
             add_rect(slide, lx + 0.22, ry + 0.59, lw - 0.44, 0.012, fill=C["border"])
 
-    # --- KOLOM KANAN: Keselarasan 6 MK Konversi MG220 (x=6.707, w=5.96) ---
+    # --- KOLOM KANAN: Keselarasan 3 MK Teknis Inti Konversi MG220 (x=6.707, w=5.96) ---
     rx, rw = lx + lw + 0.28, CONTENT_W - lw - 0.28
     add_textbox(
         slide,
@@ -1301,16 +1323,12 @@ def build_slide_04(prs: Presentation, total_slides: int) -> None:
             C["cyan"],
             "Kontrak RESTful API /api/v1/, keamanan OAuth2/RBAC/API-Key, integrasi 4 modul mitra, & uji Postman.",
         ),
-        (
-            "IF221129 • 1381 • 1379",
-            "PKL, Magang Industri I & Seminar Hasil",
-            C["ink_muted"],
-            ">1.000 jam hibrida JTV, kolaborasi Git lintas tim, validasi UAT staging (8/8), laporan akhir & sidang.",
-        ),
     ]
+    # 3 kartu diselaraskan presisi dari y=1.82 hingga y=6.18 (sejajar bawah Kartu Tech Stack kiri)
+    # 3 * 1.34 + 2 * 0.17 = 4.36 in -> 1.82 + 4.36 = 6.18 in
     for idx, (code, title, accent, body) in enumerate(courses):
-        cy = 1.80 + idx * 1.12
-        ch = 1.00
+        cy = 1.82 + idx * 1.51
+        ch = 1.34
         add_rect(
             slide,
             rx,
@@ -1324,25 +1342,25 @@ def build_slide_04(prs: Presentation, total_slides: int) -> None:
             radius=0.09,
         )
         # Aksen strip kiri
-        add_rect(slide, rx, cy + 0.14, 0.07, ch - 0.28, fill=accent, rounded=True, radius=0.45)
+        add_rect(slide, rx, cy + 0.18, 0.07, ch - 0.36, fill=accent, rounded=True, radius=0.45)
         add_textbox(
             slide,
-            rx + 0.20,
-            cy + 0.10,
-            rw - 0.34,
-            0.28,
+            rx + 0.22,
+            cy + 0.20,
+            rw - 0.38,
+            0.32,
             [
                 {
                     "runs": [
                         {
                             "text": f"{title}  ",
-                            "size": 12.2,
+                            "size": 12.8,
                             "bold": True,
                             "color": C["navy"],
                         },
                         {
                             "text": f"({code})",
-                            "size": 9.8,
+                            "size": 10.2,
                             "bold": True,
                             "color": accent,
                             "font": FONT_MONO,
@@ -1355,20 +1373,20 @@ def build_slide_04(prs: Presentation, total_slides: int) -> None:
         )
         add_textbox(
             slide,
-            rx + 0.20,
-            cy + 0.40,
-            rw - 0.34,
-            0.52,
+            rx + 0.22,
+            cy + 0.56,
+            rw - 0.38,
+            0.62,
             [
                 {
                     "runs": [
                         {
                             "text": body,
-                            "size": 10.6,
+                            "size": 11.2,
                             "color": C["ink_body"],
                         }
                     ],
-                    "line_spacing": 1.16,
+                    "line_spacing": 1.24,
                 }
             ],
             valign=MSO_ANCHOR.TOP,
@@ -1489,7 +1507,7 @@ def build_slide_04(prs: Presentation, total_slides: int) -> None:
         "dengan MySQL 8, OAuth2 Passport, serta MediaMTX dan hls.js untuk siaran CCTV. Untuk pengujian "
         "dan kolaborasi, saya memakai PHPUnit, Postman, dan Git. Seluruh tahapan kerja dari analisis "
         "kebutuhan, perancangan UI/UX, implementasi fullstack, integrasi API, hingga pengujian ini "
-        "selaras langsung dengan enam mata kuliah konversi paket MG220 sebesar 20 SKS, terutama "
+        "selaras langsung dengan mata kuliah konversi paket MG220 sebesar 20 SKS, khususnya "
         "Analisis Kebutuhan, Pemrograman Framework, dan Pemrograman API.",
     )
 
@@ -2134,34 +2152,83 @@ def build_slide_07(prs: Presentation, total_slides: int) -> None:
     add_content_header(
         slide,
         "Implementasi Inti • Klaster 1 & 2",
-        "Klaster 1 & 2: Menata Ruang Rak 42U, Jalur Kabel, dan Alamat IP",
+        "Klaster 1 & 2: Penataan Ruang Rak 42U, Jalur Kabel, dan Alamat IP",
         7,
         total_slides,
     )
 
+    from pptx.oxml.xmlchemy import OxmlElement
+
     # 2 Kartu Atas (y=1.38..3.74, h=2.36)
     cy, ch, cw, gap = 1.38, 2.36, 5.86, 0.28
+    pt_sz = 10.2
     cards = [
         {
             "x": MARGIN_X,
             "badge": "K1",
             "accent": C["orange"],
-            "title": "Klaster 1 — Fasilitas Fisik & Rak 42U (ANSI/TIA-942-C)",
-            "points": [
-                "Pemetaan bertingkat Gedung, Ruangan, hingga slot rak U1–U42 melalui RackVisualPicker interaktif.",
-                "Penguncian transaksi basis data (lockForUpdate) mencegah dua penyewa memesan slot yang sama bersamaan.",
-                "Pengaman hapus (Delete Guard 409) menolak penghapusan aset terikat kontrak; lepas rak wajib disetujui manajer.",
+            "title": "Fasilitas Fisik & Rak 42U (ANSI/TIA-942-C)",
+            "paragraphs": [
+                {
+                    "runs": [
+                        {"text": "Peta Rak Interaktif: ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                        {"text": "Menata Gedung, Ruangan, hingga slot rak U1–U42 lewat tampilan visual ", "size": pt_sz, "color": C["ink_body"]},
+                        {"text": "RackVisualPicker", "size": pt_sz, "italic": True, "color": C["ink_body"]},
+                        {"text": ".", "size": pt_sz, "color": C["ink_body"]},
+                    ],
+                    "space_after": 6,
+                    "line_spacing": 1.16,
+                },
+                {
+                    "runs": [
+                        {"text": "Cegah Pesan Ganda: ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                        {"text": "Sistem mengunci slot otomatis saat transaksi agar dua pelanggan tidak memesan ruang yang sama.", "size": pt_sz, "color": C["ink_body"]},
+                    ],
+                    "space_after": 6,
+                    "line_spacing": 1.16,
+                },
+                {
+                    "runs": [
+                        {"text": "Pengaman Aset: ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                        {"text": "Rak yang masih terikat kontrak ditolak dihapus otomatis (", "size": pt_sz, "color": C["ink_body"]},
+                        {"text": "409", "size": pt_sz, "bold": True, "font": FONT_MONO, "color": C["orange"]},
+                        {"text": "); pelepasan rak wajib disetujui manajer.", "size": pt_sz, "color": C["ink_body"]},
+                    ],
+                    "line_spacing": 1.16,
+                },
             ],
         },
         {
             "x": MARGIN_X + cw + gap,
             "badge": "K2",
             "accent": C["navy"],
-            "title": "Klaster 2 — Perangkat, Port, Kabel & IP (IPAM)",
-            "points": [
-                "Pendaftaran perangkat terhubung referensi aset keuangan serta validasi otomatis format alamat MAC dan IP.",
-                "Pelacakan kabel Cross-Connect tertaut kontrak pelanggan serta pembuatan otomatis seluruh port panel serat optik (OTB).",
-                "Pembuatan daftar alamat IP otomatis dari blok jaringan (CIDR) dengan pengaman tolak hapus jika masih ada IP aktif (409).",
+            "title": "Alur Konektivitas: Perangkat, Kabel, & Alamat IP",
+            "paragraphs": [
+                {
+                    "runs": [
+                        {"text": "1. Perangkat & Port: ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                        {"text": "Mencatat server terpasang beserta lubang port-nya dengan pengecekan otomatis format MAC dan IP.", "size": pt_sz, "color": C["ink_body"]},
+                    ],
+                    "space_after": 5,
+                    "line_spacing": 1.15,
+                },
+                {
+                    "runs": [
+                        {"text": "2. Kabel Cross-Connect & Panel OTB: ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                        {"text": "Mencatat jalur kabel penghubung dari port server menuju panel serat optik (OTB) yang langsung tertaut kontrak pelanggan.", "size": pt_sz, "color": C["ink_body"]},
+                    ],
+                    "space_after": 5,
+                    "line_spacing": 1.15,
+                },
+                {
+                    "runs": [
+                        {"text": "3. Alamat IP (IPAM): ", "size": pt_sz, "bold": True, "color": C["navy"]},
+                        {"text": "Membagi daftar alamat IP otomatis dari blok jaringan, dan menolak hapus jika masih ada IP yang aktif dipakai (", "size": pt_sz, "color": C["ink_body"]},
+                        {"text": "409", "size": pt_sz, "bold": True, "font": FONT_MONO, "color": C["navy"]},
+                        {"text": ").", "size": pt_sz, "color": C["ink_body"]},
+                    ],
+                    "line_spacing": 1.15,
+                },
             ],
         },
     ]
@@ -2181,44 +2248,46 @@ def build_slide_07(prs: Presentation, total_slides: int) -> None:
             radius=0.08,
         )
         add_rect(slide, cx + 0.18, cy, cw - 0.36, 0.055, fill=c["accent"])
-        add_icon_badge(slide, cx + 0.20, cy + 0.18, 0.34, c["badge"], c["accent"], font_size=10.5)
+        add_icon_badge(slide, cx + 0.20, cy + 0.17, 0.34, c["badge"], c["accent"], font_size=10.5)
         add_textbox(
             slide,
             cx + 0.62,
-            cy + 0.15,
+            cy + 0.14,
             cw - 0.80,
             0.38,
             [{"runs": [{"text": c["title"], "size": 12.6, "bold": True, "color": C["navy"]}]}],
             valign=MSO_ANCHOR.MIDDLE,
             margin=(0, 0, 0, 0),
         )
-        paras = [
-            {
-                "runs": [
-                    {"text": "• ", "size": 10.6, "bold": True, "color": c["accent"]},
-                    {"text": pt, "size": 10.4, "color": C["ink_body"]},
-                ],
-                "space_after": 5,
-                "line_spacing": 1.15,
-            }
-            for pt in c["points"]
-        ]
-        add_textbox(
+        tb = add_textbox(
             slide,
             cx + 0.20,
-            cy + 0.60,
+            cy + 0.58,
             cw - 0.40,
-            ch - 0.70,
-            paras,
+            ch - 0.66,
+            c["paragraphs"],
             valign=MSO_ANCHOR.TOP,
             margin=(0, 0, 0, 0),
         )
+        bullet_hex = c["accent"].lstrip("#")
+        for p in tb.text_frame.paragraphs:
+            pPr = p._p.get_or_add_pPr()
+            pPr.set("marL", str(int(Inches(0.16))))
+            pPr.set("indent", str(-int(Inches(0.16))))
+            buClr = OxmlElement("a:buClr")
+            srgb = OxmlElement("a:srgbClr")
+            srgb.set("val", bullet_hex)
+            buClr.append(srgb)
+            pPr.append(buClr)
+            buChar = OxmlElement("a:buChar")
+            buChar.set("char", "•")
+            pPr.append(buChar)
 
     # 2 Screenshot Bawah (y=3.90..6.96, h=3.06)
     iy, ih = 3.90, 3.06
     shots = [
         (MARGIN_X, "PPT-K1-03", "Pemilih Slot Rak 42U Interaktif (RackVisualPicker)"),
-        (MARGIN_X + cw + gap, "PPT-K2-02", "Katalog Cross-Connect Tertaut Kontrak & IPAM"),
+        (MARGIN_X + cw + gap, "PPT-K2-02", "Katalog Kabel Cross-Connect Tertaut Panel OTB & Kontrak"),
     ]
     for sx, aid, cap in shots:
         add_picture_fit(
@@ -2247,18 +2316,22 @@ def build_slide_07(prs: Presentation, total_slides: int) -> None:
 
     add_speaker_notes(
         slide,
-        "Dari alur arsitektur tiga lapis tadi, mari kita lihat langsung implementasinya di lima klaster "
-        "Data Center Operations, dimulai dari fondasi fisiknya pada Klaster 1 dan Klaster 2. Pada "
-        "Klaster 1, saya memetakan hierarki gedung, ruangan, hingga tiap slot rak U1 sampai U42 lewat "
-        "pemilih visual interaktif RackVisualPicker. Saat alokasi disimpan, sistem mengunci baris basis "
-        "data dengan lockForUpdate agar dua penyewa tidak mungkin memesan slot yang sama di waktu "
-        "bersamaan. Selain itu, ada pengaman hapus kode 409 agar rak yang masih terikat kontrak aktif "
-        "tidak bisa dihapus sembarangan, dan pelepasan rak wajib disetujui manajer. Berlanjut ke Klaster "
-        "2, perangkat yang dipasang langsung tercatat lengkap dengan validasi format MAC dan IP, "
-        "pelacakan kabel Cross-Connect, pembuatan otomatis seluruh port panel OTB, hingga pengelolaan "
-        "blok alamat IP atau IPAM yang juga menolak penghapusan subnet bila masih ada IP terpakai. "
-        "Setelah ruang rak, perangkat, kabel, dan alamat IP tertata rapi, tantangan berikutnya adalah "
-        "memantau kondisi suhu dan keamanan ruang peladen selama 24 jam pada Klaster 3.",
+        "Dari arsitektur tiga lapis tadi, sekarang kita masuk ke implementasi lima klaster Data "
+        "Center Operations, dimulai dari fondasi fisiknya pada Klaster 1 dan Klaster 2. Di Klaster 1, "
+        "sistem menata ruang fisik dari level gedung, ruangan, sampai posisi tiap slot rak U1 hingga "
+        "U42 lewat tampilan visual RackVisualPicker di kiri bawah. Saat slot dipilih, sistem mengunci "
+        "transaksi secara otomatis agar tidak terjadi pemesanan ganda, menolak penghapusan rak yang "
+        "masih punya kontrak aktif, dan mewajibkan persetujuan manajer saat pelepasan rak. Setelah "
+        "server mendapat tempat di rak, Klaster 2 mengatur cara server tersebut tersambung ke jaringan "
+        "secara berurutan. Pertama, perangkat dan lubang port-nya didaftarkan dengan pengecekan otomatis "
+        "format MAC dan IP. Kedua, jalur kabel fisiknya dicatat: kabel penghubung Cross-Connect "
+        "ditarik dari port server menuju kotak panel serat optik atau OTB, dan langsung diikat ke "
+        "nomor kontrak pelanggan seperti pada tampilan kanan bawah—jadi saat ada gangguan, teknisi "
+        "langsung tahu ujung kabelnya milik siapa. Ketiga, agar server bisa berkomunikasi, modul IPAM "
+        "membagi daftar alamat IP secara otomatis dari blok jaringan dan mencegah blok IP terhapus "
+        "jika masih ada alamat yang aktif dipakai. Nah, setelah perangkat, kabel, dan IP sudah "
+        "berjalan, tantangannya adalah menjaga ruang peladen tetap aman selama 24 jam lewat "
+        "pemantauan suhu dan CCTV di Klaster 3.",
     )
 
 
