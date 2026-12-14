@@ -34,3 +34,15 @@ Ringkasan catatan aktivitas mingguan selama 20 minggu pelaksanaan Praktik Lapang
 Sebagai bukti evaluasi kinerja dari mitra industri untuk memenuhi ketentuan administratif Seminar Hasil Merdeka Belajar I (*IF221379*) pada Program Studi Informatika Universitas Pembangunan Nasional "Veteran" Jawa Timur, bagian ini melampirkan pindaian resmi **Daftar Nilai Pelaksanaan Seminar Hasil PKL (Divisi IT)** yang diterbitkan oleh PT Jawa Pos Media Televisi (JTV) Surabaya pada 10 Desember 2026. Dokumen penilaian atas nama Muhammad Akmal Firmansyah (NPM 24081010291) tersebut merinci capaian tiga mata kuliah teknis pada paket konversi *MG220*, yakni Analisis Kebutuhan (93), Pemrograman Framework (93), dan Pemrograman API (93), dengan nilai rata-rata 93 serta predikat huruf mutu A. Lembar penilaian tersebut disahkan dengan tanda tangan basah dan stempel resmi perusahaan oleh Pembimbing Lapangan, Bapak M. Triman Prasodjo (NIP. 11250203), sebagaimana ditampilkan pada Gambar 6.1. Adapun berkas pelengkap cetak lainnya berupa Transkrip Nilai Akademik Universitas terbaru dan Sertifikat Penyelesaian Magang Mandiri disertakan pada jilid cetak akhir setelah diterbitkan resmi pada penutupan periode magang (23 Desember 2026).
 
 ![Daftar Nilai Pelaksanaan Seminar Hasil PKL Divisi IT PT Jawa Pos Media Televisi (JTV)](gambar/berkas-bab4/Transkrip-nilai.jpeg){width=65%}
+
+## Lampiran C. Surat Penerimaan Magang (*Letter of Acceptance* / LoA)
+
+Salinan resmi surat *Balasan Permohonan Magang* (*Letter of Acceptance* / LoA) yang diterbitkan oleh PT Jawapos Media Televisi (JTV) di Surabaya pada tanggal 20 Agustus 2026 dilampirkan sebagai bukti legalitas penerimaan penugasan magang pada bagian Teknologi Informasi. Dokumen yang ditujukan kepada Koordinator Program Studi Informatika UPN "Veteran" Jawa Timur, Ibu Dr. Intan Yuniar Purbasari, S.Kom., M.Sc., tersebut menetapkan penerimaan Muhammad Akmal Firmansyah (NPM 24081010291) untuk periode magang hingga 23 Desember 2026 dan disahkan oleh Ibu Iffah Maryam selaku pejabat Umum & HRD PT Jawapos Media Televisi, sebagaimana ditampilkan pada Gambar 6.2.
+
+![Lampiran Surat Penerimaan Magang (*Letter of Acceptance*) dari PT Jawa Pos Media Televisi (JTV)](gambar/berkas-bab4/LOA.png){width=65%}
+
+## Lampiran D. Perjanjian Kerja Sama (*Memorandum of Agreement* / MoA)
+
+Salinan resmi dokumen Perjanjian Kerja Sama (*Memorandum of Agreement* / MoA) bidang pendidikan, penelitian, dan pengabdian kepada masyarakat bernomor *015/UN63.7/PKS/2024* dan *006/PKS/JTV/II/2024* dilampirkan sebagai payung hukum kemitraan antara Fakultas Ilmu Komputer Universitas Pembangunan Nasional "Veteran" Jawa Timur (diwakili Dekan Prof. Dr. Ir. Novirina Hendrasarie, M.T.) dan PT Jawapos Media Televisi (diwakili Direktur Ibu Rina Prabawati) yang ditandatangani pada 26 Februari 2024, sebagaimana ditampilkan pada Gambar 6.3.
+
+![Lampiran Perjanjian Kerja Sama (*Memorandum of Agreement*) antara Fakultas Ilmu Komputer UPN "Veteran" Jawa Timur dan PT Jawa Pos Media Televisi (JTV)](gambar/berkas-bab4/MoA.png){width=65%}
