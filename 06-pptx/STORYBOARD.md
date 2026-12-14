@@ -167,20 +167,22 @@
 ### Slide 08 — Klaster 3: Deteksi Suhu Dua Arah ASHRAE & Siaran CCTV Aman (`P7`, latar `#F8FAFC`)
 - **Kicker:** `PEMANTAUAN NOC WAKTU NYATA • KLASTER 3`
 - **Judul:** Klaster 3: Deteksi Suhu Dua Arah ASHRAE & Siaran CCTV Aman
-- **2 Kartu Atas (Dilengkapi 3 Lencana Status `Normal` / `Warning` / `Critical`):**
-  - **Dasbor NOC & Suhu Dua Arah (*ASHRAE TC 9.9*):**
-    - Memantau rentang ideal `18–27 °C` & kelembapan `40–60%`, lengkap dengan daftar teknisi piket dari modul *HR*.
-    - Mendeteksi bahaya dua arah: terlalu panas sekaligus terlalu dingin/kering (contoh `RACK-00004` di `14 °C / 25%` berstatus *Critical*).
-    - Menyaring peringatan ganda (*deduplikasi*) agar operator tidak dibanjiri notifikasi berulang.
-  - **Pemantauan CCTV Langsung (*HLS*) & Pengamanan Tautan:**
-    - Aliran video kamera dipisah lewat server media (*MediaMTX*) ke format web (*HLS*) agar beban peladen utama tetap ringan.
-    - Pemutar *HlsPlayer* dimuat hanya saat dibuka (*lazy-load*) dengan batas maksimal 4 kamera bersamaan.
-    - Proteksi *Anti-SSRF* memblokir tautan ilegal, sementara alamat asli kamera dienkripsi (*AES-256*) dan disamarkan di layar.
+- **2 Kartu Atas:**
+  - **Dasbor NOC & Alur Suhu Dua Arah (*ASHRAE TC 9.9*):**
+    - *3 Lencana Status:* `• Normal (18–27 °C)` | `• Warning (Mendekati Batas)` | `• Critical (Bahaya)`
+    - **Alur Sensor IoT → API:** Sensor rak mengirim data suhu & kelembapan via API (`X-API-Key`) ke Laravel, lalu dasbor React memuat ringkasannya tiap 15 detik otomatis.
+    - **Deteksi Dua Arah (ASHRAE):** Mengawasi rentang `18–27 °C` & `40–60% RH`—mendeteksi terlalu panas maupun terlalu dingin/kering (misal `RACK-00004`: `14 °C / 25%` *Critical*).
+    - **Anti Banjir Alarm & Piket:** Menyaring peringatan berulang (*deduplikasi*) dan menampilkan jadwal teknisi piket dari modul *HR*.
+  - **Pemantauan CCTV HLS & Pemisahan Beban Server:**
+    - *Strip Alur:* `Kamera RTMP → MediaMTX (HLS) → Browser  •  Laravel: Metadata & Keamanan`
+    - **Laravel Tidak Memproses Video:** Video diubah ke format web (*HLS `.m3u8`*) oleh *MediaMTX*; Laravel hanya mengirim JSON alamat putar, lalu *browser* mengambil video langsung dari *MediaMTX*.
+    - **Pemutar Ringan (Lazy-Load):** Komponen *HlsPlayer* baru dimuat saat dibuka (maks. 4 kamera serentak) agar *browser* operator tidak berat.
+    - **Keamanan Tautan (Anti-SSRF):** Memblokir alamat ilegal lewat validasi server, mengenkripsi URL asli (*AES-256*), dan menyamarkannya di layar.
 - **2 Screenshot Bawah:**
   - `PPT-K3-01` (`../01-laporan-magang/gambar/03-dc-ops/k3-dashboard-telemetri.png`) — *Dasbor Telemetri Seluruh Rak (Dual-Bounds ASHRAE TC 9.9)*
   - `PPT-K3-03` (`../01-laporan-magang/gambar/03-dc-ops/k3-cctv-hls-modal.png`) — *Pemutar CCTV HLS dengan URL Tersamar & Proteksi Anti-SSRF*
 - **Speaker Notes (Bridge Slide 07 → Slide 09):**
-  > "Setelah perangkat dan jaringan terpasang rapi di Klaster 1 dan 2, ruang peladen harus dipantau tanpa henti oleh operator NOC pada Klaster 3. Di sisi kiri, dasbor telemetri memantau suhu dan kelembapan mengacu standar ASHRAE TC 9.9 secara dua arah—bukan hanya saat terlalu panas, tetapi juga saat terlalu dingin atau terlalu kering agar terhindar dari kondensasi dan listrik statis. Seperti terlihat pada layar kiri bawah, RACK-00004 yang berada di 14 derajat Celsius dan kelembapan 25 persen langsung ditandai Critical, disertai penyaring notifikasi agar alarm yang sama tidak membanjiri operator, sekaligus menampilkan daftar teknisi piket dari modul HR. Di sisi kanan, pemantauan CCTV tidak membebani server utama karena video diproses terpisah oleh MediaMTX ke format HLS yang baru dimuat ketika operator membuka pemutarnya. Untuk keamanan, sistem menerapkan Anti-SSRF guna memblokir tautan mencurigakan serta mengenkripsi dan menyamarkan URL kamera di layar. Ketika ruang peladen sudah terpantau stabil dan pesanan pelanggan mulai berjalan, teknisi membutuhkan alur tiket layanan, perintah kerja, tagihan, dan surat resmi yang tertib pada Klaster 4."
+  > "Setelah perangkat dan kabel terpasang rapi di Klaster 1 dan 2, ruang peladen harus dipantau 24 jam oleh operator NOC pada Klaster 3. Pertama, di sisi kiri untuk pemantauan suhu, alur datanya berjalan otomatis: sensor IoT di tiap rak—atau input manual sebagai cadangan—mengirim data suhu dan kelembapan dalam format JSON ke API Laravel memakai kunci X-API-Key. Laravel langsung mengevaluasi angka tersebut berdasarkan standar ASHRAE TC 9.9 secara dua arah, bukan hanya saat terlalu panas tetapi juga saat terlalu dingin atau kering—contohnya RACK-00004 di 14 derajat Celsius dan kelembapan 25 persen yang langsung berstatus Critical. Selanjutnya, dasbor React mengambil ringkasan data dari API tiap 15 detik di latar belakang, lengkap dengan penyaring alarm berulang dan daftar teknisi piket dari modul HR. Kedua, di sisi kanan untuk pemantauan CCTV, arsitekturnya sengaja dipisah agar tidak membebani server Laravel. Kamera mengirim siaran mentah lewat RTMP ke server media terpisah bernama MediaMTX, lalu MediaMTX yang mengubahnya menjadi format HLS berekstensi .m3u8 agar bisa diputar di browser. Jadi, backend Laravel sama sekali tidak memproses gambar atau video—Laravel hanya menyimpan data kamera, mengecek keamanannya dengan proteksi Anti-SSRF dan enkripsi AES-256, lalu mengirimkan teks JSON berisi alamat putar HLS ke frontend. Setelah itu, browser operator melalui HlsPlayer menarik aliran video langsung dari MediaMTX dengan metode lazy-load maksimal 4 kamera sekaligus. Ketika ruang peladen sudah terpantau aman, selanjutnya kita lihat bagaimana teknisi menangani tiket, perintah kerja, dan tagihan pelanggan pada Klaster 4."
 
 ### Slide 09 — Klaster 4: Menyatukan Tiket Layanan, Perintah Kerja, Tagihan, & Surat DC (`P8`, latar `#FFFFFF`)
 - **Kicker:** `OPERASIONAL & ADMINISTRASI • KLASTER 4`
