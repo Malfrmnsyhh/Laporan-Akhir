@@ -10,6 +10,7 @@
 --  - Daftar Isi (termasuk Lampiran 1-4), Daftar Tabel, dan Daftar Gambar terisi penuh (bukan kosong)
 
 local bab = 0
+local in_appendix = false
 local sub = 0
 local subsub = 0
 local fig_num = 0
@@ -277,6 +278,7 @@ local function process_header(el, idx_counter)
   if is_unnumbered(el) then
     if el.level == 1 then
       -- Selaras dengan template.typ: reset counter gambar/tabel di setiap heading level 1
+      in_appendix = (utf8_upper(title) == "LAMPIRAN")
       fig_num = 0
       tbl_num = 0
       toc_entries[#toc_entries + 1] = { level = 1, id = bm_name, text = utf8_upper(title) }
@@ -291,6 +293,7 @@ local function process_header(el, idx_counter)
   end
 
   if el.level == 1 then
+    in_appendix = false
     bab = bab + 1
     sub = 0
     subsub = 0
@@ -367,14 +370,14 @@ local function process_table(el)
   end
 
   if el.caption and el.caption.long and #el.caption.long > 0 then
-    local ch = bab > 0 and bab or 1
+    local ch_str = in_appendix and "L" or tostring(bab > 0 and bab or 1)
     tbl_num = tbl_num + 1
-    local bm_name = string.format("tbl_%d_%d", ch, tbl_num)
-    local plain_cap = prepend_caption_prefix(el.caption.long, "Tabel", "Tabel", ch, tbl_num, bm_name)
+    local bm_name = string.format("tbl_%s_%d", ch_str, tbl_num)
+    local plain_cap = prepend_caption_prefix(el.caption.long, "Tabel", "Tabel", ch_str, tbl_num, bm_name)
     if plain_cap then
       tbl_entries[#tbl_entries + 1] = {
         id = bm_name,
-        label = string.format("Tabel %d.%d", ch, tbl_num),
+        label = string.format("Tabel %s.%d", ch_str, tbl_num),
         text = plain_cap,
       }
     end
@@ -384,14 +387,14 @@ end
 
 local function process_figure(el)
   if el.caption and el.caption.long and #el.caption.long > 0 then
-    local ch = bab > 0 and bab or 1
+    local ch_str = in_appendix and "L" or tostring(bab > 0 and bab or 1)
     fig_num = fig_num + 1
-    local bm_name = string.format("fig_%d_%d", ch, fig_num)
-    local plain_cap = prepend_caption_prefix(el.caption.long, "Gambar", "Gambar", ch, fig_num, bm_name)
+    local bm_name = string.format("fig_%s_%d", ch_str, fig_num)
+    local plain_cap = prepend_caption_prefix(el.caption.long, "Gambar", "Gambar", ch_str, fig_num, bm_name)
     if plain_cap then
       fig_entries[#fig_entries + 1] = {
         id = bm_name,
-        label = string.format("Gambar %d.%d", ch, fig_num),
+        label = string.format("Gambar %s.%d", ch_str, fig_num),
         text = plain_cap,
       }
     end

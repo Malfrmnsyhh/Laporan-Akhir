@@ -65,19 +65,29 @@ $endif$
   }
 })
 
+#let in-appendix = state("in-appendix", false)
+
 #show figure.where(kind: image): set figure(
   supplement: [Gambar],
   numbering: it => {
-    let ch = counter(heading).get().at(0, default: 1)
-    str(ch) + "." + str(it)
+    if in-appendix.get() {
+      "L." + str(it)
+    } else {
+      let ch = counter(heading).get().at(0, default: 1)
+      str(ch) + "." + str(it)
+    }
   }
 )
 
 #show figure.where(kind: table): set figure(
   supplement: [Tabel],
   numbering: it => {
-    let ch = counter(heading).get().at(0, default: 1)
-    str(ch) + "." + str(it)
+    if in-appendix.get() {
+      "L." + str(it)
+    } else {
+      let ch = counter(heading).get().at(0, default: 1)
+      str(ch) + "." + str(it)
+    }
   }
 )
 
@@ -92,6 +102,11 @@ $endif$
 #set math.equation(numbering: it => "(" + str(counter(heading).get().at(0, default: 1)) + "." + str(it) + ")")
 
 #show heading.where(level: 1): it => [
+  #if it.numbering == none and it.body.has("text") and upper(it.body.text) == "LAMPIRAN" [
+    #in-appendix.update(true)
+  ] else if it.numbering != none [
+    #in-appendix.update(false)
+  ]
   #counter(figure.where(kind: image)).update(0)
   #counter(figure.where(kind: table)).update(0)
   #counter(figure.where(kind: raw)).update(0)
@@ -172,6 +187,7 @@ $endif$
   stroke: 0.5pt + luma(140),
   inset: (x: 5pt, y: 5pt),
   align: left,
+  fill: (_, y) => if y == 0 { luma(242) },
 )
 #show table: it => {
   set text(size: 10pt, hyphenate: false)
@@ -181,7 +197,7 @@ $endif$
   it
   par[]
 }
-#show table.header: set text(weight: "bold")
+#show table.cell.where(y: 0): set text(weight: "bold")
 #show table.cell: set block(breakable: false)
 #show figure.where(kind: table): set block(breakable: true)
 #show figure.where(kind: table): set figure.caption(position: top)

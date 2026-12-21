@@ -68,7 +68,7 @@ try {
     $map = @{}
     foreach ($bm in $doc.Bookmarks) {
         $name = $bm.Name
-        if ($name -match '^(h_\d+|tbl_\d+_\d+|fig_\d+_\d+)$') {
+        if ($name -match '^(h_\d+|tbl_(?:\d+|L)_\d+|fig_(?:\d+|L)_\d+)$') {
             $rng = $bm.Range
             $adjPage = [int]$rng.Information(1)   # wdActiveEndAdjustedPageNumber (bukan 3 = physical page)
             $secNum  = [int]$rng.Information(2)   # wdActiveEndSectionNumber
