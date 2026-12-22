@@ -10,7 +10,7 @@ CATATAN PENGEMBANGAN:
 - Single Source of Truth (SSOT) untuk Logbook Kegiatan PLK.
 - Baris 1 s.d. 67 (Minggu 1 s.d. Minggu 15) adalah AKTIVITAS TERLAKSANA (10 Agustus s.d. 20 November 2026).
 - Baris 68 s.d. 79 (Minggu 16 s.d. Minggu 18) adalah AKTIVITAS PENYUSUNAN LAPORAN DAN ADMINISTRASI BERKAS (23 November s.d. 11 Desember 2026).
-- Baris 80 s.d. 86 (Minggu 19 s.d. Minggu 20, 14 s.d. 23 Desember 2026) dikosongkan kolom Kegiatannya untuk diisi sesuai realisasi mendatang.
+- Baris 80 s.d. 85 (Minggu 19 s.d. Minggu 20, 14 s.d. 21 Desember 2026) adalah AKTIVITAS PERSIAPAN SIDANG, PELAKSANAAN SEMINAR HASIL DARING, REVISI PASCASIDANG, DAN FINALISASI SELURUH BERKAS AKHIR.
 -->
 
 | Bulan | Minggu | Tanggal | Kegiatan |
@@ -94,13 +94,12 @@ CATATAN PENGEMBANGAN:
 | Desember | Minggu 18 | Rabu, 9 Desember 2026 | Menyelesaikan penyelarasan akhir naskah laporan, lampiran LOA, daftar pustaka, dan kompilasi dokumen cetak (PDF dan DOCX), sekaligus menyiapkan bundel berkas lengkap (lembar pengesahan laporan, IA, LOA, MoU, dan transkrip nilai) untuk kebutuhan pengajuan tanda tangan di JTV maupun di kampus. |
 | Desember | Minggu 18 | Kamis, 10 Desember 2026 | Melaksanakan jadwal kerja di kantor (WFO) JTV dengan agenda peninjauan draf lengkap laporan akhir bersama Pembimbing Lapangan (Pak Triman) serta mengurus tanda tangan dan stempel resmi pihak JTV pada lembar pengesahan laporan, berkas IA, dan kelengkapan dokumen MoU. |
 | Desember | Minggu 18 | Jumat, 11 Desember 2026 | Menindaklanjuti pengurusan tanda tangan pengesahan di lingkungan kampus UPN "Veteran" Jawa Timur (Dosen Pembimbing, Koordinator Program Studi Informatika, dan pihak Fakultas Ilmu Komputer) serta memverifikasi kelengkapan akhir seluruh bundel berkas administrasi (laporan akhir, IA, LOA, MoU, dan transkrip nilai). |
-| Desember | Minggu 19 | Senin, 14 Desember 2026 | |
-| Desember | Minggu 19 | Rabu, 16 Desember 2026 | |
-| Desember | Minggu 19 | Kamis, 17 Desember 2026 | |
-| Desember | Minggu 19 | Sabtu, 19 Desember 2026 | |
-| Desember | Minggu 20 | Senin, 21 Desember 2026 | |
-| Desember | Minggu 20 | Selasa, 22 Desember 2026 | |
-| Desember | Minggu 20 | Rabu, 23 Desember 2026 | |
+| Desember | Minggu 19 | Senin, 14 Desember 2026 | Menyelaraskan pembaruan metadata lembar pengesahan (NIP Pembimbing Lapangan, tanggal pengesahan, serta penandatanganan Kata Pengantar) pada Laporan Akhir Magang/PLK dan Laporan PKL, menyusun kerangka 16 slide presentasi Sidang Hasil beserta catatan pembicara (speaker notes) untuk ketiga mata kuliah konversi utama (Analisis Kebutuhan IF261206, Pemrograman Framework IF261208, dan Pemrograman API IF261217), serta memastikan kelengkapan lampiran LOA dan MoA. |
+| Desember | Minggu 19 | Selasa, 15 Desember 2026 | Menyempurnakan seluruh 16 slide presentasi Sidang Hasil (Presentasi-Sidang-MSDC-Akmal.pptx) yang merangkum lima klaster Data Center Operations, arsitektur decoupled Laravel 12 dan React 18, pengujian otomatis PHPUnit (170 skenario dan 1.149 assertions) serta Postman, hasil UAT staging (8/8 skenario diterima), hingga kesimpulan dan saran, dilanjutkan simulasi presentasi serta persiapan demonstrasi langsung aplikasi pada server staging menjelang sidang. |
+| Desember | Minggu 19 | Rabu, 16 Desember 2026 | Melaksanakan Seminar Hasil Magang Mandiri / PLK dan Sidang PKL Konversi secara daring (online) melalui Google Meet selama kurang lebih 45 menit di hadapan Bapak Ardhon Rakhmadi, S.Tr.T., M.Kom. selaku Dosen Pembimbing sekaligus Penguji. Pada sesi sidang ini dipaparkan arsitektur serta implementasi lima klaster modul Data Center Operations (fasilitas rak 42U, konektivitas jaringan dan IPAM, telemetri suhu ASHRAE TC 9.9 serta CCTV HLS Anti-SSRF, operasional Work Order/Billing/Surat DC, dan Visitor Pass QR Anti-Replay), diikuti sesi tanya jawab teknis serta pencatatan masukan penyempurnaan berkas akhir. |
+| Desember | Minggu 19 | Kamis, 17 Desember 2026 | Menindaklanjuti masukan penyempurnaan pascasidang pada naskah Laporan Akhir Magang/PLK dan Laporan PKL, meliputi perapian redaksi Bab IV.4 (Rekognisi Mata Kuliah Konversi) agar ringkas tanpa duplikasi, penambahan dokumen resmi LOA dan MoA pada bagian Lampiran, serta penataan ulang urutan Lampiran 1 sampai Lampiran 6 agar runtut dan mudah ditelusuri. |
+| Desember | Minggu 19 | Jumat, 18 Desember 2026 | Menyelaraskan penomoran Tabel L.1–L.3 dan Gambar L.1–L.5 pada engine kompilasi PDF (Typst) dan DOCX, memverifikasi konsistensi seluruh nomor halaman Daftar Isi, Daftar Tabel, dan Daftar Gambar tanpa halaman kosong, serta merapikan tabel Rekapitulasi Log Book Kegiatan PKL (Minggu 1 sampai Minggu 20) pada kedua dokumen laporan. |
+| Desember | Minggu 20 | Senin, 21 Desember 2026 | Menyelesaikan finalisasi menyeluruh seluruh berkas akhir Magang Mandiri dan PKL Konversi, meliputi kompilasi final Laporan Akhir Magang/PLK (Laporan.pdf dan Laporan.docx), Laporan PKL Konversi, pemutakhiran Logbook Kegiatan PLK lengkap dengan validasi tanda tangan Dosen Pembimbing, serta pengarsipan seluruh luaran proyek modul Data Center Operations sebagai tanda selesainya seluruh rangkaian kegiatan magang dan pelaporan. |
 
 Catatan
 
@@ -108,4 +107,11 @@ Catatan
 = per hari 8 jam aktivitas pembelajaran
 = per pekan 5 hari aktivitas pembelajaran
 = 5-6 bulan (per bulan 4 pekan aktivitas pembelajaran)
+
+Validasi Dosen Pembimbing
+
+![Tanda Tangan Dosen Pembimbing](../gambar/signature.png)
+
+**Ardhon Rakhmadi, S.Tr.T., M.Kom.**
+NIP. 19910805 202406 1 002
 
