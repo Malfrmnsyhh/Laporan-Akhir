@@ -167,10 +167,22 @@ def generate_docx(template_docx, md_path, out_docx):
     for ch in to_remove:
         parent.remove(ch)
 
+    # Split post-table lines into Catatan block and Validasi Dosen Pembimbing block
+    note_lines = []
+    validation_lines = []
+    in_validation = False
+    for line_text in post_table_lines:
+        if line_text.strip().lower().startswith('validasi dosen pembimbing'):
+            in_validation = True
+        if in_validation:
+            validation_lines.append(line_text)
+        else:
+            note_lines.append(line_text)
+
     # Render post-table notes (Catatan ekivalensi SKS)
-    if post_table_lines:
-        print(f"Adding post-table notes: {post_table_lines}")
-        for idx, line_text in enumerate(post_table_lines):
+    if note_lines:
+        print(f"Adding post-table notes: {note_lines}")
+        for idx, line_text in enumerate(note_lines):
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.line_spacing = 1.0
@@ -184,15 +196,56 @@ def generate_docx(template_docx, md_path, out_docx):
                 p.paragraph_format.space_after = Pt(2)
 
             # Keep note lines together
-            p.paragraph_format.keep_with_next = (idx < len(post_table_lines) - 1)
+            p.paragraph_format.keep_with_next = (idx < len(note_lines) - 1)
 
             # Bold for 'Catatan' header, regular for description
             is_bold = (line_text.strip().lower() == 'catatan')
             run = p.add_run(line_text)
             set_run_font(run, "Arial", 12, bold=is_bold)
 
+    # Render Validasi Dosen Pembimbing signature block on the right side
+    if validation_lines:
+        print(f"Adding validation signature block: {validation_lines}")
+        md_dir = os.path.dirname(os.path.abspath(md_path))
+        img_pattern = re.compile(r'^!\[[^\]]*\]\(([^)]+)\)$')
+
+        for idx, line_text in enumerate(validation_lines):
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.left_indent = Cm(8.3)
+            p.paragraph_format.line_spacing = 1.0
+            p.paragraph_format.keep_with_next = (idx < len(validation_lines) - 1)
+
+            m_img = img_pattern.match(line_text.strip())
+            if m_img:
+                rel_img = m_img.group(1).strip()
+                img_abs = os.path.normpath(os.path.join(md_dir, rel_img))
+                p.paragraph_format.space_before = Pt(4)
+                p.paragraph_format.space_after = Pt(4)
+                if os.path.exists(img_abs):
+                    run_img = p.add_run()
+                    run_img.add_picture(img_abs, width=Cm(4.5))
+                else:
+                    print(f"[WARNING] Signature image not found: {img_abs}")
+            else:
+                if idx == 0:
+                    p.paragraph_format.space_before = Pt(28)
+                    p.paragraph_format.space_after = Pt(4)
+                else:
+                    p.paragraph_format.space_before = Pt(0)
+                    p.paragraph_format.space_after = Pt(2)
+
+                text_clean = line_text.strip()
+                is_bold = False
+                if text_clean.startswith('**') and text_clean.endswith('**') and len(text_clean) > 4:
+                    text_clean = text_clean[2:-2].strip()
+                    is_bold = True
+
+                run = p.add_run(text_clean)
+                set_run_font(run, "Arial", 12, bold=is_bold)
+
     doc.save(out_docx)
-    print(f"Successfully generated {out_docx} with {len(table.rows)} rows (including header) and {len(post_table_lines)} note lines.")
+    print(f"Successfully generated {out_docx} with {len(table.rows)} rows (including header), {len(note_lines)} note lines, and {len(validation_lines)} validation lines.")
 
 if __name__ == '__main__':
     base_dir = r'd:\website\MSDC\laporan_akhir\03-logbook-pkl'
