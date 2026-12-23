@@ -11,7 +11,7 @@ $if(margin_top)$
   right: $margin_right$,
 )
 $else$
-#let doc-margin = (top: 4cm, bottom: 3cm, left: 4cm, right: 3cm)
+#let doc-margin = (top: 3cm, bottom: 3cm, left: 4cm, right: 3cm)
 $endif$
 
 #set page(
@@ -27,12 +27,30 @@ $else$
 $endif$
 #set text(hyphenate: false)
 
+// Spasi 1,5 naskah utama & indentasi baris pertama 0,75 cm untuk SELURUH alinea (termasuk alinea pertama di bawah heading)
 $if(line_spacing)$
-#set par(justify: true, leading: $line_spacing$, first-line-indent: $if(first_line_indent)$$first_line_indent$$else$1.27cm$endif$)
+#set par(
+  justify: true,
+  leading: $line_spacing$,
+  spacing: $line_spacing$,
+  first-line-indent: (amount: $if(first_line_indent)$$first_line_indent$$else$0.75cm$endif$, all: true),
+)
 $else$
-#set par(justify: true, leading: 0.75em, first-line-indent: 1.27cm)
+#set par(
+  justify: true,
+  leading: 0.85em,
+  spacing: 0.85em,
+  first-line-indent: (amount: 0.75cm, all: true),
+)
 $endif$
-#show bibliography: set par(hanging-indent: $if(first_line_indent)$$first_line_indent$$else$1.27cm$endif$, first-line-indent: 0cm)
+
+// Daftar Pustaka APA (Bab III 3.2.2): 1 spasi dalam entri, 1,5 spasi antar entri, hanging indent 0,75 cm
+#show bibliography: set par(leading: 0.55em, spacing: 0.55em, hanging-indent: 0.75cm, first-line-indent: (amount: 0cm, all: false))
+#show <refs>: it => {
+  set par(justify: true, leading: 0.55em, spacing: 0.55em, hanging-indent: 0.75cm, first-line-indent: (amount: 0cm, all: false))
+  set block(above: 0pt, below: 1.15em)
+  it
+}
 
 #let raw-prefix = "$if(heading_chapter_prefix)$$heading_chapter_prefix$$else$BAB $endif$"
 #let chapter-prefix = if raw-prefix == "" {
@@ -99,7 +117,25 @@ $endif$
   }
 )
 
-#set math.equation(numbering: it => "(" + str(counter(heading).get().at(0, default: 1)) + "." + str(it) + ")")
+// Bab III 3.3.1 Persamaan: mulai 10 ketukan (~1,5 cm) dari kiri, nomor rata kanan dalam tanda kurung bertanda hubung (4-1)
+#set math.equation(numbering: it => "(" + str(counter(heading).get().at(0, default: 1)) + "-" + str(it) + ")")
+#show math.equation.where(block: true): it => {
+  if it.numbering != none {
+    let eq-num = context numbering(it.numbering, ..counter(math.equation).at(here()))
+    block(width: 100%, above: 0.9em, below: 0.9em)[
+      #set par(justify: false, first-line-indent: 0cm)
+      #grid(
+        columns: (1.5cm, 1fr, auto),
+        align: (left, left + horizon, right + horizon),
+        [],
+        align(left)[#box[#math.equation(block: true, numbering: none, it.body)]],
+        eq-num,
+      )
+    ]
+  } else {
+    it
+  }
+}
 
 #show heading.where(level: 1): it => [
   #if it.numbering == none and it.body.has("text") and upper(it.body.text) == "LAMPIRAN" [
@@ -114,7 +150,7 @@ $endif$
   #pagebreak(weak: true)
   #align(center)[
     #block(inset: (top: 0.4em, bottom: 1.5em))[
-      #set par(justify: false, first-line-indent: 0cm)
+      #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
       #text(size: 14pt, weight: "bold")[
         #if it.numbering != none [
           #if chapter-prefix != "" [
@@ -138,22 +174,20 @@ $endif$
 
 #show heading.where(level: 2): it => {
   block(above: 1.0em, below: 0.5em, sticky: true)[
-    #set par(justify: false, first-line-indent: 0cm)
+    #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
     #text(size: 12pt, weight: "bold")[#it]
   ]
 }
 
 #show heading.where(level: 3): it => {
   block(above: 0.8em, below: 0.4em, sticky: true)[
-    #set par(justify: false, first-line-indent: 0cm)
+    #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
     #text(size: 12pt, weight: "bold")[#it]
   ]
 }
 
-#show figure.where(kind: image): set block(breakable: false)
-#show figure: it => it + par[]
-#show list: it => it + par[]
-#show enum: it => it + par[]
+#show list: set par(first-line-indent: 0cm)
+#show enum: set par(first-line-indent: 0cm)
 #show quote: it => {
   block(
     fill: rgb("#f3f4f6"),
@@ -163,7 +197,7 @@ $endif$
     width: 100%,
   )[
     #set text(size: 10.5pt, style: "italic")
-    #set par(justify: true, leading: 0.65em, first-line-indent: 0cm)
+    #set par(justify: true, leading: 0.55em, first-line-indent: 0cm)
     #it.body
   ]
 }
@@ -182,6 +216,26 @@ $endif$
 }
 
 #show outline.entry.where(level: 1): set text(weight: "bold")
+#show outline: it => {
+  set par(leading: 0.65em, spacing: 0.65em, first-line-indent: 0cm)
+  it
+  // Bab II 2.1: Bangkitkan otomatis DAFTAR LAMPIRAN tepat setelah DAFTAR GAMBAR
+  if it.target == figure.where(kind: image) {
+    context {
+      if query(<lampiran>).len() > 0 {
+        let lamps = query(selector(heading.where(level: 2)).after(<lampiran>))
+        if lamps.len() > 0 {
+          pagebreak()
+          outline(
+            title: align(center)[#text(size: 14pt, weight: "bold")[DAFTAR LAMPIRAN]],
+            indent: 0pt,
+            target: selector(heading.where(level: 2)).after(<lampiran>),
+          )
+        }
+      }
+    }
+  }
+}
 
 #set table(
   stroke: 0.5pt + luma(140),
@@ -191,21 +245,41 @@ $endif$
 )
 #show table: it => {
   set text(size: 10pt, hyphenate: false)
-  set par(justify: false, leading: 0.55em, first-line-indent: 0pt)
+  set par(justify: false, leading: 0.55em, spacing: 0.45em, first-line-indent: 0pt)
   show regex("::|/|_|\\."): m => m + sym.zws
   show regex("[a-z][A-Z]"): m => m.text.slice(0, 1) + sym.zws + m.text.slice(1)
   it
-  par[]
 }
 #show table.cell.where(y: 0): set text(weight: "bold")
 #show table.cell: set block(breakable: false)
+
+// Bab III 3.3.2 & 3.3.3: Format Tabel & Gambar rata kiri, 1 spasi, pemisah 2 spasi tanpa titik dua
+#set figure.caption(separator: [\u{00A0}\u{00A0}], position: bottom)
+
+#show figure.where(kind: table): set align(left)
 #show figure.where(kind: table): set block(breakable: true)
 #show figure.where(kind: table): set figure.caption(position: top)
 #show figure.where(kind: table): it => {
-  show figure.caption: c => block(sticky: true, c)
+  show figure.caption: c => block(width: 100%, sticky: true, above: 0.9em, below: 0.5em)[
+    #set align(left)
+    #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
+    #set text(size: 12pt, style: "italic")
+    #c.supplement #context c.counter.display(c.numbering)\u{00A0}\u{00A0}#c.body
+  ]
   it
 }
-#set figure.caption(position: bottom)
+
+#show figure.where(kind: image): set align(left)
+#show figure.where(kind: image): set block(breakable: false)
+#show figure.where(kind: image): it => {
+  show figure.caption: c => block(width: 100%, above: 0.6em, below: 0.9em)[
+    #set align(left)
+    #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
+    #set text(size: 12pt, style: "normal")
+    #emph[#c.supplement] #context c.counter.display(c.numbering)\u{00A0}\u{00A0}#c.body
+  ]
+  it
+}
 
 #let doc-authors = (
   $for(author)$
@@ -266,10 +340,8 @@ $endif$
 ]
 #v(0.4cm)
 
-// Mulai halaman depan bernomor Romawi (ii dst., Sampul dihitung i)
+// Halaman depan sebelum Kata Pengantar tanpa nomor halaman (Bab III 3.1.6: Romawi mulai Kata Pengantar)
 #pagebreak()
-#set page(numbering: "i", number-align: center + bottom)
-#counter(page).update(2)
 
 // ============================================================================
 // 2. LEMBAR PENGESAHAN PRAKTEK KERJA LAPANGAN KONVERSI (4 Tanda Tangan)

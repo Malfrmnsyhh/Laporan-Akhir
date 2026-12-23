@@ -1,29 +1,29 @@
 # Preset: UPN "Veteran" Jawa Timur - Laporan PKL Konversi (Prodi Informatika)
-# Diselaraskan dari template/Template Laporan Akhir PLK Prodi v3.docx (A4, Margin 4-4-3-3)
-# dan template/LAPORAN PKL.pdf (struktur front-matter PKL Konversi, heading BAB I + 1.1 + 1.1.1, IEEE).
+# Diselaraskan dengan Buku Pedoman 2024 PKL IF UPN JATIM (A4, Margin 3-4-3-3,
+# Times New Roman 12pt, Spasi 1.5, First-Line Indent 0.75cm semua alinea, Sitasi APA).
 preset_id: "upn-pkl-konversi"
 name: "UPN 'Veteran' Jawa Timur - Laporan PKL Konversi"
-description: "Format resmi Laporan Praktik Kerja Lapangan (PKL) Konversi Prodi Informatika FIK UPN Veteran Jatim (A4, Margin 4-4-3-3, Times New Roman 12pt, Spasi 1.5, First Line Indent 1.27cm, Penomoran BAB I / 1.1 / 1.1.1, Referensi IEEE)."
+description: "Format resmi Laporan Praktik Kerja Lapangan (PKL) Prodi Informatika FIK UPN Veteran Jatim mengacu Buku Pedoman 2024 (A4, Margin 3-4-3-3, Times New Roman 12pt, Spasi 1.5, First-Line Indent 0.75cm, Penomoran BAB I / 1.1 / 1.1.1, Sitasi APA)."
 
-# Margin halaman (Standar Penjilidan Resmi Prodi 4-4-3-3)
-margin_top: 4cm
+# Margin halaman (Bab III 3.1.3 Buku Pedoman 2024: Atas 3, Bawah 3, Kiri 4, Kanan 3)
+margin_top: 3cm
 margin_bottom: 3cm
 margin_left: 4cm
 margin_right: 3cm
 
-# Tipografi
+# Tipografi (Bab II & Bab III 3.1.2-3.1.5)
 font_family: "Times New Roman"
 font_size: 12pt
-line_spacing: 0.75em
-first_line_indent: 1.27cm
+line_spacing: 0.85em
+first_line_indent: 0.75cm
 
-# Penomoran Heading (BAB I, 1.1, 1.1.1 tanpa titik akhir — sesuai template/LAPORAN PKL.pdf)
+# Penomoran Heading (BAB I, 1.1, 1.1.1 tanpa titik akhir)
 heading_chapter_prefix: "BAB "
 heading_chapter_num_format: "roman"
 heading_sub_dot: false
 heading_subsub_dot: false
 
-# Pengaturan Sampul & Sitasi
+# Pengaturan Sampul & Sitasi (Bab III 3.2 APA Style)
 cover_show_lecturer: false
 cover_logo_width: 4.5cm
-csl: "ieee.csl"
+csl: "apa.csl"
