@@ -36,7 +36,7 @@ cover_logo_width: "4.5cm"
 daftar_tabel: true
 daftar_gambar: true
 preset: "upn-pkl-konversi"
-csl: "ieee.csl"
+csl: "apa.csl"
 
 # Lembar Pengesahan PKL Konversi (4 Kolom Tanda Tangan: Menyetujui 2 + Mengetahui 2)
 approval:
@@ -51,9 +51,11 @@ approval:
     - role: "Dosen Pembimbing"
       name: "Ardhon Rakhmadi, S.Tr.T., M.Kom."
       nip: "199108052024061002"
+      signature: "gambar/ttd/signature.png"
     - role: "Pembimbing Lapangan"
       name: "M. Triman Prasodjo, S.T."
       nip: "19900201"
+      signature: "gambar/ttd/signature-pak-triman.png"
   officials:
     - role: "Dekan"
       unit: "Fakultas Ilmu Komputer"
