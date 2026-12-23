@@ -53,14 +53,16 @@ def next_heading_text(doc, start):
     return " ".join(txts).strip()
 
 
-def classify_section_by_next(text):
+def classify_section_by_next(text, has_glossary=False):
     norm = re.sub(r"\s+", " ", text.strip().upper())
     if "LEMBAR PENGESAHAN" in norm or "HALAMAN PENGESAHAN" in norm or "SURAT PERNYATAAN" in norm:
         return "no-num"
     if "KATA PENGANTAR" in norm or "PRAKATA" in norm:
         return "no-num"
-    if re.match(r"^BAB\s+(?:I|1|01)\b", norm) or norm.startswith("PENDAHULUAN"):
+    if "DAFTAR SINGKATAN" in norm:
         return "roman-start-1"
+    if re.match(r"^BAB\s+(?:I|1|01)\b", norm) or norm.startswith("PENDAHULUAN"):
+        return "roman-cont" if has_glossary else "roman-start-1"
     if re.match(r"^BAB\s+(?:II|2|02)\b", norm) or norm.startswith("GAMBARAN UMUM"):
         return "decimal-start-1"
     return "body-cont"
@@ -89,6 +91,7 @@ def set_pgnum(sect, fmt=None, start=None):
 
 def process_sections(doc):
     doc = sync_section_margins(doc)
+    has_glossary = ("DAFTAR SINGKATAN DAN GLOSARIUM" in doc.upper())
     matches = list(SECT_IN_PPR.finditer(doc))
     if not matches:
         return doc, 0
@@ -99,7 +102,7 @@ def process_sections(doc):
         out.append(doc[last:m.start()])
         sect = HEADER_REF.sub("", m.group(1))
         nxt_txt = next_heading_text(doc, m.end())
-        kind = classify_section_by_next(nxt_txt)
+        kind = classify_section_by_next(nxt_txt, has_glossary=has_glossary)
         if kind == "no-num":
             sect = FOOTER_REF.sub("", sect)
             sect = set_pgnum(sect, None, None)
@@ -107,6 +110,10 @@ def process_sections(doc):
         elif kind == "roman-start-1":
             sect = ensure_footer(sect)
             sect = set_pgnum(sect, "lowerRoman", "1")
+            changed += 1
+        elif kind == "roman-cont":
+            sect = ensure_footer(sect)
+            sect = set_pgnum(sect, "lowerRoman", None)
             changed += 1
         elif kind == "decimal-start-1":
             sect = ensure_footer(sect)
@@ -182,13 +189,32 @@ def upgrade_content_tables(doc):
             tbl = re.sub(r"<w:tblGrid>.*?</w:tblGrid>", new_grid, tbl, count=1, flags=re.S)
 
         # 3. Tambahkan <w:cantSplit/> pada setiap baris & tcW eksplisit per sel
+        # Untuk tabel bab inti (<= 13 baris), tambahkan <w:keepNext/> di semua baris kecuali baris terakhir
+        # agar Word menjaga 1 tabel utuh dalam 1 halaman (Bab III 3.3.2), sedangkan tabel Lampiran panjang tetap boleh bersambung.
+        all_rows = re.findall(r"<w:tr>.*?</w:tr>", tbl, flags=re.S)
+        keep_whole = (len(all_rows) <= 13)
+        row_counter = [0]
+
         def fix_row(rm):
             row = rm.group(0)
+            r_idx = row_counter[0]
+            row_counter[0] += 1
             if "<w:trPr>" in row:
                 if "<w:cantSplit" not in row:
                     row = row.replace("<w:trPr>", "<w:trPr><w:cantSplit/>", 1)
+                if r_idx == 0 and not keep_whole and "<w:tblHeader" not in row:
+                    row = row.replace("<w:trPr>", "<w:trPr><w:tblHeader/>", 1)
             else:
-                row = row.replace("<w:tr>", "<w:tr><w:trPr><w:cantSplit/></w:trPr>", 1)
+                hdr_tag = "<w:tblHeader/>" if (r_idx == 0 and not keep_whole) else ""
+                row = row.replace("<w:tr>", f"<w:tr><w:trPr>{hdr_tag}<w:cantSplit/></w:trPr>", 1)
+
+            if keep_whole and r_idx < len(all_rows) - 1:
+                row = re.sub(
+                    r"<w:pPr>(.*?)</w:pPr>",
+                    lambda pm: pm.group(0) if "<w:keepNext" in pm.group(1) else f"<w:pPr><w:keepNext/>{pm.group(1)}</w:pPr>",
+                    row,
+                    flags=re.S,
+                )
 
             if col_widths:
                 col_idx = [0]
@@ -404,6 +430,8 @@ def fix_styles(styles, tab_pos):
     <w:color w:val="000000"/>
     <w:sz w:val="24"/>
     <w:szCs w:val="24"/>
+    <w:b w:val="0"/>
+    <w:bCs w:val="0"/>
   </w:rPr>
 </w:style>""",
         "BodyText": f"""<w:style w:type="paragraph" w:styleId="BodyText">
@@ -497,7 +525,7 @@ def fix_styles(styles, tab_pos):
     <w:keepNext/>
     <w:spacing w:before="160" w:after="60" w:line="240" w:lineRule="auto"/>
     <w:ind w:left="0" w:right="0" w:firstLine="0"/>
-    <w:jc w:val="left"/>
+    <w:jc w:val="center"/>
   </w:pPr>
 </w:style>""",
         "AbstractBody": f"""<w:style w:type="paragraph" w:customStyle="1" w:styleId="AbstractBody">

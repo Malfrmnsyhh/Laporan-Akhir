@@ -443,15 +443,13 @@ local function toc_entry_xml(e, tab_pos)
 end
 
 local function tof_entry_xml(e, tab_pos)
-  local rpr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>'
-  local rpr_b = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:b/><w:bCs/></w:rPr>'
+  local rpr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:b w:val="0"/><w:bCs w:val="0"/></w:rPr>'
   return '<w:p><w:pPr><w:pStyle w:val="TableOfFigures"/>' ..
     '<w:spacing w:before="40" w:after="40" w:line="250" w:lineRule="auto"/>' ..
     '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="' .. tostring(tab_pos) .. '"/></w:tabs>' ..
     '<w:ind w:left="0" w:right="450" w:firstLine="0"/><w:jc w:val="left"/></w:pPr>' ..
     '<w:hyperlink w:anchor="' .. e.id .. '" w:history="1">' ..
-    '<w:r>' .. rpr_b .. '<w:t xml:space="preserve">' .. xml_esc(e.label) .. '  </w:t></w:r>' ..
-    '<w:r>' .. rpr .. '<w:t xml:space="preserve">' .. xml_esc(e.text) .. '</w:t></w:r>' ..
+    '<w:r>' .. rpr .. '<w:t xml:space="preserve">' .. xml_esc(e.label) .. '  ' .. xml_esc(e.text) .. '</w:t></w:r>' ..
     '</w:hyperlink>' ..
     '<w:r>' .. rpr .. '<w:tab/></w:r>' ..
     '<w:r><w:fldChar w:fldCharType="begin"/></w:r>' ..
@@ -461,12 +459,15 @@ local function tof_entry_xml(e, tab_pos)
     '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>'
 end
 
-local function daftar_isi(tab_pos)
+local function daftar_isi(tab_pos, bm_id)
   local out = pandoc.List{}
   out[#out + 1] = pagebreak()
+  local bid = next_bm_id()
   out[#out + 1] = pandoc.RawBlock("openxml",
     '<w:p><w:pPr><w:pStyle w:val="TOCHeading"/><w:jc w:val="center"/><w:outlineLvl w:val="9"/></w:pPr>' ..
-    '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>DAFTAR ISI</w:t></w:r></w:p>')
+    '<w:bookmarkStart w:id="' .. bid .. '" w:name="' .. bm_id .. '"/>' ..
+    '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>DAFTAR ISI</w:t></w:r>' ..
+    '<w:bookmarkEnd w:id="' .. bid .. '"/></w:p>')
   out[#out + 1] = pandoc.RawBlock("openxml",
     '<w:p><w:pPr><w:pStyle w:val="TOC1"/><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr>' ..
     '<w:r><w:fldChar w:fldCharType="begin"/></w:r>' ..
@@ -480,12 +481,15 @@ local function daftar_isi(tab_pos)
   return out
 end
 
-local function daftar_list(heading_txt, seq_name, entries, tab_pos)
+local function daftar_list(heading_txt, seq_name, entries, tab_pos, bm_id)
   local out = pandoc.List{}
   out[#out + 1] = pagebreak()
+  local bid = next_bm_id()
   out[#out + 1] = pandoc.RawBlock("openxml",
     '<w:p><w:pPr><w:pStyle w:val="TOCHeading"/><w:jc w:val="center"/><w:outlineLvl w:val="9"/></w:pPr>' ..
-    '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>' .. heading_txt .. '</w:t></w:r></w:p>')
+    '<w:bookmarkStart w:id="' .. bid .. '" w:name="' .. bm_id .. '"/>' ..
+    '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>' .. heading_txt .. '</w:t></w:r>' ..
+    '<w:bookmarkEnd w:id="' .. bid .. '"/></w:p>')
   out[#out + 1] = pandoc.RawBlock("openxml",
     '<w:p><w:pPr><w:pStyle w:val="TableOfFigures"/><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr>' ..
     '<w:r><w:fldChar w:fldCharType="begin"/></w:r>' ..
@@ -500,7 +504,7 @@ local function daftar_list(heading_txt, seq_name, entries, tab_pos)
 end
 
 local function lamp_entry_xml(e, tab_pos)
-  local rpr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>'
+  local rpr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:b w:val="0"/><w:bCs w:val="0"/></w:rPr>'
   return '<w:p><w:pPr><w:pStyle w:val="TableOfFigures"/>' ..
     '<w:spacing w:before="40" w:after="40" w:line="250" w:lineRule="auto"/>' ..
     '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="' .. tostring(tab_pos) .. '"/></w:tabs>' ..
@@ -516,12 +520,15 @@ local function lamp_entry_xml(e, tab_pos)
     '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>'
 end
 
-local function daftar_lampiran(entries, tab_pos)
+local function daftar_lampiran(entries, tab_pos, bm_id)
   local out = pandoc.List{}
   out[#out + 1] = pagebreak()
+  local bid = next_bm_id()
   out[#out + 1] = pandoc.RawBlock("openxml",
     '<w:p><w:pPr><w:pStyle w:val="TOCHeading"/><w:jc w:val="center"/><w:outlineLvl w:val="9"/></w:pPr>' ..
-    '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>DAFTAR LAMPIRAN</w:t></w:r></w:p>')
+    '<w:bookmarkStart w:id="' .. bid .. '" w:name="' .. bm_id .. '"/>' ..
+    '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>DAFTAR LAMPIRAN</w:t></w:r>' ..
+    '<w:bookmarkEnd w:id="' .. bid .. '"/></w:p>')
   for _, e in ipairs(entries) do
     out[#out + 1] = pandoc.RawBlock("openxml", lamp_entry_xml(e, tab_pos))
   end
@@ -576,31 +583,23 @@ end
 function Pandoc(doc)
   if FORMAT == "typst" then
     local out_blocks = pandoc.List{}
-    local inserted_roman = false
     for _, blk in ipairs(doc.blocks) do
       if blk.tag == "RawBlock" and blk.format == "typst" then
-        -- Normalisasi raw block lama di cover.md agar tunduk pada standar Pedoman 2024 (spasi 1,5 & indent 0,75cm all:true)
+        -- Normalisasi raw block di cover.md agar tunduk pada kalibrasi spasi 1,5 Word (1.18em) & indent 0,75cm all:true
         local txt = blk.text
         txt = txt:gsub(
           "#set par%(justify:%s*true,%s*leading:%s*0%.75em,%s*first%-line%-indent:%s*1%.27cm%)",
-          "#set par(justify: true, leading: 0.85em, spacing: 0.85em, first-line-indent: (amount: 0.75cm, all: true))"
+          "#set par(justify: true, leading: 1.18em, spacing: 1.18em, first-line-indent: (amount: 0.75cm, all: true))"
+        )
+        txt = txt:gsub(
+          "#set par%(justify:%s*true,%s*leading:%s*0%.85em,%s*spacing:%s*0%.85em,%s*first%-line%-indent:%s*%(amount:%s*0%.75cm,%s*all:%s*true%)%)",
+          "#set par(justify: true, leading: 1.18em, spacing: 1.18em, first-line-indent: (amount: 0.75cm, all: true))"
         )
         txt = txt:gsub(
           "first%-line%-indent:%s*1%.27cm",
           "first-line-indent: (amount: 0.75cm, all: true)"
         )
         blk.text = txt
-        out_blocks[#out_blocks + 1] = blk
-      elseif not inserted_roman and blk.tag == "Header" and blk.level == 1 and is_unnumbered(blk) then
-        local htxt = utf8_upper(pandoc.utils.stringify(blk.content))
-        if htxt:find("KATA PENGANTAR") then
-          -- Bab III 3.1.6: Nomor halaman Romawi kecil dimulai dari Kata Pengantar di tengah bawah
-          out_blocks[#out_blocks + 1] = pandoc.RawBlock(
-            "typst",
-            '#pagebreak(weak: true)\n#set page(numbering: "i", number-align: center + bottom)\n#counter(page).update(1)'
-          )
-          inserted_roman = true
-        end
         out_blocks[#out_blocks + 1] = blk
       else
         out_blocks[#out_blocks + 1] = blk
@@ -666,14 +665,14 @@ function Pandoc(doc)
   front[#front + 1] = spacer(140)
   if is_group then
     for _, a in ipairs(authors) do
-      local line = a.name .. (a.nim ~= "" and (" (" .. a.nim .. ")") or "")
-      front[#front + 1] = para({ pandoc.Str(line) }, "CoverLine")
+      local line = utf8_upper(a.name) .. (a.nim ~= "" and ("  NPM. " .. a.nim) or "")
+      front[#front + 1] = para({ pandoc.Strong(pandoc.Str(line)) }, "CoverLine")
     end
   else
     for _, a in ipairs(authors) do
-      front[#front + 1] = para({ pandoc.Strong(pandoc.Str(a.name)) }, "CoverLine")
+      front[#front + 1] = para({ pandoc.Strong(pandoc.Str(utf8_upper(a.name))) }, "CoverLine")
       if a.nim ~= "" then
-        front[#front + 1] = para({ pandoc.Str("(" .. a.nim .. ")") }, "CoverLine")
+        front[#front + 1] = para({ pandoc.Str("NPM. " .. a.nim) }, "CoverLine")
       end
     end
   end
@@ -691,15 +690,23 @@ function Pandoc(doc)
   ))
 
   -- 2. LEMBAR PENGESAHAN PKL KONVERSI (4 Tanda Tangan)
+  local has_approval = false
   if meta["approval"] ~= nil and type(meta["approval"]) == "table" then
+    has_approval = true
     local app = meta["approval"]
     local app_heading = meta_str(app, "heading")
     if app_heading == "" then app_heading = "LEMBAR PENGESAHAN PRAKTEK KERJA LAPANGAN KONVERSI" end
-    front[#front + 1] = pandoc.RawBlock("openxml", run_p(app_heading, { align = "center", size = 13, bold = true, after = 240 }))
+    local bid_app = next_bm_id()
+    local app_p = run_p(app_heading, { align = "center", size = 13, bold = true, after = 240 })
+    app_p = app_p:gsub("</w:pPr>", '</w:pPr><w:bookmarkStart w:id="' .. bid_app .. '" w:name="h_801"/>', 1)
+    app_p = app_p:gsub("</w:p>$", '<w:bookmarkEnd w:id="' .. bid_app .. '"/></w:p>', 1)
+    front[#front + 1] = pandoc.RawBlock("openxml", app_p)
 
-    local author_ps = {}
+    local author_name_ps = {}
+    local author_nim_ps = {}
     for _, a in ipairs(authors) do
-      author_ps[#author_ps + 1] = run_p(a.name .. "   (" .. a.nim .. ")", { size = 11, bold = true, after = 20 })
+      author_name_ps[#author_name_ps + 1] = run_p(utf8_upper(a.name), { size = 11, bold = true, after = 20 })
+      author_nim_ps[#author_nim_ps + 1] = run_p(a.nim, { size = 11, bold = true, after = 20 })
     end
     local hdr_rows = {
       "<w:tr>" .. cell_xml(800, { run_p("Judul", { size = 11, bold = true }) }) ..
@@ -707,7 +714,10 @@ function Pandoc(doc)
         cell_xml(3950, { run_p(utf8_upper(title), { size = 11, bold = true }) }) .. "</w:tr>",
       "<w:tr>" .. cell_xml(800, { run_p("Oleh", { size = 11, bold = true }) }) ..
         cell_xml(250, { run_p(":", { size = 11, bold = true, align = "center" }) }) ..
-        cell_xml(3950, author_ps) .. "</w:tr>",
+        cell_xml(3950, author_name_ps) .. "</w:tr>",
+      "<w:tr>" .. cell_xml(800, { run_p("NPM", { size = 11, bold = true }) }) ..
+        cell_xml(250, { run_p(":", { size = 11, bold = true, align = "center" }) }) ..
+        cell_xml(3950, author_nim_ps) .. "</w:tr>",
     }
     front[#front + 1] = pandoc.RawBlock("openxml", borderless_table_xml(hdr_rows, false))
 
@@ -722,26 +732,52 @@ function Pandoc(doc)
 
     front[#front + 1] = pandoc.RawBlock("openxml",
       run_p("Telah Diseminarkan Dalam Ujian PKL, pada :", { align = "center", size = 11, bold = true, before = 240, after = 20 }) ..
-      run_p("Hari " .. ex_day .. ", Tanggal " .. ex_date .. " Bulan " .. ex_month .. " " .. ex_year, { align = "center", size = 11, bold = true, after = 260 }) ..
+      run_p("Hari " .. ex_day .. ", Tanggal " .. ex_date .. " " .. ex_month .. " " .. ex_year, { align = "center", size = 11, bold = true, after = 260 }) ..
       run_p("Menyetujui", { align = "center", size = 11, bold = true, after = 140 })
     )
 
     if app["supervisors"] ~= nil and type(app["supervisors"]) == "table" then
-      local cells = {}
+      local tw = text_width_twips()
+      local w_dxa = math.floor((tw * 2500) / 5000 + 0.5)
+      local tbl_open = '<w:tbl><w:tblPr>' ..
+        '<w:tblW w:w="' .. tostring(tw) .. '" w:type="dxa"/>' ..
+        '<w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/>' ..
+        '<w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>' ..
+        '</w:tblPr><w:tr>'
+      local tc_open = '<w:tc><w:tcPr><w:tcW w:w="' .. tostring(w_dxa) .. '" w:type="dxa"/>' ..
+        '<w:tcMar><w:top w:w="30" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:left w:w="40" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tcMar>' ..
+        '</w:tcPr>'
+      local buf = tbl_open
       for _, sup in ipairs(app["supervisors"]) do
         local s_role = pandoc.utils.stringify(sup["role"] or "")
         local s_name = pandoc.utils.stringify(sup["name"] or "")
         local s_nip = pandoc.utils.stringify(sup["nip"] or "")
-        local ps = {
-          run_p(s_role, { align = "center", size = 11, bold = true, after = 960 }),
-          run_p(s_name, { align = "center", size = 10.5, bold = true, underline = true, after = 20 }),
-        }
-        if s_nip ~= "" then
-          ps[#ps + 1] = run_p("NIP. " .. s_nip, { align = "center", size = 10, bold = true, after = 40 })
+        local s_sig = sup["signature"] and pandoc.utils.stringify(sup["signature"]) or ""
+        if s_sig ~= "" then
+          buf = buf .. tc_open .. run_p(s_role, { align = "center", size = 11, bold = true, after = 80 })
+          front[#front + 1] = pandoc.RawBlock("openxml", buf)
+          front[#front + 1] = pandoc.Div(
+            { pandoc.Para({ pandoc.Image({}, s_sig, "", pandoc.Attr("", {}, { height = "1.65cm" })) }) },
+            pandoc.Attr("", {}, { ["custom-style"] = "CoverImage" })
+          )
+          buf = run_p(s_name, { align = "center", size = 10.5, bold = true, underline = true, before = 60, after = 20 })
+          if s_nip ~= "" then
+            buf = buf .. run_p("NIP. " .. s_nip, { align = "center", size = 10, bold = true, after = 40 })
+          end
+          buf = buf .. '</w:tc>'
+        else
+          local ps = {
+            run_p(s_role, { align = "center", size = 11, bold = true, after = 1080 }),
+            run_p(s_name, { align = "center", size = 10.5, bold = true, underline = true, after = 20 }),
+          }
+          if s_nip ~= "" then
+            ps[#ps + 1] = run_p("NIP. " .. s_nip, { align = "center", size = 10, bold = true, after = 40 })
+          end
+          buf = buf .. tc_open .. table.concat(ps, "") .. '</w:tc>'
         end
-        cells[#cells + 1] = cell_xml(2500, ps)
       end
-      front[#front + 1] = pandoc.RawBlock("openxml", borderless_table_xml({ "<w:tr>" .. table.concat(cells, "") .. "</w:tr>" }, false))
+      buf = buf .. '</w:tr></w:tbl>'
+      front[#front + 1] = pandoc.RawBlock("openxml", buf)
     end
 
     if app["officials"] ~= nil and type(app["officials"]) == "table" then
@@ -770,13 +806,19 @@ function Pandoc(doc)
   end
 
   -- 3. SURAT PERNYATAAN KEASLIAN KEGIATAN PKL (Bermaterai Rp10.000, bukan Heading1 agar tidak memecah section)
+  local has_statement = false
   if meta["statement"] ~= nil and type(meta["statement"]) == "table" and meta_bool(meta["statement"], "enabled") then
+    has_statement = true
     local stamp_lbl = meta_str(meta["statement"], "stamp_label")
     if stamp_lbl == "" then stamp_lbl = "Materai Rp10.000" end
     local pron_cap = is_group and "Kami" or "Saya"
     local pron_low = is_group and "kami" or "saya"
 
-    front[#front + 1] = pandoc.RawBlock("openxml", run_p("SURAT PERNYATAAN", { align = "center", size = 13, bold = true, after = 280 }))
+    local bid_stmt = next_bm_id()
+    local stmt_p = run_p("SURAT PERNYATAAN", { align = "center", size = 13, bold = true, after = 280 })
+    stmt_p = stmt_p:gsub("</w:pPr>", '</w:pPr><w:bookmarkStart w:id="' .. bid_stmt .. '" w:name="h_802"/>', 1)
+    stmt_p = stmt_p:gsub("</w:p>$", '<w:bookmarkEnd w:id="' .. bid_stmt .. '"/></w:p>', 1)
+    front[#front + 1] = pandoc.RawBlock("openxml", stmt_p)
     front[#front + 1] = pandoc.RawBlock("openxml", run_p(pron_cap .. " yang bertanda tangan di bawah ini:", { size = 12, after = 120 }))
     local a_rows = {}
     for _, a in ipairs(authors) do
@@ -796,6 +838,7 @@ function Pandoc(doc)
     ))
 
     if is_group then
+      front[#front + 1] = pandoc.RawBlock("openxml", run_p("Hormat Kami,", { size = 11.5, after = 140 }))
       local sig_rows = {}
       for idx = 1, #authors, 2 do
         local a1 = authors[idx]
@@ -804,13 +847,13 @@ function Pandoc(doc)
           materai_box_xml(stamp_lbl),
           run_p("", { size = 10, after = 360 }),
           run_p(a1.name, { align = "center", size = 11.5, bold = true, after = 20 }),
-          run_p(a1.nim, { align = "center", size = 11, after = 200 }),
+          run_p("NPM. " .. a1.nim, { align = "center", size = 11, after = 200 }),
         })
         local c2 = a2 and cell_xml(2500, {
           materai_box_xml(stamp_lbl),
           run_p("", { size = 10, after = 360 }),
           run_p(a2.name, { align = "center", size = 11.5, bold = true, after = 20 }),
-          run_p(a2.nim, { align = "center", size = 11, after = 200 }),
+          run_p("NPM. " .. a2.nim, { align = "center", size = 11, after = 200 }),
         }) or cell_xml(2500, { run_p("", { size = 11 }) })
         sig_rows[#sig_rows + 1] = "<w:tr>" .. c1 .. c2 .. "</w:tr>"
       end
@@ -819,11 +862,12 @@ function Pandoc(doc)
       local a1 = authors[1] or { name = "", nim = "" }
       local sig_row = "<w:tr>" .. cell_xml(2500, { run_p("", { size = 11 }) }) ..
         cell_xml(2500, {
-          run_p(city .. ", " .. date_str, { align = "center", size = 11.5, after = 180 }),
+          run_p(city .. ", " .. date_str, { align = "center", size = 11.5, after = 20 }),
+          run_p("Hormat Saya,", { align = "center", size = 11.5, after = 160 }),
           materai_box_xml(stamp_lbl),
           run_p("", { size = 10, after = 360 }),
           run_p(a1.name, { align = "center", size = 11.5, bold = true, after = 20 }),
-          run_p(a1.nim, { align = "center", size = 11, after = 40 }),
+          run_p("NPM. " .. a1.nim, { align = "center", size = 11, after = 40 }),
         }) .. "</w:tr>"
       front[#front + 1] = pandoc.RawBlock("openxml", borderless_table_xml({ sig_row }, false))
     end
@@ -885,21 +929,64 @@ function Pandoc(doc)
   meta.abstract = nil
   meta["abstract-title"] = nil
 
+  -- Sisipkan entri bagian awal (LEMBAR PENGESAHAN, SURAT PERNYATAAN, ABSTRAK, ABSTRACT) di awal toc_entries
+  local pre_fm = {}
+  if has_approval then
+    pre_fm[#pre_fm + 1] = { level = 1, id = "h_801", text = "LEMBAR PENGESAHAN" }
+  end
+  if has_statement then
+    pre_fm[#pre_fm + 1] = { level = 1, id = "h_802", text = "SURAT PERNYATAAN" }
+  end
+  pre_fm[#pre_fm + 1] = { level = 1, id = "h_803", text = "ABSTRAK" }
+  pre_fm[#pre_fm + 1] = { level = 1, id = "h_804", text = "ABSTRACT" }
+  for i = #pre_fm, 1, -1 do
+    table.insert(toc_entries, 1, pre_fm[i])
+  end
+
+  -- Sisipkan entri front-matter (DAFTAR ISI, TABEL, GAMBAR, LAMPIRAN) tepat setelah KATA PENGANTAR pada toc_entries
+  local insert_pos = 1
+  for idx, e in ipairs(toc_entries) do
+    if e.level == 1 and (e.text == "KATA PENGANTAR" or e.text == "PRAKATA") then
+      insert_pos = idx + 1
+      break
+    end
+  end
+  local fm_list = { { level = 1, id = "h_901", text = "DAFTAR ISI" } }
+  if show_dt and #tbl_entries > 0 then
+    fm_list[#fm_list + 1] = { level = 1, id = "h_902", text = "DAFTAR TABEL" }
+  end
+  if show_dg and #fig_entries > 0 then
+    fm_list[#fm_list + 1] = { level = 1, id = "h_903", text = "DAFTAR GAMBAR" }
+  end
+  if #lamp_entries > 0 then
+    fm_list[#fm_list + 1] = { level = 1, id = "h_904", text = "DAFTAR LAMPIRAN" }
+  end
+  for i = #fm_list, 1, -1 do
+    table.insert(toc_entries, insert_pos, fm_list[i])
+  end
+
   local body = pandoc.List{}
   local inserted = false
   for _, blk in ipairs(processed_blocks) do
-    if not inserted and blk.tag == "Header" and blk.level == 1 and not is_unnumbered(blk) then
-      for _, b in ipairs(daftar_isi(tab_pos)) do body[#body + 1] = b end
+    local is_gloss_h1 = (blk.tag == "Header" and blk.level == 1 and is_unnumbered(blk) and utf8_upper(pandoc.utils.stringify(blk)) == "DAFTAR SINGKATAN DAN GLOSARIUM")
+    if not inserted and blk.tag == "Header" and blk.level == 1 and (is_gloss_h1 or not is_unnumbered(blk)) then
+      for _, b in ipairs(daftar_isi(tab_pos, "h_901")) do body[#body + 1] = b end
       if show_dt and #tbl_entries > 0 then
-        for _, b in ipairs(daftar_list("DAFTAR TABEL", "Tabel", tbl_entries, tab_pos)) do body[#body + 1] = b end
+        for _, b in ipairs(daftar_list("DAFTAR TABEL", "Tabel", tbl_entries, tab_pos, "h_902")) do body[#body + 1] = b end
       end
       if show_dg and #fig_entries > 0 then
-        for _, b in ipairs(daftar_list("DAFTAR GAMBAR", "Gambar", fig_entries, tab_pos)) do body[#body + 1] = b end
+        for _, b in ipairs(daftar_list("DAFTAR GAMBAR", "Gambar", fig_entries, tab_pos, "h_903")) do body[#body + 1] = b end
       end
       if #lamp_entries > 0 then
-        for _, b in ipairs(daftar_lampiran(lamp_entries, tab_pos)) do body[#body + 1] = b end
+        for _, b in ipairs(daftar_lampiran(lamp_entries, tab_pos, "h_904")) do body[#body + 1] = b end
       end
       inserted = true
+    end
+    if blk.tag == "Header" and blk.level == 2 and is_unnumbered(blk) then
+      local htxt = pandoc.utils.stringify(blk)
+      if htxt:match("^Lampiran 2") or htxt:match("^Lampiran 3") then
+        body[#body + 1] = pagebreak()
+      end
     end
     body[#body + 1] = blk
   end
