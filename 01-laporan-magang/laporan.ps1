@@ -217,7 +217,7 @@ function Cmd-Build-PDF {
         }
     }
 
-    $cslOpt = if (Test-Path "ieee.csl") { "ieee.csl" } else { "apa.csl" }
+    $cslOpt = if (Test-Path "apa.csl") { "apa.csl" } else { "ieee.csl" }
 
     $pandocArgs = @()
     $pandocArgs += $inputFiles
@@ -227,8 +227,9 @@ function Cmd-Build-PDF {
     $pandocArgs += "--citeproc"
     $pandocArgs += "--bibliography=references.bib"
     $pandocArgs += "--csl=$cslOpt"
-    $pandocArgs += "--metadata=reference-section-title=REFERENSI"
+    $pandocArgs += "--metadata=reference-section-title=DAFTAR PUSTAKA"
     $pandocArgs += "--top-level-division=chapter"
+    $pandocArgs += "--lua-filter=docx.lua"
     $pandocArgs += "--pdf-engine=typst"
     $pandocArgs += "--syntax-highlighting=none"
     $pandocArgs += @("-o", "Laporan.pdf")
@@ -292,7 +293,7 @@ function Cmd-Build-DOCX {
         }
     }
 
-    $cslOpt = if (Test-Path "ieee.csl") { "ieee.csl" } else { "apa.csl" }
+    $cslOpt = if (Test-Path "apa.csl") { "apa.csl" } else { "ieee.csl" }
 
     $tmpDocx = [System.IO.Path]::GetTempFileName() + ".docx"
     $sectDocx = [System.IO.Path]::GetTempFileName() + ".docx"
@@ -305,7 +306,7 @@ function Cmd-Build-DOCX {
         $pandocArgs += "--citeproc"
         $pandocArgs += "--bibliography=references.bib"
         $pandocArgs += "--csl=$cslOpt"
-        $pandocArgs += "--metadata=reference-section-title=REFERENSI"
+        $pandocArgs += "--metadata=reference-section-title=DAFTAR PUSTAKA"
         $pandocArgs += "--top-level-division=chapter"
         $pandocArgs += "--reference-doc=reference.docx"
         $pandocArgs += "--lua-filter=docx.lua"

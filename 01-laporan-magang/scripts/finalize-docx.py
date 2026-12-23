@@ -31,12 +31,13 @@ if sys.platform == "win32":
 
 SECT_IN_PPR = re.compile(r"<w:pPr><w:sectPr>(.*?)</w:sectPr></w:pPr>", re.S)
 FOOTER_REF = re.compile(r"<w:footerReference[^/]*/>")
+HEADER_REF = re.compile(r"<w:headerReference[^/]*/>")
 PGNUM_TAG = re.compile(r"<w:pgNumType[^/]*/>")
 DEFAULT_FOOTER_REF = '<w:footerReference r:id="rIdF1" w:type="default"/>'
-TARGET_PGMAR = '<w:pgMar w:top="2268" w:right="1701" w:bottom="1701" w:left="2268" w:header="720" w:footer="720" w:gutter="0"/>'
+TARGET_PGMAR = '<w:pgMar w:top="1701" w:right="1701" w:bottom="1701" w:left="2268" w:header="720" w:footer="720" w:gutter="0"/>'
 TEXT_WIDTH_DXA = 7937
 MAX_IMG_CX_EMU = 5040000   # 14.00 cm
-MAX_IMG_CY_EMU = 6900000   # 19.17 cm (menjaga gambar + caption dalam 1 halaman A4)
+MAX_IMG_CY_EMU = 7200000   # 20.00 cm (menjaga gambar + caption dalam 1 halaman A4 margin 3-4-3-3)
 
 
 def next_heading_text(doc, start):
@@ -55,11 +56,11 @@ def next_heading_text(doc, start):
 def classify_section_by_next(text):
     norm = re.sub(r"\s+", " ", text.strip().upper())
     if "LEMBAR PENGESAHAN" in norm or "HALAMAN PENGESAHAN" in norm or "SURAT PERNYATAAN" in norm:
-        return "cover"
+        return "no-num"
     if "KATA PENGANTAR" in norm or "PRAKATA" in norm:
-        return "roman-start-2"
+        return "no-num"
     if re.match(r"^BAB\s+(?:I|1|01)\b", norm) or norm.startswith("PENDAHULUAN"):
-        return "roman-cont"
+        return "roman-start-1"
     if re.match(r"^BAB\s+(?:II|2|02)\b", norm) or norm.startswith("GAMBARAN UMUM"):
         return "decimal-start-1"
     return "body-cont"
@@ -70,6 +71,7 @@ def sync_section_margins(doc):
 
 
 def ensure_footer(sect):
+    sect = HEADER_REF.sub("", sect)
     if "w:footerReference" not in sect:
         return DEFAULT_FOOTER_REF + sect
     return sect
@@ -93,25 +95,18 @@ def process_sections(doc):
     out = []
     last = 0
     changed = 0
-    seen_roman = False
     for m in matches:
         out.append(doc[last:m.start()])
-        sect = m.group(1)
+        sect = HEADER_REF.sub("", m.group(1))
         nxt_txt = next_heading_text(doc, m.end())
         kind = classify_section_by_next(nxt_txt)
-        if kind == "cover":
+        if kind == "no-num":
             sect = FOOTER_REF.sub("", sect)
             sect = set_pgnum(sect, None, None)
             changed += 1
-        elif kind == "roman-start-2":
+        elif kind == "roman-start-1":
             sect = ensure_footer(sect)
-            sect = set_pgnum(sect, "lowerRoman", "2")
-            seen_roman = True
-            changed += 1
-        elif kind == "roman-cont":
-            sect = ensure_footer(sect)
-            sect = set_pgnum(sect, "lowerRoman", None if seen_roman else "2")
-            seen_roman = True
+            sect = set_pgnum(sect, "lowerRoman", "1")
             changed += 1
         elif kind == "decimal-start-1":
             sect = ensure_footer(sect)
@@ -124,7 +119,14 @@ def process_sections(doc):
         out.append(f"<w:pPr><w:sectPr>{sect}</w:sectPr></w:pPr>")
         last = m.end()
     out.append(doc[last:])
-    return "".join(out), changed
+    doc = "".join(out)
+    # Pastikan trailing <w:sectPr> di akhir <w:body> juga punya footer tengah bawah & tanpa header
+    tail_pat = re.compile(r"(<w:sectPr\b[^>]*>)(.*?)(</w:sectPr>\s*</w:body>)", re.S)
+    def fix_tail(tm):
+        s_inner = ensure_footer(tm.group(2))
+        return tm.group(1) + s_inner + tm.group(3)
+    doc = tail_pat.sub(fix_tail, doc, count=1)
+    return doc, changed
 
 
 def upgrade_content_tables(doc):
@@ -274,24 +276,23 @@ def number_display_equations(doc):
             eq_in_bab += 1
             count += 1
             ch = bab if bab > 0 else 1
-            eq_label = f"({ch}.{eq_in_bab})"
+            # Bab III 3.3.1 Pedoman 2024: mulai 10 ketukan (~1,5 cm = 850 dxa) dari kiri, nomor rata kanan (4-1)
+            eq_label = f"({ch}-{eq_in_bab})"
             omath = re.search(r"<m:oMathPara>.*?</m:oMathPara>", p, re.S).group(0)
-            w_side = 800
-            w_mid = TEXT_WIDTH_DXA - (2 * w_side)
+            w_right = 950
+            w_left = TEXT_WIDTH_DXA - w_right
             tbl = (
                 f'<w:tbl><w:tblPr>'
                 f'<w:tblW w:w="{TEXT_WIDTH_DXA}" w:type="dxa"/>'
                 f'<w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/>'
                 f'<w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>'
                 f'</w:tblPr>'
-                f'<w:tblGrid><w:gridCol w:w="{w_side}"/><w:gridCol w:w="{w_mid}"/><w:gridCol w:w="{w_side}"/></w:tblGrid>'
+                f'<w:tblGrid><w:gridCol w:w="{w_left}"/><w:gridCol w:w="{w_right}"/></w:tblGrid>'
                 f'<w:tr><w:trPr><w:cantSplit/></w:trPr>'
-                f'<w:tc><w:tcPr><w:tcW w:w="{w_side}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
-                f'<w:p><w:pPr><w:spacing w:before="60" w:after="60"/></w:pPr></w:p></w:tc>'
-                f'<w:tc><w:tcPr><w:tcW w:w="{w_mid}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
-                f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="80" w:after="80"/></w:pPr>{omath}</w:p></w:tc>'
-                f'<w:tc><w:tcPr><w:tcW w:w="{w_side}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
-                f'<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="60" w:after="60"/></w:pPr>'
+                f'<w:tc><w:tcPr><w:tcW w:w="{w_left}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
+                f'<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="850" w:firstLine="0"/><w:spacing w:before="80" w:after="80"/></w:pPr>{omath}</w:p></w:tc>'
+                f'<w:tc><w:tcPr><w:tcW w:w="{w_right}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>'
+                f'<w:p><w:pPr><w:jc w:val="right"/><w:ind w:left="0" w:firstLine="0"/><w:spacing w:before="60" w:after="60"/></w:pPr>'
                 f'<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
                 f'<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t>{eq_label}</w:t></w:r></w:p></w:tc>'
                 f'</w:tr></w:tbl>'
@@ -405,14 +406,62 @@ def fix_styles(styles, tab_pos):
     <w:szCs w:val="24"/>
   </w:rPr>
 </w:style>""",
+        "BodyText": f"""<w:style w:type="paragraph" w:styleId="BodyText">
+  <w:name w:val="Body Text"/>
+  <w:basedOn w:val="Normal"/>
+  <w:qFormat/>
+  <w:pPr>
+    <w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+    <w:ind w:left="0" w:right="0" w:firstLine="425"/>
+    <w:jc w:val="both"/>
+  </w:pPr>
+  <w:rPr>
+    {tnr}
+    <w:color w:val="000000"/>
+    <w:sz w:val="24"/>
+    <w:szCs w:val="24"/>
+  </w:rPr>
+</w:style>""",
+        "FirstParagraph": f"""<w:style w:type="paragraph" w:customStyle="1" w:styleId="FirstParagraph">
+  <w:name w:val="First Paragraph"/>
+  <w:basedOn w:val="BodyText"/>
+  <w:qFormat/>
+  <w:pPr>
+    <w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+    <w:ind w:left="0" w:right="0" w:firstLine="425"/>
+    <w:jc w:val="both"/>
+  </w:pPr>
+  <w:rPr>
+    {tnr}
+    <w:color w:val="000000"/>
+    <w:sz w:val="24"/>
+    <w:szCs w:val="24"/>
+  </w:rPr>
+</w:style>""",
+        "Bibliography": f"""<w:style w:type="paragraph" w:styleId="Bibliography">
+  <w:name w:val="Bibliography"/>
+  <w:basedOn w:val="Normal"/>
+  <w:qFormat/>
+  <w:pPr>
+    <w:spacing w:before="0" w:after="180" w:line="240" w:lineRule="auto"/>
+    <w:ind w:left="425" w:right="0" w:hanging="425"/>
+    <w:jc w:val="both"/>
+  </w:pPr>
+  <w:rPr>
+    {tnr}
+    <w:color w:val="000000"/>
+    <w:sz w:val="24"/>
+    <w:szCs w:val="24"/>
+  </w:rPr>
+</w:style>""",
         "ImageCaption": f"""<w:style w:type="paragraph" w:customStyle="1" w:styleId="ImageCaption">
   <w:name w:val="Image Caption"/>
   <w:basedOn w:val="Normal"/>
   <w:qFormat/>
   <w:pPr>
-    <w:spacing w:before="80" w:after="200" w:line="250" w:lineRule="auto"/>
+    <w:spacing w:before="80" w:after="200" w:line="240" w:lineRule="auto"/>
     <w:ind w:left="0" w:right="0" w:firstLine="0"/>
-    <w:jc w:val="center"/>
+    <w:jc w:val="left"/>
   </w:pPr>
   <w:rPr>
     {tnr}
@@ -427,13 +476,15 @@ def fix_styles(styles, tab_pos):
   <w:qFormat/>
   <w:pPr>
     <w:keepNext/>
-    <w:spacing w:before="200" w:after="100" w:line="250" w:lineRule="auto"/>
+    <w:spacing w:before="200" w:after="100" w:line="240" w:lineRule="auto"/>
     <w:ind w:left="0" w:right="0" w:firstLine="0"/>
-    <w:jc w:val="center"/>
+    <w:jc w:val="left"/>
   </w:pPr>
   <w:rPr>
     {tnr}
     <w:color w:val="000000"/>
+    <w:i/>
+    <w:iCs/>
     <w:sz w:val="24"/>
     <w:szCs w:val="24"/>
   </w:rPr>
@@ -446,7 +497,7 @@ def fix_styles(styles, tab_pos):
     <w:keepNext/>
     <w:spacing w:before="160" w:after="60" w:line="240" w:lineRule="auto"/>
     <w:ind w:left="0" w:right="0" w:firstLine="0"/>
-    <w:jc w:val="center"/>
+    <w:jc w:val="left"/>
   </w:pPr>
 </w:style>""",
         "AbstractBody": f"""<w:style w:type="paragraph" w:customStyle="1" w:styleId="AbstractBody">
@@ -454,7 +505,7 @@ def fix_styles(styles, tab_pos):
   <w:basedOn w:val="Normal"/>
   <w:qFormat/>
   <w:pPr>
-    <w:spacing w:before="0" w:after="120" w:line="300" w:lineRule="auto"/>
+    <w:spacing w:before="0" w:after="120" w:line="240" w:lineRule="auto"/>
     <w:ind w:left="0" w:right="0" w:firstLine="0"/>
     <w:jc w:val="both"/>
   </w:pPr>

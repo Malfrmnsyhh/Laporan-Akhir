@@ -20,12 +20,13 @@ local bm_counter = 9000
 local toc_entries = {}
 local tbl_entries = {}
 local fig_entries = {}
+local lamp_entries = {}
 
 local chapter_prefix = "BAB "
 local chapter_num_fmt = "roman"
 local sub_dot = false
 local subsub_dot = false
-local doc_margins = { top = 2268, right = 1701, bottom = 1701, left = 2268 }
+local doc_margins = { top = 1701, right = 1701, bottom = 1701, left = 2268 }
 
 local function next_bm_id()
   bm_counter = bm_counter + 1
@@ -252,13 +253,26 @@ local function prepend_caption_prefix(caption_long, kind_label, seq_name, ch_num
   local bid = next_bm_id()
   local b_start = pandoc.RawInline("openxml", '<w:bookmarkStart w:id="' .. bid .. '" w:name="' .. bm_name .. '"/>')
   local b_end = pandoc.RawInline("openxml", '<w:bookmarkEnd w:id="' .. bid .. '"/>')
-  local prefix_str = kind_label .. " " .. tostring(ch_num) .. "."
-  local new_inlines = pandoc.List{
-    b_start,
-    pandoc.Str(prefix_str),
-    seq_field_inline(seq_name, item_num, item_num == 1),
-    pandoc.Str(": "),
-  }
+  local nbsp2 = "\194\160\194\160"
+  local new_inlines
+  if kind_label == "Gambar" then
+    -- Bab III 3.3.3 Pedoman 2024: kata "Gambar" dicetak miring, nomor dan judul tegak, pemisah 2 spasi tanpa titik dua
+    new_inlines = pandoc.List{
+      b_start,
+      pandoc.Emph({ pandoc.Str("Gambar") }),
+      pandoc.Str(" " .. tostring(ch_num) .. "."),
+      seq_field_inline(seq_name, item_num, item_num == 1),
+      pandoc.Str(nbsp2),
+    }
+  else
+    -- Bab III 3.3.2 Pedoman 2024: Tabel miring (dari style TableCaption), pemisah 2 spasi tanpa titik dua
+    new_inlines = pandoc.List{
+      b_start,
+      pandoc.Str(kind_label .. " " .. tostring(ch_num) .. "."),
+      seq_field_inline(seq_name, item_num, item_num == 1),
+      pandoc.Str(nbsp2),
+    }
+  end
   for _, x in ipairs(first_blk.content) do
     new_inlines[#new_inlines + 1] = x
   end
@@ -284,6 +298,9 @@ local function process_header(el, idx_counter)
       toc_entries[#toc_entries + 1] = { level = 1, id = bm_name, text = utf8_upper(title) }
     elseif el.level == 2 then
       toc_entries[#toc_entries + 1] = { level = 2, id = bm_name, text = title }
+      if in_appendix then
+        lamp_entries[#lamp_entries + 1] = { id = bm_name, text = title }
+      end
     end
     local nc = pandoc.List{ b_start }
     for _, x in ipairs(el.content) do nc[#nc + 1] = x end
@@ -482,6 +499,35 @@ local function daftar_list(heading_txt, seq_name, entries, tab_pos)
   return out
 end
 
+local function lamp_entry_xml(e, tab_pos)
+  local rpr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>'
+  return '<w:p><w:pPr><w:pStyle w:val="TableOfFigures"/>' ..
+    '<w:spacing w:before="40" w:after="40" w:line="250" w:lineRule="auto"/>' ..
+    '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="' .. tostring(tab_pos) .. '"/></w:tabs>' ..
+    '<w:ind w:left="0" w:right="450" w:firstLine="0"/><w:jc w:val="left"/></w:pPr>' ..
+    '<w:hyperlink w:anchor="' .. e.id .. '" w:history="1">' ..
+    '<w:r>' .. rpr .. '<w:t xml:space="preserve">' .. xml_esc(e.text) .. '</w:t></w:r>' ..
+    '</w:hyperlink>' ..
+    '<w:r>' .. rpr .. '<w:tab/></w:r>' ..
+    '<w:r><w:fldChar w:fldCharType="begin"/></w:r>' ..
+    '<w:r><w:instrText xml:space="preserve"> PAGEREF ' .. e.id .. ' \\h </w:instrText></w:r>' ..
+    '<w:r><w:fldChar w:fldCharType="separate"/></w:r>' ..
+    '<w:r>' .. rpr .. '<w:t>0</w:t></w:r>' ..
+    '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>'
+end
+
+local function daftar_lampiran(entries, tab_pos)
+  local out = pandoc.List{}
+  out[#out + 1] = pagebreak()
+  out[#out + 1] = pandoc.RawBlock("openxml",
+    '<w:p><w:pPr><w:pStyle w:val="TOCHeading"/><w:jc w:val="center"/><w:outlineLvl w:val="9"/></w:pPr>' ..
+    '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:color w:val="000000"/><w:b/><w:bCs/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t>DAFTAR LAMPIRAN</w:t></w:r></w:p>')
+  for _, e in ipairs(entries) do
+    out[#out + 1] = pandoc.RawBlock("openxml", lamp_entry_xml(e, tab_pos))
+  end
+  return out
+end
+
 local function Meta(meta)
   if meta["heading_chapter_prefix"] ~= nil then
     local pfx = meta_str(meta, "heading_chapter_prefix")
@@ -528,6 +574,41 @@ local function walk_blocks_topdown(blks, state)
 end
 
 function Pandoc(doc)
+  if FORMAT == "typst" then
+    local out_blocks = pandoc.List{}
+    local inserted_roman = false
+    for _, blk in ipairs(doc.blocks) do
+      if blk.tag == "RawBlock" and blk.format == "typst" then
+        -- Normalisasi raw block lama di cover.md agar tunduk pada standar Pedoman 2024 (spasi 1,5 & indent 0,75cm all:true)
+        local txt = blk.text
+        txt = txt:gsub(
+          "#set par%(justify:%s*true,%s*leading:%s*0%.75em,%s*first%-line%-indent:%s*1%.27cm%)",
+          "#set par(justify: true, leading: 0.85em, spacing: 0.85em, first-line-indent: (amount: 0.75cm, all: true))"
+        )
+        txt = txt:gsub(
+          "first%-line%-indent:%s*1%.27cm",
+          "first-line-indent: (amount: 0.75cm, all: true)"
+        )
+        blk.text = txt
+        out_blocks[#out_blocks + 1] = blk
+      elseif not inserted_roman and blk.tag == "Header" and blk.level == 1 and is_unnumbered(blk) then
+        local htxt = utf8_upper(pandoc.utils.stringify(blk.content))
+        if htxt:find("KATA PENGANTAR") then
+          -- Bab III 3.1.6: Nomor halaman Romawi kecil dimulai dari Kata Pengantar di tengah bawah
+          out_blocks[#out_blocks + 1] = pandoc.RawBlock(
+            "typst",
+            '#pagebreak(weak: true)\n#set page(numbering: "i", number-align: center + bottom)\n#counter(page).update(1)'
+          )
+          inserted_roman = true
+        end
+        out_blocks[#out_blocks + 1] = blk
+      else
+        out_blocks[#out_blocks + 1] = blk
+      end
+    end
+    doc.blocks = out_blocks
+    return doc
+  end
   if FORMAT ~= "docx" then return doc end
   local meta = doc.meta
   local title = meta_str(meta, "title")
@@ -814,6 +895,9 @@ function Pandoc(doc)
       end
       if show_dg and #fig_entries > 0 then
         for _, b in ipairs(daftar_list("DAFTAR GAMBAR", "Gambar", fig_entries, tab_pos)) do body[#body + 1] = b end
+      end
+      if #lamp_entries > 0 then
+        for _, b in ipairs(daftar_lampiran(lamp_entries, tab_pos)) do body[#body + 1] = b end
       end
       inserted = true
     end
