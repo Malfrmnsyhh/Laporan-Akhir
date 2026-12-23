@@ -27,22 +27,14 @@ $else$
 $endif$
 #set text(hyphenate: false)
 
-// Spasi 1,5 naskah utama & indentasi baris pertama 0,75 cm untuk SELURUH alinea (termasuk alinea pertama di bawah heading)
-$if(line_spacing)$
+// Spasi 1,5 naskah utama (setara 1,5 spasi Microsoft Word ~22,1 pt baseline-to-baseline, 30-31 baris/hal)
+// & indentasi baris pertama 0,75 cm untuk SELURUH alinea (termasuk alinea pertama di bawah heading)
 #set par(
   justify: true,
-  leading: $line_spacing$,
-  spacing: $line_spacing$,
+  leading: 1.18em,
+  spacing: 1.18em,
   first-line-indent: (amount: $if(first_line_indent)$$first_line_indent$$else$0.75cm$endif$, all: true),
 )
-$else$
-#set par(
-  justify: true,
-  leading: 0.85em,
-  spacing: 0.85em,
-  first-line-indent: (amount: 0.75cm, all: true),
-)
-$endif$
 
 // Daftar Pustaka APA (Bab III 3.2.2): 1 spasi dalam entri, 1,5 spasi antar entri, hanging indent 0,75 cm
 #show bibliography: set par(leading: 0.55em, spacing: 0.55em, hanging-indent: 0.75cm, first-line-indent: (amount: 0cm, all: false))
@@ -138,49 +130,57 @@ $endif$
 }
 
 #show heading.where(level: 1): it => [
-  #if it.numbering == none and it.body.has("text") and upper(it.body.text) == "LAMPIRAN" [
-    #in-appendix.update(true)
-  ] else if it.numbering != none [
-    #in-appendix.update(false)
-  ]
-  #counter(figure.where(kind: image)).update(0)
-  #counter(figure.where(kind: table)).update(0)
-  #counter(figure.where(kind: raw)).update(0)
-  #counter(math.equation).update(0)
-  #pagebreak(weak: true)
-  #align(center)[
-    #block(inset: (top: 0.4em, bottom: 1.5em))[
-      #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
-      #text(size: 14pt, weight: "bold")[
-        #if it.numbering != none [
-          #if chapter-prefix != "" [
-            #(chapter-prefix + format-chapter-num(counter(heading).get().at(0)))
-            #linebreak()
+  #if it.has("label") and str(it.label).starts-with("fm-") [
+    // Penanda halaman awal untuk DAFTAR ISI tanpa mengubah tata letak halaman
+  ] else [
+    #if it.numbering == none and it.body.has("text") and upper(it.body.text) == "LAMPIRAN" [
+      #in-appendix.update(true)
+    ] else if it.numbering != none [
+      #in-appendix.update(false)
+    ]
+    #counter(figure.where(kind: image)).update(0)
+    #counter(figure.where(kind: table)).update(0)
+    #counter(figure.where(kind: raw)).update(0)
+    #counter(math.equation).update(0)
+    #pagebreak(weak: true)
+    #align(center)[
+      #block(inset: (top: 0.4em, bottom: 1.0em))[
+        #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
+        #text(size: 14pt, weight: "bold")[
+          #if it.numbering != none [
+            #if chapter-prefix != "" [
+              #(chapter-prefix + format-chapter-num(counter(heading).get().at(0)))
+              #linebreak()
+            ] else [
+              #(format-chapter-num(counter(heading).get().at(0)) + ". ")
+            ]
+            #if it.body.has("text") [
+              #upper(it.body.text)
+            ] else [
+              #upper(it.body)
+            ]
           ] else [
-            #(format-chapter-num(counter(heading).get().at(0)) + ". ")
+            #it.body
           ]
-          #if it.body.has("text") [
-            #upper(it.body.text)
-          ] else [
-            #upper(it.body)
-          ]
-        ] else [
-          #it.body
         ]
       ]
     ]
   ]
 ]
 
-#show heading.where(level: 2): it => {
-  block(above: 1.0em, below: 0.5em, sticky: true)[
+#show heading.where(level: 2): it => context {
+  let raw = repr(it.body)
+  if in-appendix.get() and (raw.contains("Lampiran 2") or raw.contains("Lampiran 3")) {
+    pagebreak(weak: true)
+  }
+  block(above: 1.5em, below: 1.3em, sticky: true)[
     #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
     #text(size: 12pt, weight: "bold")[#it]
   ]
 }
 
 #show heading.where(level: 3): it => {
-  block(above: 0.8em, below: 0.4em, sticky: true)[
+  block(above: 1.25em, below: 1.05em, sticky: true)[
     #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
     #text(size: 12pt, weight: "bold")[#it]
   ]
@@ -215,37 +215,27 @@ $endif$
   ]
 }
 
-#show outline.entry.where(level: 1): set text(weight: "bold")
 #show outline: it => {
   set par(leading: 0.65em, spacing: 0.65em, first-line-indent: 0cm)
-  it
-  // Bab II 2.1: Bangkitkan otomatis DAFTAR LAMPIRAN tepat setelah DAFTAR GAMBAR
-  if it.target == figure.where(kind: image) {
-    context {
-      if query(<lampiran>).len() > 0 {
-        let lamps = query(selector(heading.where(level: 2)).after(<lampiran>))
-        if lamps.len() > 0 {
-          pagebreak()
-          outline(
-            title: align(center)[#text(size: 14pt, weight: "bold")[DAFTAR LAMPIRAN]],
-            indent: 0pt,
-            target: selector(heading.where(level: 2)).after(<lampiran>),
-          )
-        }
-      }
-    }
+  let tgt = repr(it.target)
+  if tgt.contains("figure") or tgt.contains("lampiran") {
+    show outline.entry: set text(weight: "regular")
+    it
+  } else {
+    show outline.entry.where(level: 1): set text(weight: "bold")
+    it
   }
 }
 
 #set table(
   stroke: 0.5pt + luma(140),
-  inset: (x: 5pt, y: 5pt),
+  inset: (x: 4.5pt, y: 4pt),
   align: left,
   fill: (_, y) => if y == 0 { luma(242) },
 )
 #show table: it => {
-  set text(size: 10pt, hyphenate: false)
-  set par(justify: false, leading: 0.55em, spacing: 0.45em, first-line-indent: 0pt)
+  set text(size: 9.5pt, hyphenate: false)
+  set par(justify: false, leading: 0.5em, spacing: 0.4em, first-line-indent: 0pt)
   show regex("::|/|_|\\."): m => m + sym.zws
   show regex("[a-z][A-Z]"): m => m.text.slice(0, 1) + sym.zws + m.text.slice(1)
   it
@@ -254,22 +244,33 @@ $endif$
 #show table.cell: set block(breakable: false)
 
 // Bab III 3.3.2 & 3.3.3: Format Tabel & Gambar rata kiri, 1 spasi, pemisah 2 spasi tanpa titik dua
+// Tabel di bab inti (non-lampiran) dijaga utuh 1 halaman (breakable: false); tabel panjang Lampiran boleh bersambung
 #set figure.caption(separator: [\u{00A0}\u{00A0}], position: bottom)
 
+#show figure.where(kind: table, caption: none): set figure(outlined: false, numbering: none)
 #show figure.where(kind: table): set align(left)
-#show figure.where(kind: table): set block(breakable: true)
 #show figure.where(kind: table): set figure.caption(position: top)
-#show figure.where(kind: table): it => {
-  show figure.caption: c => block(width: 100%, sticky: true, above: 0.9em, below: 0.5em)[
-    #set align(left)
-    #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
-    #set text(size: 12pt, style: "italic")
-    #c.supplement #context c.counter.display(c.numbering)\u{00A0}\u{00A0}#c.body
-  ]
-  it
+#show figure.where(kind: table): it => context {
+  if it.caption == none {
+    set block(breakable: true)
+    it.body
+  } else {
+    let is-app = in-appendix.get()
+    set block(breakable: is-app)
+    block(width: 100%, breakable: is-app)[
+      #set align(left)
+      #show figure.caption: c => block(width: 100%, sticky: true, above: 0.8em, below: 0.45em)[
+        #set align(left)
+        #set par(justify: false, leading: 0.55em, first-line-indent: 0cm)
+        #set text(size: 12pt, style: "italic")
+        #c.supplement #context c.counter.display(c.numbering)\u{00A0}\u{00A0}#c.body
+      ]
+      #it
+    ]
+  }
 }
 
-#show figure.where(kind: image): set align(left)
+#show figure.where(kind: image): set align(center)
 #show figure.where(kind: image): set block(breakable: false)
 #show figure.where(kind: image): it => {
   show figure.caption: c => block(width: 100%, above: 0.6em, below: 0.9em)[
@@ -318,14 +319,14 @@ $endif$
       row-gutter: 0.28cm,
       align: (left, left),
       ..doc-authors.map(a => (
-        text(size: 12pt)[#a.name],
-        text(size: 12pt)[(#a.nim)],
+        text(size: 12pt, weight: "bold")[#upper(a.name)],
+        text(size: 12pt)[NPM. #a.nim],
       )).flatten()
     )
   ] else [
     #for a in doc-authors [
-      #text(size: 12pt, weight: "bold")[#a.name] \
-      #text(size: 12pt)[(#a.nim)]
+      #text(size: 12pt, weight: "bold")[#upper(a.name)] \
+      #text(size: 12pt)[NPM. #a.nim]
     ]
   ]
 ]
@@ -340,13 +341,16 @@ $endif$
 ]
 #v(0.4cm)
 
-// Halaman depan sebelum Kata Pengantar tanpa nomor halaman (Bab III 3.1.6: Romawi mulai Kata Pengantar)
+// Mulai penomoran Romawi kecil (i, ii, iii, ...) di tengah bawah tepat dari Lembar Pengesahan
 #pagebreak()
+#set page(numbering: "i", number-align: center + bottom)
+#counter(page).update(1)
 
 // ============================================================================
 // 2. LEMBAR PENGESAHAN PRAKTEK KERJA LAPANGAN KONVERSI (4 Tanda Tangan)
 // ============================================================================
 $if(approval)$
+#heading(level: 1, numbering: none, outlined: true)[LEMBAR PENGESAHAN] <fm-pengesahan>
 #block[
   #set par(justify: false, first-line-indent: 0cm, leading: 0.65em)
   #align(center)[
@@ -362,20 +366,33 @@ $if(approval)$
     text(size: 11pt, weight: "bold")[#upper("$title$".replace("\n", " "))],
     text(size: 11pt, weight: "bold")[Oleh],
     text(size: 11pt, weight: "bold")[:],
-    grid(
-      columns: (1fr, auto),
-      column-gutter: 0.8cm,
-      row-gutter: 0.2cm,
-      ..doc-authors.map(a => (
-        text(size: 11pt, weight: "bold")[#a.name],
-        text(size: 11pt, weight: "bold")[(#a.nim)],
-      )).flatten()
-    ),
+    if is-group [
+      #stack(
+        spacing: 0.18cm,
+        ..doc-authors.map(a => text(size: 11pt, weight: "bold")[#upper(a.name)])
+      )
+    ] else [
+      #for a in doc-authors [
+        #text(size: 11pt, weight: "bold")[#upper(a.name)]
+      ]
+    ],
+    text(size: 11pt, weight: "bold")[NPM],
+    text(size: 11pt, weight: "bold")[:],
+    if is-group [
+      #stack(
+        spacing: 0.18cm,
+        ..doc-authors.map(a => text(size: 11pt, weight: "bold")[#a.nim])
+      )
+    ] else [
+      #for a in doc-authors [
+        #text(size: 11pt, weight: "bold")[#a.nim]
+      ]
+    ],
   )
   #v(0.7cm)
   #align(center)[
     #text(size: 11pt, weight: "bold")[Telah Diseminarkan Dalam Ujian PKL, pada :] \
-    #text(size: 11pt, weight: "bold")[Hari $if(approval.exam_day)$$approval.exam_day$$else$........$endif$, Tanggal $if(approval.exam_date)$$approval.exam_date$$else$........$endif$ Bulan $if(approval.exam_month)$$approval.exam_month$$else$Desember$endif$ $if(approval.exam_year)$$approval.exam_year$$else$2026$endif$]
+    #text(size: 11pt, weight: "bold")[Hari $if(approval.exam_day)$$approval.exam_day$$else$........$endif$, Tanggal $if(approval.exam_date)$$approval.exam_date$$else$........$endif$ $if(approval.exam_month)$$approval.exam_month$$else$Desember$endif$ $if(approval.exam_year)$$approval.exam_year$$else$2026$endif$]
   ]
   #v(0.8cm)
   #align(center)[#text(size: 11pt, weight: "bold")[Menyetujui]]
@@ -386,7 +403,7 @@ $if(approval)$
     $for(approval.supervisors)$
     align(center)[
       #text(size: 11pt, weight: "bold")[$it.role$] \
-      #v(2.0cm)
+      $if(it.signature)$#box(height: 2.0cm)[#align(center + horizon)[#image("$it.signature$", height: 1.65cm)]]$else$#box(height: 2.0cm)[]$endif$ \
       #underline(text(size: 10.5pt, weight: "bold")[$it.name$]) \
       $if(it.nip)$#text(size: 10pt, weight: "bold")[NIP. $it.nip$]$endif$
     ],
@@ -418,6 +435,7 @@ $endif$
 // 3. SURAT PERNYATAAN KEASLIAN KEGIATAN PKL (Bermaterai Rp10.000)
 // ============================================================================
 $if(statement.enabled)$
+#heading(level: 1, numbering: none, outlined: true)[SURAT PERNYATAAN] <fm-pernyataan>
 #block[
   #set par(justify: true, first-line-indent: 0cm, leading: 0.72em)
   #align(center)[
@@ -450,6 +468,8 @@ $if(statement.enabled)$
   #text(size: 12pt)[Valid, dan perusahaan/instansi tempat #pron-low melaksanakan PKL benar adanya serta dapat dibuktikan kebenarannya. Jika #pron-low menyalahi surat pernyataan yang #pron-low buat maka #pron-low siap menerima konsekuensi akademik maupun non-akademik. Demikian surat pernyataan ini #pron-low buat sebagai syarat laporan PKL di Program Studi Informatika, Fakultas Ilmu Komputer, Universitas Pembangunan Nasional "Veteran" Jawa Timur.]
   #v(1.1cm)
   #if is-group [
+    #text(size: 11.5pt)[Hormat Kami,]
+    #v(0.35cm)
     #grid(
       columns: (1fr, 1fr),
       column-gutter: 1.0cm,
@@ -459,7 +479,7 @@ $if(statement.enabled)$
         #box(stroke: 0.5pt + luma(150), inset: (x: 10pt, y: 6pt))[#text(size: 9.5pt)[$if(statement.stamp_label)$$statement.stamp_label$$else$Materai Rp10.000$endif$]]
         #v(0.9cm)
         #text(size: 11.5pt, weight: "bold")[#a.name] \
-        #text(size: 11pt)[#a.nim]
+        #text(size: 11pt)[NPM. #a.nim]
       ])
     )
   ] else [
@@ -467,13 +487,14 @@ $if(statement.enabled)$
       #box(width: 7cm)[
         #set par(justify: false, first-line-indent: 0cm)
         #align(center)[
-          #text(size: 11.5pt)[$if(city)$$city$$else$Surabaya$endif$, $if(date)$$date$$else$Desember 2026$endif$]
+          #text(size: 11.5pt)[$if(city)$$city$$else$Surabaya$endif$, $if(date)$$date$$else$Desember 2026$endif$] \
+          #text(size: 11.5pt)[Hormat Saya,]
           #v(0.35cm)
           #box(stroke: 0.5pt + luma(150), inset: (x: 10pt, y: 6pt))[#text(size: 9.5pt)[$if(statement.stamp_label)$$statement.stamp_label$$else$Materai Rp10.000$endif$]]
           #v(0.9cm)
           #for a in doc-authors [
             #text(size: 11.5pt, weight: "bold")[#a.name] \
-            #text(size: 11pt)[#a.nim]
+            #text(size: 11pt)[NPM. #a.nim]
           ]
         ]
       ]
@@ -487,6 +508,7 @@ $endif$
 // 4. ABSTRAK BAHASA INDONESIA (dengan Tabel Header Mini)
 // ============================================================================
 $if(abstract_id)$
+#heading(level: 1, numbering: none, outlined: true)[ABSTRAK] <fm-abstrak>
 #block[
   #set par(justify: false, first-line-indent: 0cm, leading: 0.6em)
   #grid(
@@ -532,6 +554,7 @@ $endif$
 // 5. ABSTRACT BAHASA INGGRIS
 // ============================================================================
 $if(abstract_en)$
+#heading(level: 1, numbering: none, outlined: true)[ABSTRACT] <fm-abstract>
 #block[
   #set par(justify: true, leading: 0.65em, first-line-indent: 0cm)
   #text(size: 12pt, weight: "bold")[ABSTRACT]
