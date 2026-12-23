@@ -8,13 +8,14 @@ Dokumen ini memetakan seluruh aset gambar yang sudah tersedia (`READY`, tersimpa
 
 | Subfolder | Jumlah `READY` | Jumlah `PENDING` | Fokus Konten |
 | :--- | :---: | :---: | :--- |
-| `gambar/01-profil/` | 6 | 0 | Logo UPN, logo resmi JTV (`.svg`/`.png`), struktur organisasi JTV, LOA, dan MoA/PKS |
+| `gambar/01-profil/` | 4 | 0 | Logo UPN, logo resmi JTV (`.svg`/`.png`), dan bagan struktur organisasi JTV (Direksi & Direktorat Teknik) |
 | `gambar/02-uiux-figma/` | 4 | 0 | Kanvas purwarupa Figma (`FIG-01`), papan palet warna & tipografi (`FIG-02`), pustaka komponen (`FIG-03`), dan 13 varian *2-Tier Sidebar* (`FIG-04`) |
 | `gambar/03-dc-ops/` | 21 | 0 | DFD Konteks, *Physical ERD*, 5 diagram arsitektur klaster, tangkapan layar 5 klaster, serta komposit uji *anti-replay* `VP-202611-0004` |
 | `gambar/04-integrasi-tim/` | 10 | 0 | 6 diagram arsitektur modul lintas tim + 4 tangkapan layar antarmuka integrasi (`CorePlatform`, `CRM & Sales`, `Finance & Accounting`, `HR & Service Support`) |
 | `gambar/05-pengujian/` | 4 | 0 | 3 bukti *Postman* (`200`/`422`/`409`) + hasil terminal *PHPUnit* (`11 suites`, `170 tests`, `1.149 assertions`) |
-| `gambar/06-wfo/` | 6 | 0 | 6 foto dokumentasi WFO di Gedung Graha Pena JTV: 1 foto untuk Bab 3.1, 2 foto sesi *code review*/UAT untuk Bab 4.6.3 (`TEST-05A`/`05B`), dan 3 foto untuk Lampiran 4 |
-| **Total** | **51** | **0** | **Seluruh 51 aset `READY` terverifikasi secara visual ada di `01-laporan-magang/gambar/`** |
+| `gambar/06-wfo/` | 3 | 0 | 3 foto dokumentasi WFO/UAT aktif di Gedung Graha Pena JTV: 1 foto untuk Bab 3.1 (`3.jpeg`) dan 2 foto sesi *code review*/UAT untuk Bab 4.6.3 (`1.jpeg`, `2.jpeg`); berkas `4.jpeg`–`6.jpeg` tetap disimpan sebagai arsip non-lampiran |
+| `gambar/` & `gambar/ttd/` | 2 | 0 | Paraf validasi pembimbing (`ttd/signature.png`) pada Lampiran 1 dan sertifikat penyelesaian magang resmi PT JTV (`sertifikat.jpeg`) pada Lampiran 2 |
+| **Total Aktif** | **48** | **0** | **Seluruh 48 aset aktif `READY` terverifikasi secara visual ada di `01-laporan-magang/gambar/`** |
 
 ---
 
@@ -28,8 +29,8 @@ Dokumen ini memetakan seluruh aset gambar yang sudah tersedia (`READY`, tersimpa
 | `PROF-01B` | `gambar/01-profil/logo-jtv.png` (vektor: `logo-jtv.svg`) | PT JTV (pembaruan identitas 1 April 2022) | Bab 2.1 (Sejarah Perusahaan) | Logo resmi PT Jawa Pos Media Televisi (JTV) resolusi tinggi (salinan raster `.png` dari `logo-jtv.svg`) | `READY` |
 | `PROF-02` | `gambar/01-profil/struktur-organisasi-jtv-direksi.png` | PT JTV | Bab 2.2 (Struktur Organisasi) | Bagan struktur organisasi jajaran direksi PT Jawa Pos Media Televisi (JTV) | `READY` |
 | `PROF-03` | `gambar/01-profil/struktur-organisasi-jtv-teknik.png` | PT JTV | Bab 2.2 (Struktur Organisasi) | Bagan struktur Direktorat Teknik dan Unit TI beserta posisi tim magang MSDC ERP | `READY` |
-| `PROF-04` | `gambar/LOA.png` (salinan arsip: `gambar/01-profil/loa-jtv.png`) | PT JTV | Lampiran 2 | Pindaian resmi *Letter of Acceptance* (LOA) bertanggal 20 Agustus 2026 dari Umum & HRD PT JTV (`606x898`) | `READY` |
-| `PROF-05` | `gambar/01-profil/moa-pks-jtv.png` | FIK UPN & PT JTV | Arsip Pendukung PKS | Pindaian dokumen Perjanjian Kerja Sama (PKS No. `015/UN63.7/PKS/2024` / `006/PKS/JTV/II/2024`, opsional di luar 4 lampiran utama) | `READY` |
+| `TTD-01` | `gambar/ttd/signature.png` | Pembimbing Lapangan JTV | Lampiran 1 (Rekapitulasi Log Book) | Paraf tanda tangan validasi Pembimbing Lapangan pada kolom Validasi Pembimbing (`Tabel L.1`, Minggu 1–20) | `READY` |
+| `SERT-01` | `gambar/sertifikat.jpeg` | PT JTV (Wadir Keuangan & HRD) | Lampiran 2 (Sertifikat Penyelesaian PKL) | Pindaian resmi Sertifikat Magang Kerja PT JTV atas nama Muhammad Akmal Firmansyah periode 10 Agustus–23 Desember 2026 bertanggal 22 Desember 2026 (`1280x974` lanskap) | `READY` |
 
 ### B. Perancangan UI/UX Figma & Design System Global (`gambar/02-uiux-figma/`)
 
@@ -94,6 +95,3 @@ Dokumen ini memetakan seluruh aset gambar yang sudah tersedia (`READY`, tersimpa
 | `TEST-05A` | `gambar/06-wfo/1.jpeg` | Penulis & Pembimbing Lapangan JTV | Bab 4.6.3 (Validasi UAT Staging) | Sesi *code review* dan demonstrasi *dashboard* *MSDC ERP* di ruang rapat Graha Pena bersama Pembimbing Lapangan (`4032x2268`) | `READY` |
 | `TEST-05B` | `gambar/06-wfo/2.jpeg` | Penulis & Pembimbing Lapangan JTV | Bab 4.6.3 (Validasi UAT Staging) | Sesi pengujian langsung *User Acceptance Testing* (UAT) pada lingkungan *staging* oleh Pembimbing Lapangan (`4032x2268`) | `READY` |
 | `WFO-01` | `gambar/06-wfo/3.jpeg` | Tim Magang & Pembimbing Lapangan | Bab 3.1 (Waktu dan Tempat PKL) | Suasana kegiatan *Work From Office* (WFO) rutin hari Kamis dan diskusi teknis lintas tim di ruang rapat Unit IT PT JTV Surabaya (`4032x2268`) | `READY` |
-| `WFO-02` | `gambar/06-wfo/4.jpeg` | Tim Magang & Pembimbing Lapangan | Lampiran 4 (Dokumentasi Kegiatan) | Persiapan pengujian dan sinkronisasi progres pengembangan modul ERP pada sesi WFO Graha Pena (`4032x2268`) | `READY` |
-| `WFO-03` | `gambar/06-wfo/5.jpeg` | Tim Magang & Pembimbing Lapangan | Lampiran 4 (Dokumentasi Kegiatan) | Evaluasi tampilan dasbor sistem bersama Pembimbing Lapangan pada layar proyektor ruang rapat JTV (`4032x2268`) | `READY` |
-| `WFO-04` | `gambar/06-wfo/6.jpeg` | Tim Magang & Pembimbing Lapangan | Lampiran 4 (Dokumentasi Kegiatan) | Sesi bimbingan, evaluasi mingguan, dan pengarahan proyek bersama Pembimbing Lapangan di kantor JTV (`4032x2268`) | `READY` |

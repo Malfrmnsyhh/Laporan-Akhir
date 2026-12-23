@@ -21,73 +21,23 @@ Catatan kronologis pelaksanaan Praktik Kerja Lapangan (PKL) penulis pada Tim 3 (
 | **Minggu\ 13** (03–06 Nov 2026) | Audit keamanan internal *Visitor Pass* dan enkripsi *AES-256* URL *CCTV* pascapenggabungan *PR #30*, koordinasi daring dan *standby* infrastruktur selama perayaan HUT JTV ke-20 (5 Nov), serta perancangan arsitektur siklus lengkap *Surat Operasional DC* dan *RackVisualPicker*. | Kepastian ketahanan proteksi *anti-replay* dan enkripsi basis data, serta rancangan teknis komponen *RackVisualPicker* dan *Surat DC*. | ![](gambar/ttd/signature.png){width=2.0cm} |
 | **Minggu\ 14** (09–12 Nov 2026) | Modernisasi visual dasbor dan pewaktu nyata (*real-time timer*) *StaffOnDuty* (*PR #44*), implementasi *Error State & Retry Handling* di seluruh tabel *Data Center Operations*, penyelesaian *SuratDcOpsCreatePage* dan *SuratDcOpsDetailPage* (tanda tangan digital serta pratinjau PDF), serta pembangunan komponen *RackVisualPicker.tsx*. | Seluruh tabel tahan terhadap galat jaringan, siklus persuratan digital dan komponen *RackVisualPicker* 42U selesai serta ditinjau daring (12 Nov). | ![](gambar/ttd/signature.png){width=2.0cm} |
 | **Minggu\ 15** (16–20 Nov 2026) | Pengembangan penuh *Network Port Management* (validasi *MAC/IP*, keunikan per perangkat *self-ignore*, lepas interkoneksi bersih), *allocation guard* subnet *IPAM* (*HTTP 409*), finalisasi telemetri *dual-bounds* *ASHRAE TC 9.9*, validasi akhir UAT *staging* di kantor JTV (19 Nov), serta arsip dokumentasi API. | Seluruh lima klaster modul *Data Center Operations* dinyatakan tuntas 100% dan stabil pada peladen *staging* oleh Pembimbing Lapangan. | ![](gambar/ttd/signature.png){width=2.0cm} |
-| **Minggu\ 16** (23–27 Nov 2026) | Penyusunan draf Bab I (Pendahuluan) dan Bab II (Gambaran Umum Mitra), asistensi WFO bersama Pembimbing Lapangan (26 Nov) untuk validasi profil serta struktur organisasi JTV, dan pemeriksaan kelengkapan berkas LOA, IA, serta MoU. | Draf Bab I dan Bab II tervalidasi mitra industri serta kelengkapan administrasi kerja sama terpetakan. | ![](gambar/ttd/signature.png){width=2.0cm} |
+| **Minggu\ 16** (23–27 Nov 2026) | Penyusunan draf Bab I (Pendahuluan) dan Bab II (Gambaran Umum Mitra), asistensi WFO bersama Pembimbing Lapangan (26 Nov) untuk validasi profil serta struktur organisasi JTV, dan pemeriksaan kelengkapan berkas administrasi kerja sama magang. | Draf Bab I dan Bab II tervalidasi mitra industri serta kelengkapan administrasi kerja sama terpetakan. | ![](gambar/ttd/signature.png){width=2.0cm} |
 | **Minggu\ 17** (30 Nov–05 Des 2026) | Penyusunan Bab III (Pelaksanaan, DFD Konteks, *Physical ERD* 12 tabel inti, serta *Design System*) dan draf Bab IV (implementasi lima klaster serta integrasi empat modul mitra), tinjauan teknis WFO (3 Des), serta koordinasi berkas administrasi di Fakultas Ilmu Komputer. | Draf Bab III dan kerangka teknis Bab IV dilengkapi diagram arsitektur serta tangkapan layar terkurasi. | ![](gambar/ttd/signature.png){width=2.0cm} |
 | **Minggu\ 18** (07–11 Des 2026) | Eksekusi mandiri 11 *suite* pengujian otomatis *PHPUnit* (170 skenario, 1.149 *assertions* lulus 100%) dan verifikasi kontrak API *Postman* (*HTTP 200*, *422*, *409*), penyusunan Bab IV dan Bab V, tinjauan draf lengkap WFO bersama Pembimbing Lapangan (10 Des), serta pengurusan pengesahan berkas JTV dan kampus (11 Des). | Bukti pengujian *PHPUnit* dan *Postman* terverifikasi, naskah Bab I sampai Bab V rampung, serta berkas penilaian kinerja mitra tersahkan. | ![](gambar/ttd/signature.png){width=2.0cm} |
-| **Minggu\ 19** (14–19 Des 2026) | Finalisasi Abstrak, Kata Pengantar, Daftar Pustaka IEEE, dan Lampiran Laporan PKL Konversi, penyusunan materi presentasi sidang, pelaksanaan Seminar Hasil / Sidang PKL Konversi (16 Des), serta penelaahan masukan revisi pascasidang. | Naskah Laporan PKL Konversi dan materi presentasi sidang terlaksana dengan catatan revisi terakomodasi. | ![](gambar/ttd/signature.png){width=2.0cm} |
+| **Minggu\ 19** (14–19 Des 2026) | Finalisasi Abstrak, Kata Pengantar, Daftar Pustaka APA, dan Lampiran Laporan PKL Konversi, penyusunan materi presentasi sidang, pelaksanaan Seminar Hasil / Sidang PKL Konversi (16 Des), serta penelaahan masukan revisi pascasidang. | Naskah Laporan PKL Konversi dan materi presentasi sidang terlaksana dengan catatan revisi terakomodasi. | ![](gambar/ttd/signature.png){width=2.0cm} |
 | **Minggu\ 20** (21–23 Des 2026) | Penyempurnaan akhir tata letak cetak *Laporan.pdf* dan *Laporan.docx*, pemenuhan kelengkapan lembar pengesahan resmi, serta penutupan program dan serah terima dokumentasi akhir modul *Data Center Operations* di kantor JTV (23 Des 2026). | Laporan PKL Konversi final siap serah, administrasi pengesahan lengkap, dan serah terima proyek modul *Data Center Operations* resmi terlaksana. | ![](gambar/ttd/signature.png){width=2.0cm} |
 
 : Rekapitulasi Log Book Pelaksanaan Praktik Kerja Lapangan Tim 3 (Minggu 1 sampai Minggu 20)
 
-## Lampiran 2. Daftar Singkatan dan Glosarium {-}
+## Lampiran 2. Sertifikat Penyelesaian Praktik Kerja Lapangan {-}
 
-Seluruh singkatan teknis dan istilah baku yang digunakan sepanjang Bab I hingga Bab V dirangkum secara alfabetis pada Lampiran 2 untuk memudahkan pembacaan lintas disiplin.
+Praktik Kerja Lapangan selama dua puluh pekan pada periode 10 Agustus sampai 23 Desember 2026 di Unit Teknologi Informasi PT Jawa Pos Media Televisi (JTV) Surabaya telah dinyatakan tuntas. Sebagai bukti resmi, mitra industri menerbitkan Sertifikat Magang Kerja atas nama Muhammad Akmal Firmansyah dengan predikat hasil baik. Sertifikat tersebut ditetapkan di Surabaya pada 22 Desember 2026 dan disahkan oleh Ibu Siti Khurotul Ayun selaku Wakil Direktur (Wadir) Keuangan dan HRD lengkap dengan tanda tangan serta stempel perusahaan, sebagaimana ditampilkan pada *Gambar* L.1.
 
-| Istilah / Singkatan | Keterangan |
-| :------------------------ | :------------------------------------------------------------------ |
-| *AES-256* | *Advanced Encryption Standard* 256-bit, algoritma enkripsi simetris untuk mengamankan token dan alamat sumber *CCTV*. |
-| *ANSI/TIA-942-C* | Standar internasional infrastruktur fisik, ruang peladen, lemari rak 42U, dan pengkabelan pusat data. |
-| *API* | *Application Programming Interface*, kontrak antarmuka pertukaran data antara peladen dan antarmuka klien. |
-| *ASHRAE TC 9.9* | Pedoman internasional batas aman ganda suhu dan kelembapan lingkungan ruang perangkat komputasi. |
-| *BAI* | Berita Acara Instalasi, dokumen operasional resmi bukti selesainya pemasangan perangkat pelanggan. |
-| *BAUT* | Berita Acara Uji Terima, dokumen resmi hasil verifikasi kelayakan layanan sebelum operasi penuh. |
-| *CCTV* | *Closed-Circuit Television*, sistem kamera pengawasan visual untuk pemantauan lorong dan rak. |
-| *CIDR* | *Classless Inter-Domain Routing*, notasi pembagian blok jaringan dan alokasi alamat *IP*. |
-| *CRM* | *Customer Relationship Management*, modul pengelolaan pelanggan, kontrak kolokasi, dan *Sales Order*. |
-| *DFD* | *Data Flow Diagram*, diagram pemodelan aliran data antara proses inti, aktor internal, dan entitas eksternal. |
-| *ERD* | *Entity-Relationship Diagram*, diagram pemodelan relasi antartabel pada basis data relasional. |
-| *ERP* | *Enterprise Resource Planning*, sistem informasi terpadu lintas unit bisnis perusahaan. |
-| *ESD* | *Electrostatic Discharge*, lonjakan listrik statis akibat udara terlalu kering yang dapat merusak komponen elektronik. |
-| *HLS* | *HTTP Live Streaming*, protokol transmisi siaran video *CCTV* ke peramban web melalui *HTTP*. |
-| *HR* | *Human Resources*, unit dan modul pengelolaan personel serta jadwal piket teknisi. |
-| *HTTP* | *Hypertext Transfer Protocol*, protokol komunikasi standar pertukaran permintaan dan respons web. |
-| *IoT* | *Internet of Things*, jaringan perangkat sensor fisik pengirim data suhu, kelembapan, dan daya. |
-| *IPAM* | *IP Address Management*, manajemen pencatatan blok subnet dan alokasi alamat *Internet Protocol*. |
-| *ISO/IEC 27001:2022* | Standar internasional sistem manajemen keamanan informasi termasuk kendali akses fisik dan jejak audit. |
-| *ITIL* | *Information Technology Infrastructure Library*, kerangka kerja tata kelola layanan dan penanganan insiden TI. |
-| *JSON* | *JavaScript Object Notation*, format pertukaran data terstruktur ringan pada layanan *RESTful API*. |
-| *LOA* | *Letter of Acceptance*, surat balasan resmi penerimaan pelaksanaan kegiatan magang dari mitra industri. |
-| *MAC* | *Media Access Control*, alamat fisik unik antarmuka jaringan perangkat keras sesuai standar IEEE 802. |
-| *MBKM* | Merdeka Belajar Kampus Merdeka, program pembelajaran luar kampus bagi mahasiswa perguruan tinggi. |
-| *MSDC* | *Micro Scale Data Center*, unit layanan kolokasi pusat data milik PT Jawa Pos Media Televisi (JTV). |
-| *NDA* | *Non-Disclosure Agreement*, perjanjian kerahasiaan data dan fasilitas yang wajib disetujui pengunjung. |
-| *NOC* | *Network Operations Center*, pusat komando pemantauan operasional dan infrastruktur ruang peladen 24 jam. |
-| *OAuth2* | *Open Authorization 2.0*, kerangka protokol otorisasi berbasis token akses untuk melindungi rute *API*. |
-| *OTB* | *Optical Termination Box*, panel terminasi serat optik berdensitas tinggi pada ruang peladen. |
-| *OWASP* | *Open Worldwide Application Security Project*, komunitas rujukan standar keamanan aplikasi dan *API*. |
-| *PKL* | Praktik Kerja Lapangan, kegiatan praktik industri untuk menerapkan kompetensi akademik pada proyek nyata. |
-| *QR* | *Quick Response*, matriks kode dua dimensi yang dipakai pada verifikasi tiket masuk tamu dan dokumen dinas. |
-| *RBAC* | *Role-Based Access Control*, mekanisme pengaturan hak akses fitur berdasarkan peran pengguna. |
-| *RESTful* | *Representational State Transfer*, gaya arsitektur layanan web berbasis sumber daya dan semantik *HTTP*. |
-| *RFID* | *Radio Frequency Identification*, teknologi identifikasi nirkabel berbasis gelombang radio untuk akses pintu fisik. |
-| *RTMP* | *Real-Time Messaging Protocol*, protokol pengiriman aliran video dari kamera atau simulator ke peladen media. |
-| *SHA-256* | *Secure Hash Algorithm* 256-bit, fungsi *hash* kriptografis satu arah untuk pencocokan token akses. |
-| *SLA* | *Service Level Agreement*, perjanjian batas waktu tanggap dan penyelesaian layanan bagi penyewa. |
-| *SNMP* | *Simple Network Management Protocol*, protokol standar pemantauan status perangkat jaringan dan sensor fisik. |
-| *SPA* | *Single Page Application*, arsitektur aplikasi web interaktif yang memperbarui tampilan tanpa muat ulang penuh. |
-| *SSRF* | *Server-Side Request Forgery*, celah keamanan ketika peladen dipaksa mengirim permintaan ke alamat internal terlarang. |
-| *TOCTOU* | *Time-of-Check to Time-of-Use*, celah kondisi balapan antara momen pemeriksaan status dan pemakaian sumber daya. |
-| *UAT* | *User Acceptance Testing*, pengujian penerimaan operasional aplikasi oleh perwakilan pengguna mitra. |
-| *UI/UX* | *User Interface/User Experience*, perancangan tampilan visual dan kemudahan alur interaksi pengguna. |
-| *UTC* | *Coordinated Universal Time*, acuan waktu universal untuk penyimpanan stempel waktu pada basis data. |
-| *WFH / WFO* | *Work From Home* dan *Work From Office*, pola kerja hibrida yang memadukan kerja daring dan hadir di kantor. |
-| *WIB* | Waktu Indonesia Barat (*Asia/Jakarta*), acuan zona waktu bisnis untuk jadwal piket dan masa berlaku kunjungan. |
-
-: Daftar Singkatan dan Glosarium Teknis Laporan PKL
+![Sertifikat penyelesaian magang kerja PT Jawa Pos Media Televisi (JTV) atas nama Muhammad Akmal Firmansyah](gambar/sertifikat.jpeg){width=88%}
 
 ## Lampiran 3. Form Pembagian Tugas Kelompok / Peran Proyek {-}
 
-Laporan PKL ini disusun dalam mode individu sebagai bagian dari kolaborasi pengembangan *MSDC Enterprise ERP* bersama lintas tim pada jajaran Unit Teknologi Informasi milik PT Jawa Pos Media Televisi (JTV). Dalam keseharian proyek, penulis bekerja sebagai *Fullstack Developer* yang menjembatani desain tampilan antarmuka di *Figma*, pembuatan logika peladen di *Laravel 12*, pembangunan halaman interaktif di *React 18*, hingga pengujian penerimaan bersama mitra. Gambaran ringkas peran serta tanggung jawab tersebut tersaji pada Lampiran 3.
+Laporan PKL ini disusun dalam mode individu sebagai bagian dari kolaborasi pengembangan *MSDC Enterprise ERP* bersama lintas tim pada jajaran Unit Teknologi Informasi milik PT Jawa Pos Media Televisi (JTV). Dalam keseharian proyek, penulis bekerja sebagai *Fullstack Developer* yang menjembatani desain tampilan antarmuka di *Figma*, pembuatan logika peladen di *Laravel 12*, pembangunan halaman interaktif di *React 18*, hingga pengujian penerimaan bersama mitra. Gambaran ringkas peran serta tanggung jawab tersebut tersaji pada Lampiran 3 melalui Tabel L.2.
 
 | Komponen Peran | Uraian Lingkup Kerja |
 | :------------------------ | :------------------------------------------------------------------ |
@@ -101,25 +51,3 @@ Laporan PKL ini disusun dalam mode individu sebagai bagian dari kolaborasi penge
 | Pengujian, Kualitas Kode, & UAT *Staging* | Menjaga kerapian kode lewat cabang *Git* terisolasi (*team3/update*), menulis 11 *suite* uji otomatis *PHPUnit* (170 skenario dan 1.149 *assertions* lulus 100%), memeriksa kontrak API pada *Postman*, serta mendampingi demonstrasi alur *end-to-end* saat UAT *staging* bersama Pembimbing Lapangan. |
 
 : Matriks Peran dan Lingkup Kerja Fullstack Developer pada Ekosistem MSDC Enterprise ERP
-
-## Lampiran 4. Letter of Acceptance (LOA) {-}
-
-Surat balasan penerimaan magang (*Letter of Acceptance*, LOA) diterbitkan oleh PT Jawa Pos Media Televisi (JTV) Surabaya bertanggal 20 Agustus 2026. Surat perihal *Balasan Permohonan Magang* tersebut ditujukan kepada Ibu Dr. Intan Yuniar Purbasari, S.Kom., M.Sc. selaku Ketua Program Studi Informatika pada Universitas Pembangunan Nasional "Veteran" Jawa Timur. Melalui ketetapan tersebut, mitra menerima mahasiswa Muhammad Akmal Firmansyah bernomor pokok 24081010291 beserta rekan satu program studi, Najaf Ali bernomor pokok 24081010255, untuk bertugas pada Bagian IT. Rentang penugasan yang tertera pada surat berlangsung mulai 03 Agustus hingga 23 Desember 2026, dengan pengerjaan proyek lapangan efektif berlangsung dua puluh pekan dari 10 Agustus sampai 23 Desember 2026. Surat disahkan oleh Ibu Iffah Maryam selaku pejabat Umum dan HRD lengkap dengan tanda tangan basah dan stempel resmi perusahaan, sebagaimana pindaian yang dilampirkan berikut.
-
-![Surat Penerimaan Magang (Letter of Acceptance) dari PT Jawa Pos Media Televisi (JTV)](gambar/LOA.png){width=70%}
-
-## Lampiran 5. Memorandum of Agreement (MoA) {-}
-
-Pelaksanaan kegiatan Praktik Kerja Lapangan di PT Jawa Pos Media Televisi (JTV) bernaung di bawah payung hukum Perjanjian Kerja Sama (*Memorandum of Agreement*, MoA) mengenai Kerja Sama di Bidang Pendidikan, Penelitian, dan Pengabdian kepada Masyarakat bernomor *015/UN63.7/PKS/2024* dan *006/PKS/JTV/II/2024*. Perjanjian tersebut ditandatangani pada 26 Februari 2024 antara Fakultas Ilmu Komputer Universitas Pembangunan Nasional "Veteran" Jawa Timur yang diwakili Dekan Prof. Dr. Ir. Novirina Hendrasarie, M.T. selaku Pihak Pertama dan PT Jawapos Media Televisi yang diwakili Direktur Ibu Rina Prabawati selaku Pihak Kedua, sebagaimana pindaian halaman pengesahan berikut.
-
-![Perjanjian Kerja Sama (Memorandum of Agreement) antara Fakultas Ilmu Komputer UPN "Veteran" Jawa Timur dan PT Jawa Pos Media Televisi (JTV)](gambar/01-profil/moa-pks-jtv.png){width=70%}
-
-## Lampiran 6. Dokumentasi Kegiatan PKL {-}
-
-Pelaksanaan PKL menerapkan pola kerja hibrida dengan pertemuan *Work From Office* (WFO) rutin setiap hari Kamis di ruang rapat Unit IT Gedung JTV, Kompleks Graha Pena Surabaya. Melengkapi dokumentasi diskusi awal pada Bab III dan sesi UAT pada Bab IV, tiga foto kegiatan luring berikut memperlihatkan suasana persiapan pengujian, evaluasi antarmuka di layar proyektor, serta pengarahan mingguan bersama Pembimbing Lapangan.
-
-![Suasana Persiapan Pengujian dan Sinkronisasi Progres Modul ERP pada Sesi WFO di Graha Pena](gambar/06-wfo/4.jpeg){width=78%}
-
-![Evaluasi Bersama Tampilan Dasbor Sistem pada Layar Proyektor Ruang Rapat Unit IT JTV](gambar/06-wfo/5.jpeg){width=78%}
-
-![Sesi Pengarahan, Evaluasi Mingguan, dan Koordinasi Lintas Tim Bersama Pembimbing Lapangan](gambar/06-wfo/6.jpeg){width=78%}
