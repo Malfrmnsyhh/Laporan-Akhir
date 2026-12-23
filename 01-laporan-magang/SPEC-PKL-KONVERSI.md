@@ -23,30 +23,40 @@ Setiap angka, tanggal, nama pejabat, nama rute API, nama tabel, jumlah skenario 
 | Spesifikasi teknis 5 klaster *Data Center Operations* | `../00-bedah-klaster/data-center-ops/md/klaster-1..5*.md` |
 | Spesifikasi integrasi modul tim lain | `../00-bedah-klaster/{core-platform,crm-sales,finance-accounting,hr-service-support,procurement-inventory,integration-analytics}/md/*.md` |
 | Implementasi kode aktual, versi *framework* (*Laravel 12 / v12.64.0*, *PHP 8.4*, *React 18*, *TypeScript 5.6*), dan *test suite* | `../MSDC/` dan `../MSDCFrontend/` |
-| Spesifikasi tata letak & struktur resmi Prodi | `../template/LAPORAN PKL.pdf` & `../template/Template Laporan Akhir PLK Prodi v3.docx` |
+| Spesifikasi tata letak & struktur resmi Prodi | `01-laporan-magang/Buku Pedoman 2024 PKL IF UPN JATIM.docx` |
 
 Apabila suatu data belum tersedia atau belum terverifikasi, wajib menulis penanda `[PERLU DATA: ...]` atau `[PERLU RUJUKAN: ...]` sesuai `../.agent/skills/naskah-id/KONTRAK.md`.
 
 ---
 
-## 3. Spesifikasi Format & Struktur Dokumen
+## 3. Spesifikasi Format & Struktur Dokumen (Acuan Pedoman 2024)
 
-- **Preset Aktif:** `presets/upn-pkl-konversi.yml` (A4 `21,0 x 29,7 cm`, margin 4-4-3-3: Atas 4 cm, Kiri 4 cm, Bawah 3 cm, Kanan 3 cm, *Times New Roman* 12 pt, spasi 1,5, *first-line indent* 1,27 cm, gaya sitasi IEEE `ieee.csl`).
-- **Urutan Halaman Depan (*Front-Matter*):**
-  1. Halaman Sampul (tanpa nomor halaman, mendukung mode Individu maupun Kelompok).
-  2. Lembar Pengesahan Praktek Kerja Lapangan Konversi (halaman `ii`, 4 kolom tanda tangan: Dosen Pembimbing, Pembimbing Lapangan, Dekan FIK, Koordinator Prodi Informatika).
-  3. Surat Pernyataan Keaslian Kegiatan PKL bermaterai Rp10.000 (halaman `iii`, adaptif *Saya*/*Kami*).
-  4. Abstrak Bahasa Indonesia dengan tabel header mini (`Judul`, `Studi Kasus`, `Penulis`, `Pembimbing`) dan kata kunci (halaman `iv`).
-  5. *Abstract* Bahasa Inggris dan *Keywords* (halaman `v`).
-  6. Kata Pengantar, Daftar Isi, Daftar Tabel, dan Daftar Gambar (Romawi), lalu nomor halaman Arab `1` dimulai pada `BAB I PENDAHULUAN`.
+- **Preset Aktif:** `presets/upn-pkl-konversi.yml` — A4 (`210 x 297 mm`), margin **3-4-3-3** (Atas `3,0 cm`, Bawah `3,0 cm`, Kiri `4,0 cm`, Kanan `3,0 cm`, Bab III 3.1.3), *Times New Roman* `12 pt` isi (`14 pt` bold judul bab/sampul), spasi **`1,5`** naskah utama (`1,0` spasi pada judul bab, sub-bab, abstrak, judul & isi tabel, judul gambar, serta dalam entri Daftar Pustaka; `1,5` spasi antar entri Daftar Pustaka).
+- **Indentasi Alinea (Bab III 3.1.4):** Setiap alinea baru—termasuk paragraf pertama tepat di bawah heading Bab, Sub-bab, dan Sub-sub-bab—menggunakan *first-line indent* **`0,75 cm`** (`all: true` di Typst; `FirstParagraph` & `BodyText` `425 dxa` di DOCX).
+- **Penomoran Halaman (Bab III 3.1.6):**
+  - Sampul, Lembar Pengesahan, Surat Pernyataan, Surat Keterangan Selesai PKL, Abstrak, dan *Abstract*: tanpa nomor halaman.
+  - Bagian awal mulai dari **Kata Pengantar** hingga **Daftar Lampiran**: angka Romawi kecil (`i, ii, iii, ...`) di **tengah bawah**.
+  - **Seluruh** halaman bagian inti (`BAB I` s.d. `BAB V`) dan akhir (`Daftar Pustaka` dan `Lampiran`): angka Arab (`1, 2, 3, ...`) di **tengah bawah** (tanpa nomor halaman di tengah atas).
+- **Sitasi & Daftar Pustaka (Bab III 3.2 & 3.2.2):** Gaya **APA** (`apa.csl`), diurutkan alfabetis tanpa nomor urut, *hanging indent* `0,75 cm`, `1,0` spasi dalam entri dan `1,5` spasi antar entri.
+- **Format Tabel, Gambar, & Persamaan (Bab III 3.3.1–3.3.3):**
+  - **Tabel:** rata kiri, judul di atas tabel, `1,0` spasi, *italic*, *Title Case*, pemisah 2 spasi tanpa titik dua (`Tabel 3.2  Judul Tabel`), tanpa titik di akhir.
+  - **Gambar:** rata kiri, judul di bawah gambar, `1,0` spasi, kata *Gambar* dicetak miring, nomor dan judul tegak *Sentence case* tanpa titik dua (*Gambar* `2.1  Judul gambar`).
+  - **Persamaan:** mulai 10 ketukan (`~1,5 cm`) dari kiri, nomor rata kanan dalam tanda kurung bertanda hubung `(4-1)`.
+- **Urutan Halaman Depan (*Front-Matter*, Bab II 2.1):**
+  1. Halaman Sampul.
+  2. Lembar Pengesahan Praktek Kerja Lapangan Konversi.
+  3. Surat Pernyataan Keaslian Kegiatan PKL bermaterai Rp10.000.
+  4. Surat Keterangan Selesai PKL / Sertifikat Magang (`gambar/sertifikat.jpeg`, disiapkan untuk integrasi Fase 1/5).
+  5. Abstrak Bahasa Indonesia dan *Abstract* Bahasa Inggris.
+  6. Kata Pengantar (mulai halaman `i`), Daftar Isi, Daftar Tabel, Daftar Gambar, dan **Daftar Lampiran** (otomatis di `template.typ` & `docx.lua`), lalu nomor halaman Arab `1` dimulai pada `BAB I PENDAHULUAN`.
 - **Urutan Bab & Belakang (`laporan.ps1`):**
   1. `chapters/bab1-pendahuluan.md`
   2. `chapters/bab2-gambaran-umum.md`
   3. `chapters/bab3-pelaksanaan.md`
   4. `chapters/bab4-hasil-dan-pembahasan.md`
   5. `chapters/bab5-penutup.md`
-  6. `chapters/referensi.md` (`# REFERENSI {-}` + `::: {#refs} :::`)
-  7. `chapters/lampiran.md` (Lampiran 1: Glosarium/Singkatan, Lampiran 2: LOA, Lampiran 3: Pembagian Tugas/Peran)
+  6. `chapters/referensi.md` (`# DAFTAR PUSTAKA {-}` + `::: {#refs} :::`)
+  7. `chapters/lampiran.md` (Lampiran 1 s.d. Lampiran 6)
 
 ---
 
